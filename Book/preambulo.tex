@@ -1,0 +1,122 @@
+% ============================================================
+% preambulo.tex — Paquetes y configuración global
+% Programación en Python para Ingeniería
+% ============================================================
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,mexico]{babel} % variante México: es-tabla + es-noquoting + punto decimal (no coma)
+\spanishplainpercent % evita el bug de espaciado automático de \% en modo matemático
+\usepackage[T1]{fontenc}
+
+% --- Geometría de página ---
+\usepackage{geometry}
+\geometry{letterpaper, margin=2.5cm}
+
+% --- Matemáticas ---
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+% --- Tablas ---
+\usepackage{booktabs}
+
+% --- Enlaces internos ---
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!50!black,
+    citecolor=blue!50!black,
+    urlcolor=blue!50!black,
+    bookmarksnumbered=true,
+    pdftitle={Programación en Python para Ingeniería},
+    pdfauthor={Prof. Dr. Aboud Barsekh-Onji}
+}
+
+% --- Código fuente Python (minted) ---
+\usepackage[chapter]{minted}
+\setminted{
+    fontsize=\small,
+    linenos=true,
+    breaklines=true,
+    frame=lines,
+    framesep=2mm,
+    baselinestretch=1.0,
+    tabsize=4
+}
+\setmintedinline{fontsize=\normalsize}
+\setminted[text]{linenos=false} % transcripciones de terminal: sin numeración de línea
+
+% Renombrar el título de los listados de minted a "Código"
+\renewcommand{\listingscaption}{Código}
+
+\usepackage{csquotes}
+
+% --- Recuadros de nota / error / buenas prácticas ---
+\usepackage[most]{tcolorbox}
+
+\newtcolorbox{notaingenieria}[1][]{
+    colback=blue!5!white, colframe=blue!40!black,
+    fonttitle=\bfseries, title=Nota de ingeniería, #1
+}
+\newtcolorbox{errorcomun}[1][]{
+    colback=red!5!white, colframe=red!50!black,
+    fonttitle=\bfseries, title=Error común, #1
+}
+\newtcolorbox{buenapractica}[1][]{
+    colback=green!5!white, colframe=green!40!black,
+    fonttitle=\bfseries, title=Buena práctica, #1
+}
+
+% --- Índice analítico ---
+\usepackage{imakeidx}
+\makeindex[intoc]
+
+% --- Bibliografía ---
+\usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
+\addbibresource{referencias.bib}
+
+% --- Diagramas (TikZ / UML) ---
+\usepackage{tikz}
+\usetikzlibrary{shapes,arrows.meta,positioning,fit,calc}
+\usetikzlibrary{shapes.geometric}
+
+% --- Pseudocódigo ---
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\floatname{algorithm}{Algoritmo}
+\renewcommand{\listalgorithmname}{Índice de algoritmos}
+
+% --- Gráficos ---
+\usepackage{graphicx}
+\graphicspath{{figuras/}}
+
+% --- Ejercicios y etiquetado cruzado ---
+\usepackage{enumitem}
+\newlist{ejercicios}{enumerate}{1}
+\setlist[ejercicios]{label=\textbf{Ejercicio \thechapter.\arabic*}, leftmargin=*}
+
+% --- Encabezados de capítulo ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\thepage}
+\fancyhead[RE]{\nouppercase{\leftmark}}
+\fancyhead[LO]{\nouppercase{\rightmark}}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14.5pt}
+\addtolength{\topmargin}{-1.75pt}
+
+% --- Estilo de capítulo: cita de apertura y letra capital ---
+\usepackage{epigraph}
+\setlength{\epigraphwidth}{0.65\textwidth}
+\usepackage{lettrine}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{emptypage}
+
+% --- Tablas largas y celdas con párrafo ---
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{ragged2e}
+
+\usepackage{caption}
+\captionsetup{labelfont=bf, textfont=it, skip=8pt}

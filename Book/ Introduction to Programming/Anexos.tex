@@ -1,0 +1,333 @@
+\part{Anexos}
+\label{cap:annexos}
+
+\section*{Anexo I: Código C++ para algoritmo aleatorio gaussiano}
+\label{C++Aleatorio}
+Imaginemos un laberinto representado como una cuadrícula. Podríamos implementar BFS para encontrar el camino más corto desde una entrada a una salida.
+\begin{lstlisting}[language=C++]
+// Gauss1.cpp
+// Modificado para ser usado como una librería por ee_completo.cpp
+
+/* Rutina para generacion de numeros aleatorios gaussianos con
+   media cero y desviacion estandar sigma.
+
+   Codigo original de Joachim Sprave, University of Dortmund,
+   Alemania, Dept. of Computer Science and Systems Analysis
+*/
+/* Este código fue adaptado por BARSEKH-ONJI Aboud (D.Sc.) a partir del curso de Coello Coello C. (PhD)*/
+/* El código original fue escrito en C y se ha adaptado a C++.
+   Se han realizado cambios para mejorar la legibilidad y la
+   portabilidad, así como para seguir las mejores prácticas de C++.
+   Se han añadido comentarios para explicar el funcionamiento del código.
+*/
+#include <stdlib.h> // Para rand(), srand(), RAND_MAX
+#include <time.h>   // Para time()
+#include <math.h>   // Para sqrt(), log(), exp()
+#include <sys/types.h> 
+// #include <iostream> // Ya no se necesita aquí si main() se elimina
+
+// Si incluyes tu propio cabecero, puedes hacerlo, pero no es estrictamente necesario
+// #include "gauss1.h" 
+
+#define Uniform randreal // Macro para llamar a randreal
+
+// Variables estáticas globales (específicas de este archivo gracias a static)
+static int g_Seed_gauss = 0;    // Renombrado para evitar conflicto si hay otros g_Seed globales
+static int g_isinit_gauss = 0;  // Renombrado para evitar conflicto
+
+// Prototipos internos si son necesarios antes de su uso en este mismo archivo
+// (ya están antes de su uso en el código que proporcionaste)
+
+// Genera un número aleatorio real entre [0, 1]
+// Esta función es usada por Gauss()
+double randreal(void) // No es necesario que sea static si se declara en gauss1.h
+{
+    double result;
+
+    if (!g_isinit_gauss) {
+        if (g_Seed_gauss == 0) { 
+            srand((unsigned int)time(NULL)); 
+        } else {
+            srand((unsigned int)g_Seed_gauss); 
+        }
+        g_isinit_gauss = 1;
+    }
+    result = ((double)rand());
+    result /= ((double)RAND_MAX); 
+
+    return (result);
+}
+
+// Implementación de la función Gauss
+// Genera N(0, sigma)
+double Gauss(double sigma) // No es necesario que sea static si se declara en gauss1.h
+{
+    double ret_val;
+    static double u, x, y, u0, u1, u2; // Estas variables 'static' mantienen su valor entre llamadas a Gauss
+                                       // Esto es parte del algoritmo original de Sprave para generar el N(0,1) base.
+                                       // La parte de `sigma * x` al final lo escala.
+
+    u = Uniform(); // Llama a randreal()
+    u0 = Uniform(); // Llama a randreal()
+    if (u >= .919544406) {
+    goto L2;
+    }
+    x = (u0 + u * .825339283) * 2.40375766 - 2.11402808;
+    goto L10;
+  L2:
+    if (u < .965487131) {
+    goto L4;
+    }
+  L3:
+    u1 = Uniform();
+    y = sqrt(4.46911474 - log(u1) * 2.);
+    u2 = Uniform();
+    if (y * u2 > 2.11402808) {
+    goto L3;
+    }
+    goto L9;
+  L4:
+    if (u < .949990709) {
+    goto L6;
+    }
+  L5:
+    u1 = Uniform();
+    y = u1 * .273629336 + 1.84039875;
+    u2 = Uniform();
+    if (exp(y * -.5 * y) * .39894228 - .443299126 + y * .209694057 < u2 *
+    .0427025816) {
+    goto L5;
+    }
+    goto L9;
+  L6:
+    if (u < .925852334) {
+    goto L8;
+    }
+  L7:
+    u1 = Uniform();
+    y = u1 * 1.55066917 + .289729574;
+    u2 = Uniform();
+    if (exp(y * -.5 * y) * .39894228 - .443299126 + y * .209694057 < u2 *
+    .0159745227) {
+    goto L7;
+    }
+    goto L9;
+  L8:
+    u1 = Uniform();
+    y = u1 * .289729574;
+    u2 = Uniform();
+    if (exp(y * -.5 * y) * .39894228 - .382544556 < u2 * .0163977244) {
+    goto L8;
+    }
+  L9:
+    x = y;
+    if (u0 >= .5) {
+    x = -y;
+    }
+  L10:
+    ret_val = sigma * x; // 'x' aquí es el N(0,1) base, escalado por 'sigma'
+    return ret_val;
+}
+
+// Inicializa el generador de números aleatorios.
+void initrandom(int seed_val) // No es necesario que sea static si se declara en gauss1.h
+{
+    g_Seed_gauss = seed_val;
+    g_isinit_gauss = 0; // Permite que randreal vuelva a llamar a srand() con la nueva semilla
+}
+
+
+// Las funciones N() y randint() pueden quedarse si tu EE las necesita,
+// o eliminarse si no son usadas por ee_completo.cpp.
+// Por ahora las dejo, declarándolas también en el .h si ee_completo.cpp las va a usar.
+
+// Genera un número aleatorio con distribución normal N(m, sigma)
+double N(double m, double sigma) // No es necesario que sea static si se declara en gauss1.h
+{
+    return m + Gauss(sigma);
+}
+
+// Genera un número aleatorio entero entre [lo, hi] (inclusive)
+int randint(int lo, int hi) // No es necesario que sea static si se declara en gauss1.h
+{
+    return (lo + (int)(randreal() * (hi - lo + 1.0)));
+}
+
+/*
+// ----- FUNCIÓN MAIN ----- ELIMINADA O COMENTADA -----
+// Punto de entrada del programa
+int main() {
+    // ... código de la main original ...
+    return 0; 
+}
+*/
+\end{lstlisting}
+
+\newpage
+\section*{Anexo II: Comparación entre Python y Matlab}
+ % Cambiado de \footnotesize a \small. Si sigue siendo muy grande, prueba \footnotesize o \scriptsize
+
+La elección entre Python y MATLAB para proyectos de Inteligencia Artificial (IA) y Aprendizaje Automático (ML) depende de varios factores, incluyendo la familiaridad previa, los requisitos específicos del proyecto, el ecosistema de herramientas y las preferencias personales. Ambos lenguajes son potentes y ampliamente utilizados en la comunidad científica y de ingeniería. A continuación, se presenta una comparación detallada:
+
+% Definimos un nuevo tipo de columna para texto justificado a la izquierda y con ancho fijo
+% Asegúrate de tener \usepackage{array} y \usepackage{ragged2e} en tu main.tex
+\newcolumntype{L}[1]{>{\RaggedRight\hspace{0pt}\arraybackslash}p{#1}}
+
+\setlength{\tabcolsep}{4pt} % Reducimos el espaciado entre columnas (por defecto es 6pt)
+
+\begin{longtable}{
+  >{\bfseries}L{0.16\textwidth} % Característica (Negrita)
+  L{0.24\textwidth}             % Python
+  L{0.24\textwidth}             % MATLAB
+  L{0.28\textwidth}             % Observaciones y Contexto en IA
+}
+\caption{Comparación Detallada: Python vs. MATLAB para Inteligencia Artificial} \label{tab:python_matlab_features} \\
+\toprule
+Característica & Python & MATLAB (MATrix LABoratory) & Observaciones y Contexto en IA \\
+\midrule
+\endfirsthead
+
+\multicolumn{4}{c}%
+{{\bfseries Tabla \thetable\ continuada de la página anterior}} \\
+\toprule
+Característica & Python & MATLAB (MATrix LABoratory) & Observaciones y Contexto en IA \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{4}{r}{{Continúa en la siguiente página}} \\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+% --- Contenido de la Tabla de Características ---
+1. Paradigma Principal & Multiparadigma: Orientado a objetos, imperativo, funcional. Lenguaje de propósito general. & Principalmente numérico y matricial, con capacidades de programación procedural y orientada a objetos. & Python ofrece gran flexibilidad. MATLAB está altamente especializado para cómputo numérico, central en IA. \\
+\midrule
+2. Tipado & Dinámico, fuerte. & Dinámico, fuerte. & Ambos infieren tipos en tiempo de ejecución. "Fuerte" previene conversiones implícitas erróneas. \\
+\midrule
+3. Costo / Licencia & Código abierto (Open Source), gratuito. & Comercial, requiere licencias (aunque existen versiones para estudiantes y académicas). & Python es accesible sin costo. MATLAB puede implicar costos, especialmente para uso comercial. \\
+\midrule
+4. Comunidad y Ecosistema & Comunidad global masiva y diversa. Vasto ecosistema de bibliotecas de terceros. & Comunidad académica y de ingeniería robusta. Ecosistema centrado en MathWorks. & Python tiene comunidad más amplia y crecimiento rápido en bibliotecas IA de código abierto. MATLAB ofrece entorno integrado y soporte centralizado. \\
+\midrule
+5. Curva de Aprendizaje & Sintaxis clara, considerada fácil de aprender para programación general. & Sintaxis intuitiva para operaciones matemáticas, puede ser más fácil para ingenieros al inicio. & Para IA, dependerá de la familiaridad con conceptos y bibliotecas específicas. \\
+\midrule
+6. Rendimiento & Código Python puro puede ser lento. Bibliotecas como NumPy (C/Fortran) son cruciales. & Altamente optimizado para operaciones matriciales. Funciones subyacentes compiladas. & Con bibliotecas adecuadas, Python puede igualar a MATLAB. MATLAB destaca en facilidad de vectorización. \\
+\midrule
+7. Bibliotecas para IA/ML & \seqsplit{Extremadamente rico: Scikit-learn, TensorFlow, PyTorch, Keras, XGBoost, LightGBM, spaCy, NLTK, etc.} & \seqsplit{Toolboxes específicos: Deep Learning Toolbox, Statistics and Machine Learning Toolbox, Fuzzy Logic Toolbox, Reinforcement Learning Toolbox, etc.} & Python lidera en variedad e innovación de bibliotecas IA/ML de código abierto (especialmente Deep Learning). Toolboxes de MATLAB son completos pero pueden ser menos flexibles. \\
+\midrule
+8. Integración & Excelente para integración con otros sistemas, desarrollo web (Django, Flask), scripting. & Buena integración con productos MathWorks (Simulink). Puede interactuar con C/C++, Java, Python. & Python es más versátil para sistemas IA de extremo a extremo integrados con web/móvil. \\
+\midrule
+9. Visualización de Datos & Matplotlib (fundamental), Seaborn (estadística), Plotly (interactiva), Bokeh. & Funciones de graficación 2D y 3D potentes e integradas. Interfaz gráfica. & Ambas ofrecen excelentes capacidades. Matplotlib es flexible pero puede requerir más código. MATLAB suele ser más directo. \\
+\midrule
+10. Depuración (Debugging) & Buenos depuradores en IDEs (PyCharm, VS Code). \texttt{pdb} (línea de comandos). & Depurador integrado en el IDE de MATLAB. & Ambos entornos ofrecen herramientas robustas. \\
+\midrule
+11. Manejo de Errores & Excepciones (\texttt{try-except-finally}). & Manejo de errores con \texttt{try-catch}, \texttt{error()}, \texttt{warning()}. & Ambos tienen mecanismos sólidos. \\
+\midrule
+12. Programación Orientada a Objetos (POO) & Soporte completo y natural para POO. & Soporte para POO (basado en clases), aunque muchos lo usan proceduralmente. & La POO es más idiomática en Python para grandes sistemas. \\
+\midrule
+13. Aplicaciones Típicas en IA & Desarrollo de modelos ML/DL, NLP, Visión por Computadora, prototipado, despliegue. & Simulación, diseño de sistemas de control con IA, procesamiento de señales, desarrollo para hardware específico. & Python domina en investigación y desarrollo DL. MATLAB es fuerte en simulación y aplicaciones de ingeniería con toolboxes especializados. \\
+\end{longtable}
+
+\vspace{1cm} % Espacio antes de la siguiente tabla
+\newpage
+\begin{longtable}{
+  >{\bfseries}L{0.25\textwidth} % Tarea / Concepto (Negrita)
+  L{0.35\textwidth}             % Python
+  L{0.32\textwidth}             % MATLAB
+}
+\caption{Comparativa de Sintaxis y Comandos Comunes: Python vs. MATLAB} \label{tab:python_matlab_sintaxis} \\
+\toprule
+Tarea / Concepto & Python (a menudo con NumPy/Pandas) & MATLAB \\
+\midrule
+\endfirsthead
+
+\multicolumn{3}{c}%
+{{\bfseries Tabla \thetable\ continuada de la página anterior}} \\
+\toprule
+Tarea / Concepto & Python (a menudo con NumPy/Pandas) & MATLAB \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{3}{r}{{Continúa en la siguiente página}} \\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+% --- Contenido de la Tabla de Sintaxis ---
+Comentarios & \texttt{\# Esto es un comentario} & \texttt{\% Esto es un comentario} \\
+\midrule
+Ayuda de una función & \texttt{help(nombre\_funcion)} o \texttt{nombre\_funcion?} (en IPython/Jupyter) & \texttt{help nombreFuncion} o \texttt{doc nombreFuncion} \\
+\midrule
+Definición de Variable & \texttt{a = 10} \newline \texttt{b = "hola"} \newline \texttt{c = [1, 2, 3]} & \texttt{a = 10;} \newline \texttt{b = 'hola';} \newline \texttt{c = [1, 2, 3];} \\
+\midrule
+Mostrar Variable & \texttt{print(a)} & \texttt{disp(a)} o \texttt{a} (sin \texttt{;}) \\
+\midrule
+Limpiar Consola & Depende del entorno (no hay comando estándar universal) & \texttt{clc} \\
+\midrule
+Limpiar Variables & \texttt{del variable} o reiniciar kernel. & \texttt{clear variable} o \texttt{clear all} \\
+\midrule
+Vector Fila & \texttt{import numpy as np} \newline \texttt{v = np.array([1, 2, 3])} & \texttt{v = [1, 2, 3]} o \texttt{v = [1 2 3]} \\
+\midrule
+Vector Columna & \texttt{v = np.array([[1], [2], [3]])} \newline o \texttt{np.array([1,2,3]).reshape(-1,1)} & \texttt{v = [1; 2; 3]} \\
+\midrule
+Matriz & \texttt{M = np.array([[1, 2], [3, 4]])} & \texttt{M = [1, 2; 3, 4]} o \texttt{M = [1 2; 3 4]} \\
+\midrule
+Indexación (1er elemento) & \texttt{v[0]} (basada en 0) & \texttt{v(1)} (basada en 1) \\
+\midrule
+Slicing (elementos 1 al 3) & \texttt{v[0:3]} (índice 3 no incluido) & \texttt{v(1:3)} (índice 3 incluido) \\
+\midrule
+Último elemento & \texttt{v[-1]} & \texttt{v(end)} \\
+\midrule
+Tamaño de Array/Matriz & \texttt{v.shape} o \texttt{M.shape} (NumPy) & \texttt{size(v)} o \texttt{size(M)} \\
+\midrule
+Número de Elementos & \texttt{v.size} (NumPy) & \texttt{numel(v)} \\
+\midrule
+Transpuesta & \texttt{M.T} o \texttt{np.transpose(M)} & \texttt{M'} (conjugada) o \texttt{M.'} (no conjugada) \\
+\midrule
+Suma de Elementos & \texttt{np.sum(v)} & \texttt{sum(v)} \\
+\midrule
+Producto Elemento a Elemento & \texttt{a * b} (arrays NumPy) & \texttt{a .* b} \\
+\midrule
+Producto Matricial & \texttt{np.dot(A, B)} o \texttt{A @ B} (Py 3.5+) & \texttt{A * B} \\
+\midrule
+Bucle \texttt{for} (0 a 4) & \texttt{for i in range(5):} \newline \texttt{    print(i)} & \texttt{for i = 0:4} \newline \texttt{    disp(i);} \newline \texttt{end} \\
+\midrule
+Condicional \texttt{if-else} & \texttt{if x > 0:} \newline \texttt{  print("Pos")} \newline \texttt{elif x < 0:} \newline \texttt{  print("Neg")} \newline \texttt{else:} \newline \texttt{  print("Cero")} & \texttt{if x > 0} \newline \texttt{  disp('Pos');} \newline \texttt{elseif x < 0} \newline \texttt{  disp('Neg');} \newline \texttt{else} \newline \texttt{  disp('Cero');} \newline \texttt{end} \\
+\midrule
+Definición de Función & \texttt{def mi\_func(a, b):} \newline \texttt{    return a + b} & \texttt{function c = mi\_func(a, b)} \newline \texttt{    c = a + b;} \newline \texttt{end} \\
+\midrule
+Graficar y vs x & \texttt{import matplotlib.pyplot as plt} \newline \texttt{plt.plot(x, y)} \newline \texttt{plt.show()} & \texttt{plot(x, y)} \\
+\midrule
+Título del Gráfico & \texttt{plt.title("Mi Grafico")} & \texttt{title('Mi Grafico')} \\
+\midrule
+Etiquetas de Ejes & \texttt{plt.xlabel("Eje X")} \newline \texttt{plt.ylabel("Eje Y")} & \texttt{xlabel('Eje X')} \newline \texttt{ylabel('Eje Y')} \\
+\midrule
+Cargar Datos (CSV) & \texttt{import pandas as pd} \newline \texttt{df = pd.read\_csv("datos.csv")} & \texttt{T = readtable("datos.csv");} (tablas) \newline o \texttt{M = csvread("datos.csv");} (numérico) \\
+\midrule
+Guardar Variables & \texttt{np.save("datos.npy", array\_np)} \newline o \texttt{df.to\_csv("datos.csv")} (Pandas) & \texttt{save('datos.mat', 'var1', 'var2')} \\
+\midrule
+Cargar Variables Guardadas & \texttt{array\_np = np.load("datos.npy")} & \texttt{load('datos.mat')} \\
+\midrule
+Aleatorios Uniformes [0,1) & \texttt{np.random.rand(3,2)} (matriz 3x2) & \texttt{rand(3,2)} (matriz 3x2) \\
+\midrule
+Aleatorios Gaussianos N(0,1) & \texttt{np.random.randn(3,2)} & \texttt{randn(3,2)} \\
+\end{longtable}
+
+% \normalsize % Si cambiaste a \small o \footnotesize, puedes restaurar a \normalsize después de la tabla si es necesario.
+% Lo dejo comentado para que el tamaño de fuente se aplique a todo el apéndice si así se desea.
+
+\subsubsection*{Notas Adicionales sobre la Comparativa de Sintaxis}
+\begin{itemize}
+    \item \textbf{Indexación:} Python utiliza indexación basada en 0 (el primer elemento es el índice 0), mientras que MATLAB utiliza indexación basada en 1 (el primer elemento es el índice 1). Esta es una diferencia fundamental que a menudo causa confusión al cambiar entre lenguajes.
+    \item \textbf{Orientación a Objetos vs. Funcional:} Muchas operaciones en Python que involucran arrays NumPy se realizan mediante métodos del objeto array (p.ej., \texttt{mi\_array.sum()}) o funciones del módulo NumPy (\texttt{np.sum(mi\_array)}). En MATLAB, la mayoría de las operaciones son funciones que toman la variable como argumento (p.ej., \texttt{sum(mi\_matriz)}).
+    \item \textbf{Punto y Coma (\texttt{;}):} En MATLAB, un punto y coma al final de una línea suprime la salida de esa operación en la Ventana de Comandos. En Python, el punto y coma no es necesario para terminar líneas (aunque puede usarse para separar múltiples sentencias en una misma línea, lo cual no es una práctica común).
+    \item \textbf{Bloques de Código:} Python utiliza la indentación para definir bloques de código (en bucles, condicionales, funciones, clases), mientras que MATLAB utiliza palabras clave como \texttt{end} para cerrar los bloques.
+\end{itemize}
+
+Esta tabla proporciona una visión general. La elección del lenguaje a menudo se reduce a las herramientas específicas necesarias para un proyecto, la experiencia del equipo y los requisitos de integración con otros sistemas. Ambos lenguajes son extremadamente capaces para tareas de IA.
+
+
+\newpage

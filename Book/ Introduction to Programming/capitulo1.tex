@@ -1,0 +1,221 @@
+% ===================================================================
+% || CAPÍTULO: PROGRAMACIÓN Y LA CONSOLA DE PYTHON              ||
+% ===================================================================
+
+\chapter{Los Lenguajes de Programación y Python}
+\label{chap:python_shell}
+
+\epigraph{\textit{La simplicidad es un prerrequisito para la fiabilidad.}}{Edsger W. Dijkstra}
+
+\lettrine[lines=3, findent=1pt, nindent=0pt]{E}{n} este capítulo sentaremos las bases para el resto del curso. Si ya has programado antes, parte de esto puede resultarte familiar, pero te recomendamos leer con atención de todos modos. Si nunca antes has programado, no te preocupes, estás en el lugar correcto para empezar.
+
+Aprenderás a interactuar con el intérprete de Python usando la \textbf{consola de Python}, una herramienta fundamental para la experimentación y el aprendizaje. Descubrirás la diferencia entre el \textit{modo interactivo}, donde puedes ejecutar comandos uno por uno y ver resultados inmediatos, y el \textit{modo script}, donde escribes, guardas y ejecutas programas completos.
+
+Además, exploraremos brevemente cómo las computadoras, que solo entienden código binario, pueden ejecutar las instrucciones que escribimos en un lenguaje de alto nivel como Python. Finalmente, escribirás, guardarás y ejecutarás tu primer programa en Python, dando el primer paso en este emocionante viaje de la programación.
+
+\newpage
+% --- SECCIÓN 2.1 ---
+\section{¿Por qué aprender un lenguaje de programación?}
+\label{sec:por_que_aprender}
+
+Las computadoras son herramientas poderosas. Pueden realizar todo tipo de tareas: comunicación, cálculo, gestión y manipulación de datos, modelado de fenómenos naturales y creación de imágenes, videos y música, solo por nombrar algunas. Sin embargo, las computadoras no leen la mente (todavía), por lo que debemos proporcionarles instrucciones para que puedan realizar estas tareas.
+
+Las computadoras no hablan lenguajes naturales (todavía), solo entienden \textbf{código binario}, el cual es ilegible para los humanos. Por ejemplo, una porción de un programa ejecutable podría verse así (en binario):
+
+\begin{verbatim}
+    0110101101101011 1100000000110101 1011110100100100
+    1010010100100100 0010100100010011 1110100100010101
+\end{verbatim}
+
+Esto es ininteligible. Ya es bastante difícil intentar leerlo, y sería aún peor si tuviéramos que escribir nuestros programas de esta manera. Las computadoras no hablan el lenguaje humano, y los humanos no hablan el lenguaje de las computadoras. Ese es un problema. La solución son los \textbf{lenguajes de programación}.
+
+Los lenguajes de programación nos permiten, como humanos, escribir instrucciones en una forma que podemos entender y sobre la que podemos razonar, para luego convertir estas instrucciones a una forma que una computadora pueda leer y ejecutar.
+
+Existe una enorme variedad de lenguajes de programación. Algunos son de \textbf{bajo nivel}, como el lenguaje ensamblador, donde hay aproximadamente una correspondencia uno a uno entre las instrucciones de la máquina y las instrucciones del lenguaje ensamblador. Otros son de \textbf{alto nivel}, como C++ o Python, que nos permiten escribir código de una manera mucho más abstracta y cercana al pensamiento humano.
+
+Observa cómo aumenta la abstracción en un programa 'Hola Mundo' a medida que pasamos del código máquina a Python:
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Figuras/cap01/fig01_1.png}
+    \caption{Aumento de la abstracción desde el código máquina hasta Python.}
+    \label{fig:abstraccion}
+\end{figure}
+
+En el caso de Python, simplemente decimos 'imprime esta cadena'. Este es el más abstracto de estos ejemplos; no necesitamos preocuparnos por los detalles de bajo nivel.
+
+\subsection{Compilación e interpretación}
+\label{subsec:compilacion_interpretacion}
+
+En términos generales, la \textbf{compilación} es un proceso mediante el cual el código fuente en algún lenguaje de programación se convierte en código binario para su ejecución en una arquitectura particular. El programa que realiza esta conversión se llama \textbf{compilador}. El compilador toma el código fuente como entrada y produce código máquina binario como salida.
+
+\begin{figure}[h!]
+    \centering
+    %% Aquí va la Figura 2.2 de la página 14 del PDF 'itpacs_cafiero.pdf'
+    \caption{Proceso de compilación (simplificado).}
+    \label{fig:compilacion}
+\end{figure}
+
+Los lenguajes interpretados funcionan de manera un poco diferente. Python es un lenguaje interpretado. En el caso de Python, se genera un código intermedio, y luego este código intermedio es leído y ejecutado por otro programa. Este código intermedio se llama \textbf{bytecode}.
+
+Aunque la diferencia entre compilación e interpretación no es tan tajante como se sugiere aquí, estas descripciones servirán para nuestros propósitos actuales.
+
+\subsubsection{El intérprete de Python}
+Python es un lenguaje interpretado con un bytecode intermedio. Aunque no necesitas entender todos los detalles de este proceso, es útil tener una idea general de lo que está sucediendo. Cuando ejecutas un programa de Python, el intérprete primero lee el código fuente, luego produce el bytecode intermedio y finalmente ejecuta cada instrucción en el bytecode.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Figuras/cap01/fig01-2.png}
+    \caption{Ejecución de un programa en Python.}
+    \label{fig:ejecucion_python}
+\end{figure}
+
+El proceso es el siguiente:
+\begin{enumerate}
+    \item Al invocar el intérprete de Python, le indicamos que lea y ejecute un programa.
+    \item El intérprete de Python lee el archivo de código fuente.
+    \item El intérprete de Python produce una representación intermedia en bytecode del programa.
+    \item El bytecode es ejecutado por la \textbf{Máquina Virtual de Python (PVM)}.
+    \item Esto resulta en la ejecución del programa y la visualización de la salida en la consola.
+\end{enumerate}
+
+Como puedes ver, suceden muchas cosas 'detrás de cámaras' cuando ejecutamos un programa en Python. Sin embargo, esto nos permite escribir programas en un lenguaje de alto nivel que nosotros, como humanos, podemos entender.
+
+% --- NUEVA SECCIÓN ---
+
+\section{Lenguajes de Programación: Un Panorama}
+\label{sec:lenguajes_programacion}
+
+Un algoritmo es una idea, un plan lógico. Para que una computadora pueda ejecutar ese plan, debemos comunicárselo en un lenguaje que pueda entender. Un \textbf{lenguaje de programación} es un lenguaje formal, compuesto por un conjunto de reglas sintácticas y semánticas, que permite a un programador escribir instrucciones para una computadora.
+
+A lo largo de la historia de la computación, han surgido miles de lenguajes, cada uno con sus propias fortalezas y diseñado para diferentes propósitos. Sin embargo, todos pueden clasificarse en un espectro basado en su \textbf{nivel de abstracción}: la distancia que existe entre el lenguaje y la arquitectura de hardware de la computadora. En este espectro, distinguimos principalmente entre lenguajes de bajo nivel y de alto nivel.
+
+\subsection{Lenguajes de bajo nivel: Máquina y ensamblador}
+\label{subsec:bajo_nivel}
+
+Los lenguajes de bajo nivel son aquellos que están más cerca del hardware de la computadora. Ofrecen poco o ningún nivel de abstracción, lo que significa que el programador debe tener un conocimiento profundo de la arquitectura específica del procesador (CPU) para el que está escribiendo. Proporcionan un control muy preciso sobre el hardware, pero a costa de una gran complejidad.
+
+\subsubsection{Lenguaje de Máquina}
+El \textbf{lenguaje de máquina} es el nivel más bajo posible. Es el único lenguaje que la CPU puede ejecutar directamente. Consiste en secuencias de bits (ceros y unos) que representan las instrucciones fundamentales que el procesador puede realizar, como sumar dos números, mover datos de una ubicación de memoria a otra o saltar a una nueva instrucción.
+
+\begin{itemize}
+    \item \textbf{Dependencia Total del Hardware:} El código máquina es específico para cada familia de procesadores (ej. x86, ARM, MIPS). Un programa en código máquina para un procesador Intel no funcionará en un procesador ARM de un teléfono móvil.
+    \item \textbf{Complejidad Extrema:} Programar directamente en binario es una tarea titánica, increíblemente lenta y extremadamente propensa a errores.
+\end{itemize}
+
+\paragraph{Ejemplo Conceptual:}
+Una simple instrucción como 'sumar el número 5 al valor del registro A' podría verse así en lenguaje de máquina (la representación es puramente ilustrativa):
+\begin{verbatim}
+    11000111 00000101
+\end{verbatim}
+Leer o escribir un programa de esta forma es prácticamente inviable para los seres humanos.
+
+\subsubsection{Lenguaje Ensamblador (Assembly Language)}
+Para solucionar la ilegibilidad del código máquina, se creó el \textbf{lenguaje ensamblador}. Este lenguaje es una representación simbólica del lenguaje de máquina, utilizando \textbf{mnemónicos} (palabras cortas y fáciles de recordar) para cada instrucción.
+
+Un programa especial llamado \textbf{ensamblador} (assembler) se encarga de traducir el código fuente escrito en ensamblador a su equivalente directo en código máquina.
+
+\begin{itemize}
+    \item \textbf{Abstracción Mínima:} Aunque es más legible que el binario, el programador todavía manipula directamente los registros del procesador, las direcciones de memoria y otras primitivas del hardware.
+    \item \textbf{Ventajas:} Permite un control absoluto sobre el hardware y la creación de programas extremadamente rápidos y eficientes en el uso de memoria.
+    \item \textbf{Uso Actual:} Se sigue utilizando en contextos muy específicos donde el rendimiento y el control son críticos, como en el desarrollo de sistemas operativos, drivers de dispositivos, sistemas embebidos y videojuegos de alto rendimiento.
+\end{itemize}
+
+\paragraph{Ejemplo Conceptual:}
+La instrucción anterior en lenguaje ensamblador podría ser:
+\begin{verbatim}
+    ADD AL, 5
+\end{verbatim}
+Esta línea es mucho más comprensible que su contraparte binaria, pero aún requiere saber qué es el registro 'AL'. Para una operación tan simple como `C = A + B`, el código en ensamblador podría requerir varias instrucciones:
+\begin{algorithm}
+   \begin{algorithmic}
+    \State \textbf{MOV} EAX, A  \Comment{Mover el valor de la variable A al registro EAX}
+    \State \textbf{ADD} EAX, B  \Comment{Sumar el valor de la variable B al registro EAX}
+    \State \textbf{MOV} C, EAX  \Comment{Mover el resultado del registro EAX a la variable C}
+\end{algorithmic} 
+\end{algorithm}
+
+
+\subsection{Lenguajes de alto nivel: Características y ventajas}
+\label{subsec:alto_nivel}
+
+La gran mayoría de la programación moderna se realiza utilizando \textbf{lenguajes de alto nivel}. Estos lenguajes se caracterizan por su alto nivel de abstracción, ocultando los complejos detalles del hardware y permitiendo al programador centrarse en la lógica del problema que desea resolver.
+
+\subsubsection{Características Principales}
+\begin{itemize}
+    \item \textbf{Sintaxis Cercana al Lenguaje Humano:} Utilizan palabras del inglés y notación matemática convencional, lo que los hace mucho más fáciles de leer, escribir y entender. La operación `C = A + B` se escribe exactamente así en la mayoría de estos lenguajes.
+    
+    \item \textbf{Independencia de la Máquina (Portabilidad):} Un programa escrito en un lenguaje de alto nivel puede, por lo general, ejecutarse en diferentes arquitecturas de computadora (Windows, macOS, Linux, etc.) con pocas o ninguna modificación. Un programa llamado \textbf{compilador} o \textbf{intérprete} se encarga de traducir el código de alto nivel al código máquina específico de la plataforma de destino.
+    
+    \item \textbf{Gestión Automática de Memoria:} El programador no necesita preocuparse por los detalles de bajo nivel como la asignación y liberación de memoria, una fuente común de errores graves.
+    
+    \item \textbf{Abstracción de Datos y Procedimientos:} Permiten crear estructuras de datos complejas y reutilizar código a través de funciones y objetos, lo que facilita la construcción de aplicaciones grandes y sofisticadas.
+\end{itemize}
+
+\subsubsection{Ventajas}
+Las características anteriores se traducen en ventajas significativas para el desarrollo de software:
+\begin{itemize}
+    \item \textbf{Mayor Productividad:} Se escribe menos código para lograr el mismo resultado, lo que acelera drásticamente el tiempo de desarrollo.
+    \item \textbf{Facilidad de Mantenimiento:} El código es más fácil de leer y entender, lo que simplifica la tarea de encontrar y corregir errores (depuración) y de añadir nuevas funcionalidades en el futuro.
+    \item \textbf{Menor Curva de Aprendizaje:} Son mucho más fáciles de aprender para los principiantes.
+\end{itemize}
+
+Python, el lenguaje central de este libro, es un ejemplo perfecto de un lenguaje de alto nivel. Otros ejemplos populares incluyen Java, C++, C\#, JavaScript, Ruby y Swift.
+
+\section{¿Por qué Python?}
+\label{sec:por_que_python}
+
+Python es un lenguaje de programación de \textbf{alto nivel}, \textbf{interpretado} y de \textbf{propósito general}. Fue creado a finales de la década de 1980 por Guido van Rossum en los Países Bajos. Su filosofía de diseño enfatiza la legibilidad del código con un uso significativo de la sangría. Sus construcciones de lenguaje y su enfoque orientado a objetos tienen como objetivo ayudar a los programadores a escribir código claro y lógico para proyectos de pequeña y gran escala.
+
+\subsection{Antecedentes históricos}
+\label{subsec:historia_python}
+
+Python tiene una historia interesante. En 1982, Guido van Rossum , el creador de Python, comenzó a trabajar en el CWI, un instituto nacional de investigación holandés. Se unió a un equipo que estaba diseñando un nuevo lenguaje de programación, llamado ABC, para la enseñanza y la creación de prototipos. La simplicidad de ABC era ideal para principiantes, pero el lenguaje carecía de las características necesarias para escribir programas avanzados.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Figuras/cap01/van.png}
+    \caption{Guido van Rossum , el creador de Python}
+    \label{fig:empresas_python}
+\end{figure}
+
+Varios años después, van Rossum se unió a un equipo diferente en el CWI que trabajaba en un sistema operativo. El equipo necesitaba una forma más sencilla de escribir programas para monitorear computadoras y analizar datos. Los lenguajes comunes en la década de 1980 eran (y siguen siendo) difíciles de usar para este tipo de programas. Van Rossum imaginó un nuevo lenguaje que tendría una sintaxis simple, como ABC, pero que también proporcionaría características avanzadas que los profesionales necesitarían.
+
+Al principio, van Rossum comenzó a trabajar en este nuevo lenguaje como un pasatiempo durante su tiempo libre. Nombró al lenguaje \textbf{Python} porque era fanático del grupo de comedia británico Monty Python. Durante el año siguiente, él y sus colegas utilizaron Python con éxito muchas veces para trabajos reales. Van Rossum finalmente decidió compartir Python con la comunidad de programadores en línea. Compartió libremente todo el código fuente de Python para que cualquiera pudiera escribir y ejecutar programas en Python.
+
+La primera versión de Python, conocida como Versión 0.9.0, apareció en 1991, unos seis años después de C++ y cuatro años antes de Java. Las decisiones de van Rossum de hacer el lenguaje simple pero avanzado, adecuado para tareas cotidianas y disponible gratuitamente en línea, contribuyeron al éxito a largo plazo de Python.
+
+\subsection{Características de Python}
+Python se ha convertido en uno de los lenguajes de programación más populares del mundo por varias razones clave:
+
+\begin{itemize}
+    \item \textbf{Sintaxis simple y legible:} La sintaxis de Python es limpia y se asemeja al inglés, lo que lo hace más fácil de aprender y leer en comparación con otros lenguajes. Esto reduce la carga cognitiva del programador y le permite concentrarse en la resolución de problemas.
+    
+    \item \textbf{Versatilidad:} Python es un lenguaje de propósito general, lo que significa que se puede utilizar en una amplia gama de aplicaciones, desde el desarrollo web y la ciencia de datos hasta la inteligencia artificial y la automatización de tareas.
+    
+    \item \textbf{Amplia biblioteca estándar:} Python viene con una vasta biblioteca de módulos y funciones predefinidos que permiten a los programadores realizar muchas tareas comunes sin tener que escribir código desde cero.
+    
+    \item \textbf{Comunidad activa y gran ecosistema:} Python cuenta con una comunidad de desarrolladores muy activa y solidaria. Esto ha dado lugar a un enorme ecosistema de bibliotecas y frameworks de terceros (como NumPy, Pandas, Django, etc.) que amplían aún más las capacidades del lenguaje.
+\end{itemize}
+
+\subsection{Aplicaciones de Python}
+La flexibilidad de Python ha llevado a su adopción en numerosas industrias y campos de estudio. Algunos de los usos más comunes de Python incluyen:
+
+\begin{itemize}
+    \item \textbf{Desarrollo Web (Backend):} Frameworks como Django y Flask permiten a los desarrolladores construir aplicaciones web robustas y escalables.
+    
+    \item \textbf{Ciencia de Datos y Machine Learning:} Con bibliotecas como NumPy, Pandas, Scikit-learn y TensorFlow, Python se ha convertido en el lenguaje de facto para el análisis de datos, la visualización y la inteligencia artificial.
+    
+    \item \textbf{Automatización y Scripting:} La simplicidad de Python lo hace ideal para escribir scripts que automatizan tareas repetitivas, como la manipulación de archivos o la extracción de datos de sitios web.
+    
+    \item \textbf{Desarrollo de Software:} Python se utiliza para crear una variedad de aplicaciones, desde herramientas de escritorio hasta videojuegos.
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Figuras/cap01/pythonrating.png}
+    \caption{Popularidad de los lenguajes de programación a lo largo del tiempo.}
+    \label{fig:empresas_python}
+\end{figure}
+
+En resumen, aprender Python no solo te proporciona una habilidad de programación fundamental, sino que también te abre las puertas a una amplia gama de oportunidades profesionales en algunos de los campos tecnológicos más demandados y de más rápido crecimiento.

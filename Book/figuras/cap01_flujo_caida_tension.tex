@@ -1,0 +1,39 @@
+% Figura: diagrama de flujo — verificación de caída de tensión en una línea
+\begin{tikzpicture}[
+    node distance=0.9cm,
+    font=\small,
+    terminador/.style={rectangle, rounded corners=8pt, draw=black, thick,
+                        fill=gray!10, minimum width=3.6cm, minimum height=0.9cm, align=center},
+    proceso/.style={rectangle, draw=black, thick,
+                     fill=blue!6, minimum width=6.4cm, minimum height=1cm, align=center, text width=6cm},
+    decision/.style={diamond, draw=black, thick, aspect=2.6,
+                      fill=orange!8, minimum width=4.4cm, minimum height=1.6cm, align=center, inner sep=2pt},
+    entradasalida/.style={trapezium, draw=black, thick, trapezium left angle=70,
+                            trapezium right angle=110,
+                            fill=green!6, minimum width=6.4cm, minimum height=1cm, align=center, text width=5.8cm},
+    salidacorta/.style={trapezium, draw=black, thick, trapezium left angle=70,
+                          trapezium right angle=110,
+                          fill=green!6, minimum width=3.6cm, minimum height=0.9cm, align=center, text width=3.2cm},
+    flecha/.style={-{Latex[length=2.5mm]}, thick}
+]
+\node[terminador] (inicio) {Inicio};
+\node[entradasalida, below=of inicio] (entrada)
+    {Leer $I$, $R$, $X$, $\cos\varphi$, $\mathrm{longitud}$, $V_{\text{nominal}}$, límite};
+\node[proceso, below=of entrada] (calculo1)
+    {Calcular $\Delta V = I \cdot \mathrm{longitud} \cdot (R\cos\varphi + X\sin\varphi)$};
+\node[proceso, below=of calculo1] (calculo2)
+    {Calcular $\%\Delta V = (\Delta V / V_{\text{nominal}}) \times 100$};
+\node[decision, below=of calculo2] (decision) {$\%\Delta V >$ límite?};
+\node[salidacorta, below=1.7cm of decision, xshift=-2.4cm] (fuera) {Fuera de norma};
+\node[salidacorta, below=1.7cm of decision, xshift=2.4cm] (dentro) {Dentro de norma};
+\node[terminador, below=2.4cm of decision] (fin) {Fin};
+
+\draw[flecha] (inicio) -- (entrada);
+\draw[flecha] (entrada) -- (calculo1);
+\draw[flecha] (calculo1) -- (calculo2);
+\draw[flecha] (calculo2) -- (decision);
+\draw[flecha] (decision.west) -| (fuera.north) node[midway, above, font=\scriptsize] {sí};
+\draw[flecha] (decision.east) -| (dentro.north) node[midway, above, font=\scriptsize] {no};
+\draw[flecha] (fuera.south) |- (fin.west);
+\draw[flecha] (dentro.south) |- (fin.east);
+\end{tikzpicture}

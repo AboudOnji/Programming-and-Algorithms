@@ -1,0 +1,15 @@
+% Figura: niveles de abstracción, del código máquina a Python
+\begin{tikzpicture}[
+    font=\small,
+    nivel/.style={rectangle, draw=black, thick, minimum width=8.6cm, minimum height=1.05cm, align=left, text width=8.2cm, inner xsep=8pt}
+]
+\node[nivel, fill=red!6] (maquina) at (0,0)
+    {\textbf{Código máquina:} \texttt{01101100 01101111 01101100}};
+\node[nivel, fill=orange!8] (ensamblador) at (0,1.4)
+    {\textbf{Ensamblador:} \texttt{MOV EAX, MSG} \quad \texttt{CALL PRINT}};
+\node[nivel, fill=blue!6] (python) at (0,2.8)
+    {\textbf{Python:} \texttt{print('¡Hola, Mundo!')}};
+
+\draw[-{Latex[length=2.5mm]}, thick] ($(maquina.west)+(-0.9,0)$) -- ($(python.west)+(-0.9,0)$)
+    node[midway, sloped, above, font=\scriptsize] {mayor abstracción};
+\end{tikzpicture}

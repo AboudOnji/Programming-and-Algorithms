@@ -1,0 +1,4 @@
+\begin{Verbatim}[commandchars=\\\{\}]
+(research) \PYGZdl{} pip \PYGZhy{}\PYGZhy{}version
+pip 26.0.1 from /home/usuario/miniforge3/envs/research/lib/python3.11/site\PYGZhy{}packages/pip (python 3.11)
+\end{Verbatim}

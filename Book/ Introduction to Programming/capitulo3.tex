@@ -1,0 +1,549 @@
+% ===================================================================
+% || CAPÍTULO 2: PRIMEROS PASOS CON PYTHON                       ||
+% ===================================================================
+
+\chapter{Primeros Pasos con Python}
+\label{chap:primeros_pasos}
+
+\epigraph{\textit{Los programas deben escribirse para que los lean las personas y, solo incidentalmente, para que los ejecuten las máquinas.}}{Hal Abelson}
+
+\lettrine[lines=3, findent=1pt, nindent=0pt]{U}{} na vez que hemos explorado los conceptos fundamentales de la algoritmia, es hora de dar el siguiente paso: traducir nuestras ideas lógicas a un lenguaje que la computadora pueda ejecutar. Este capítulo te guiará en tus primeros pasos con Python, un lenguaje conocido por su simplicidad y potencia.
+
+Comenzaremos con la tradición de todo programador: escribir un programa 'Hola, Mundo'. A partir de ahí, exploraremos los elementos esenciales que componen un programa en Python, como las variables, los tipos de datos y los operadores. Al final de este capítulo, serás capaz de escribir programas sencillos que realicen cálculos, interactúen con el usuario y muestren resultados.
+\newpage
+% --- SECCIÓN 2.1 ---
+
+\label{sec:intro_python}
+
+\section{Tu primer programa}
+\label{subsec:primer_programa}
+
+Por tradición, el primer programa que se escribe al aprender un nuevo lenguaje es el programa 'Hola, Mundo'. Este simple programa tiene como único objetivo mostrar el mensaje \texttt{¡Hola, Mundo!} en la pantalla. Es una excelente manera de verificar que tu entorno de programación está configurado correctamente y de familiarizarte con la sintaxis básica del lenguaje.
+
+En Python, este programa se reduce a una sola línea de código, lo que demuestra la concisión del lenguaje.
+
+\begin{lstlisting}[language=Python, caption={El programa 'Hola, Mundo' en Python.}, label={lst:hola_mundo}]
+print('¡Hola, Mundo!')
+\end{lstlisting}
+
+La instrucción \texttt{print()} es una \textbf{función} incorporada en Python que se utiliza para mostrar resultados en la consola. Todo lo que se encuentre dentro de los paréntesis (en este caso, el texto entre comillas) es lo que la función mostrará.
+
+\subsection{Más allá del 'Hola, Mundo'}
+
+Una vez que hemos saludado al mundo, podemos empezar a realizar tareas más interesantes. Las computadoras son, en esencia, calculadoras increíblemente rápidas. Podemos usar Python para realizar operaciones aritméticas directamente.
+
+\begin{lstlisting}[language=Python, caption={Realizando cálculos aritméticos simples.}, label={lst:calculos_simples}]
+# Suma de dos numeros
+print(2 + 3)
+
+# Resta
+print(10 - 4)
+
+# Multiplicacion
+print(5 * 7)
+
+# Division
+print(20 / 4)
+\end{lstlisting}
+
+Cuando ejecutes el código anterior, la salida en la consola será:
+\begin{verbatim}
+5
+6
+35
+5.0
+\end{verbatim}
+
+Observa que el resultado de la división es \texttt{5.0} y no \texttt{5}. Esto se debe a que Python trata el resultado de cualquier división como un número de punto flotante (un número con decimales), incluso si el resultado es un número entero.
+
+También podemos combinar texto y cálculos en una sola instrucción \texttt{print()}, separando los elementos con comas.
+
+\begin{lstlisting}[language=Python, caption={Combinando texto y resultados de cálculos.}, label={lst:texto_y_calculos}]
+# Podemos anadir texto para describir el resultado
+print('La suma de 15 + 7 es:', 15 + 7)
+
+# O calcular el area de un rectangulo
+print('El area de un rectangulo de 5x8 es:', 5 * 8)
+\end{lstlisting}
+
+Estos ejemplos iniciales demuestran la simplicidad y legibilidad de Python. Con una sola función, \texttt{print()}, ya somos capaces de mostrar mensajes y realizar cálculos básicos, sentando las bases para los programas más complejos que construiremos a lo largo de este libro.
+
+\section{Elementos Básicos de un Programa en Python}
+\label{subsec:elementos_basicos}
+
+Todo programa, sin importar su complejidad, se construye a partir de unos pocos elementos fundamentales. Al igual que un idioma se compone de palabras, frases y reglas gramaticales, un programa en Python se compone de datos, variables para almacenar esos datos, y sentencias para manipularlos. En esta sección, desglosaremos estos componentes esenciales.
+
+\subsection{Variables y Constantes: Conceptos y declaración}
+
+En programación, una \textbf{variable} es un nombre que se utiliza para referirse a un valor almacenado en la memoria de la computadora. Piensa en una variable como una caja etiquetada en la que puedes guardar información para usarla más tarde. La gran ventaja es que el contenido de esta 'caja' puede cambiar durante la ejecución del programa.
+
+Para crear una variable en Python y asignarle un valor, utilizamos el operador de asignación \texttt{=}.
+
+\begin{lstlisting}[language=Python, caption={Asignación de variables.}, label={lst:asignacion_variables}]
+# Se asigna el valor 25 a la variable 'edad'
+edad = 25
+
+# Se asigna el texto 'Juan' a la variable 'nombre'
+nombre = 'Juan'
+
+# Se muestra el contenido de las variables
+print(nombre)
+print(edad)
+\end{lstlisting}
+
+Una de las características de Python es que no es necesario declarar el tipo de una variable antes de usarla; el tipo se infiere automáticamente del valor que se le asigna.
+
+Por otro lado, una \textbf{constante} es un tipo de variable cuyo valor no debería cambiar una vez que ha sido asignado. Python no tiene una forma estricta de imponer que una variable sea constante, pero por convención, los programadores escriben los nombres de las constantes en mayúsculas para indicar que su valor debe permanecer fijo.
+
+\begin{lstlisting}[language=Python, caption={Uso de constantes por convención.}, label={lst:constantes}]
+# Constante que representa el valor de PI
+PI = 3.14159
+
+# Constante para la velocidad de la luz en m/s
+VELOCIDAD_LUZ = 299792458
+
+# Uso de la constante en un calculo
+radio = 5
+area = PI * (radio * radio)
+print('El area del circulo es:', area)
+\end{lstlisting}
+
+\subsection{Tipos de Datos Primitivos}
+
+Cada valor en Python tiene un \textbf{tipo de dato}, que determina qué tipo de información representa y qué operaciones se pueden realizar con él. Los tipos de datos más básicos y comunes se conocen como primitivos.
+
+\begin{itemize}
+    \item \textbf{Enteros (\texttt{int}):} Representan números enteros, sin parte decimal. Pueden ser positivos, negativos o cero.
+    
+    \begin{lstlisting}[language=Python]
+numero_de_estudiantes = 150
+temperatura_exterior = -5
+\end{lstlisting}
+
+    \item \textbf{Flotantes (\texttt{float}):} Representan números reales, es decir, números con parte decimal. Se utilizan para valores que requieren precisión.
+    
+    \begin{lstlisting}[language=Python]
+precio_producto = 99.95
+altura_promedio = 1.75
+\end{lstlisting}
+
+    \item \textbf{Cadenas de texto (\texttt{str}):} Representan una secuencia de caracteres. Se definen encerrando el texto entre comillas simples (\texttt{'}) o dobles (\texttt{'}).
+    
+    \begin{lstlisting}[language=Python]
+saludo = 'Hola, bienvenido al curso'
+letra = 'A'
+\end{lstlisting}
+
+    \item \textbf{Booleanos (\texttt{bool}):} Representan uno de dos valores de verdad: \texttt{True} (verdadero) o \texttt{False} (falso). Son fundamentales para la toma de decisiones en los programas.
+    
+    \begin{lstlisting}[language=Python]
+es_mayor_de_edad = True
+ha_terminado = False
+\end{lstlisting}
+\end{itemize}
+
+\subsection{Entrada y salida de datos: Las funciones input() y print()}
+
+Un programa útil casi siempre necesita interactuar con el usuario. Esta interacción se logra mediante la entrada y salida de datos.
+
+\paragraph{Salida de datos con \texttt{print()}:}
+Como ya hemos visto, la función \texttt{print()} es la herramienta principal para mostrar información en la consola. Puede mostrar el contenido de variables, texto literal o los resultados de expresiones.
+
+\begin{lstlisting}[language=Python, caption={Ejemplos de uso de la función print().}, label={lst:ejemplos_print}]
+# Muestra un mensaje literal
+print('Bienvenido a la calculadora de areas.')
+
+# Muestra el contenido de una variable
+base = 10
+altura = 5
+print('La base del triangulo es:', base)
+
+# Muestra el resultado de una operacion
+area = (base * altura) / 2
+print('El area calculada es:', area)
+\end{lstlisting}
+
+\paragraph{Entrada de datos con \texttt{input()}:}
+Para que un programa pueda recibir información del usuario, utilizamos la función \texttt{input()}. Esta función muestra un mensaje (conocido como \textit{prompt}) en la consola, espera a que el usuario escriba algo y presione 'Enter', y luego devuelve el texto introducido por el usuario.
+
+Es \textbf{muy importante} recordar que la función \texttt{input()} \textbf{siempre} devuelve los datos como una cadena de texto (\texttt{str}). Si necesitamos trabajar con esa entrada como un número, debemos convertirla explícitamente.
+
+\begin{lstlisting}[language=Python, caption={Uso de input() y conversión de tipos.}, label={lst:ejemplos_input}]
+# Pedir el nombre del usuario (se guarda como texto)
+nombre_usuario = input('Por favor, introduce tu nombre: ')
+print('Hola,', nombre_usuario)
+
+# Pedir la edad del usuario
+edad_texto = input('Ahora, introduce tu edad: ')
+
+# Convertir la edad de texto a un numero entero
+edad_numero = int(edad_texto)
+
+# Realizar un calculo con la edad
+edad_en_diez_anios = edad_numero + 10
+print('En diez anios, tendras', edad_en_diez_anios, 'anios.')
+
+# Se puede hacer la conversion en la misma linea
+base_rectangulo = float(input('Introduce la base del rectangulo: '))
+altura_rectangulo = float(input('Introduce la altura del rectangulo: '))
+area_rectangulo = base_rectangulo * altura_rectangulo
+print('El area del rectangulo es:', area_rectangulo)
+\end{lstlisting}
+
+\section{Operadores y Expresiones}
+\label{subsec:operadores_expresiones}
+
+Una vez que sabemos cómo almacenar datos en variables, el siguiente paso es aprender a manipularlos. Aquí es donde entran en juego los \textbf{operadores} y las \textbf{expresiones}.
+
+Una \textbf{expresión} es una combinación de valores (como números o cadenas de texto), variables y operadores que Python puede evaluar para producir un resultado. La expresión más simple es un valor literal (como \texttt{5}) o una variable. Combinando operadores, podemos construir expresiones más complejas (como \texttt{5 * (velocidad - 2)}).
+
+\subsection{Operadores Aritméticos}
+Los operadores aritméticos se utilizan para realizar operaciones matemáticas comunes. Son los bloques de construcción para la mayoría de los cálculos en programación.
+
+\begin{description}
+    \item[Suma (+):] Suma dos valores.
+    \begin{lstlisting}[language=Python]
+resultado = 15 + 20.5
+print(resultado)  # Salida: 35.5
+    \end{lstlisting}
+
+    \item[Resta (-):] Resta el segundo valor del primero.
+    \begin{lstlisting}[language=Python]
+puntos_restantes = 100 - 33
+print(puntos_restantes)  # Salida: 67
+    \end{lstlisting}
+
+    \item[Multiplicación (*):] Multiplica dos valores.
+    \begin{lstlisting}[language=Python]
+costo_total = 4.50 * 3
+print(costo_total)  # Salida: 13.5
+    \end{lstlisting}
+
+    \item[División (/):] Divide el primer valor por el segundo. El resultado es siempre un número de punto flotante (\texttt{float}).
+    \begin{lstlisting}[language=Python]
+rebanadas_por_persona = 8 / 4
+print(rebanadas_por_persona)  # Salida: 2.0
+
+valor_medio = 15 / 2
+print(valor_medio) # Salida: 7.5
+    \end{lstlisting}
+
+    \item[Módulo (\%):] Devuelve el residuo de una división. Es extremadamente útil para determinar si un número es par o impar, entre otras cosas.
+    \begin{lstlisting}[language=Python]
+# ¿Es 10 par o impar?
+residuo = 10 % 2
+print(residuo)  # Salida: 0 (10 es par)
+
+# ¿Cuantos minutos sobran?
+total_segundos = 125
+minutos = 125 // 60
+segundos_sobrantes = 125 % 60
+print(segundos_sobrantes) # Salida: 5
+    \end{lstlisting}
+    
+    \item[Exponente (**):] Eleva el primer número a la potencia del segundo.
+    \begin{lstlisting}[language=Python]
+cuadrado = 5 ** 2
+print(cuadrado)  # Salida: 25
+
+cubo = 2 ** 3
+print(cubo)  # Salida: 8
+    \end{lstlisting}
+    
+    \item[División Entera (//):] Realiza una división y descarta la parte fraccionaria, devolviendo solo la parte entera del resultado.
+    \begin{lstlisting}[language=Python]
+cantidad_de_cajas = 27 // 4
+print(cantidad_de_cajas) # Salida: 6 (caben 6 cajas completas)
+
+resultado = 10 // 3
+print(resultado) # Salida: 3
+    \end{lstlisting}
+\end{description}
+
+\subsection{Prioridad de operaciones}
+Cuando una expresión contiene múltiples operadores, Python sigue un conjunto de reglas de \textbf{precedencia} para determinar el orden en que se evalúan. Este orden es similar al que se sigue en matemáticas (a menudo recordado por el acrónimo PEMDAS).
+
+El orden de precedencia para los operadores aritméticos es:
+\begin{enumerate}
+    \item Paréntesis \texttt{()}
+    \item Exponente \texttt{**}
+    \item Multiplicación \texttt{*}, División \texttt{/}, Módulo \texttt{\%} y División Entera \texttt{//} (se evalúan de izquierda a derecha)
+    \item Suma \texttt{+} y Resta \texttt{-} (se evalúan de izquierda a derecha)
+\end{enumerate}
+
+\begin{lstlisting}[language=Python, caption={Ejemplos de precedencia de operadores.}, label={lst:precedencia}]
+# La multiplicacion se hace antes que la suma
+resultado1 = 5 + 2 * 3
+print(resultado1)  # Salida: 11 (2*3=6, 5+6=11)
+
+# El exponente se hace antes que la resta
+resultado2 = 10 - 2 ** 3
+print(resultado2)  # Salida: 2 (2**3=8, 10-8=2)
+
+# Usando parentesis para cambiar el orden
+resultado3 = (5 + 2) * 3
+print(resultado3)  # Salida: 21 (5+2=7, 7*3=21)
+\end{lstlisting}
+
+\subsection{Operadores de Asignación}
+Además del operador de asignación básico \texttt{=}, Python ofrece operadores de asignación aumentados que combinan una operación aritmética con la asignación. Son una forma abreviada y eficiente de modificar el valor de una variable.
+
+Por ejemplo, para añadir 5 a una variable llamada \texttt{puntuacion}, en lugar de escribir \texttt{puntuacion = puntuacion + 5}, podemos usar el operador \texttt{+=}.
+
+\begin{lstlisting}[language=Python, caption={Uso de operadores de asignación aumentados.}, label={lst:asignacion_aumentada}]
+puntuacion = 100
+print('Puntuacion inicial:', puntuacion)
+
+# Anadir 5 a la puntuacion
+puntuacion += 5  # Equivalente a: puntuacion = puntuacion + 5
+print('Puntuacion despues de sumar:', puntuacion)
+
+# Restar 10
+puntuacion -= 10 # Equivalente a: puntuacion = puntuacion - 10
+print('Puntuacion despues de restar:', puntuacion)
+
+# Duplicar la puntuacion
+puntuacion *= 2  # Equivalente a: puntuacion = puntuacion * 2
+print('Puntuacion despues de duplicar:', puntuacion)
+
+# Dividir la puntuacion a la mitad
+puntuacion /= 2  # Equivalente a: puntuacion = puntuacion / 2
+print('Puntuacion despues de dividir:', puntuacion)
+\end{lstlisting}
+
+Existen operadores de asignación aumentados para todos los operadores aritméticos: \texttt{+=}, \texttt{-=}, \texttt{*=}, \texttt{/=}, \texttt{\%=}, \texttt{**=} y \texttt{//=}.
+
+\section{Conversión de Tipos de Datos (Casting)}
+\label{subsec:casting}
+
+En programación, es muy común necesitar cambiar el tipo de dato de un valor. Por ejemplo, cuando recibimos un número del usuario, Python lo interpreta como texto, y debemos convertirlo a un tipo numérico para poder realizar cálculos. Este proceso de transformar un valor de un tipo de dato a otro se conoce como \textbf{conversión de tipo} o \textbf{casting}.
+
+\subsection{Conversiones explícitas e implícitas}
+
+Existen dos tipos de conversión de datos en Python:
+
+\begin{description}
+    \item[Conversión implícita:] Ocurre de forma automática por el intérprete de Python cuando se realiza una operación entre tipos de datos compatibles. Generalmente, Python convierte el tipo de dato 'más simple' a uno 'más complejo' para evitar la pérdida de información. El caso más común es al mezclar enteros y flotantes.
+    
+    \begin{lstlisting}[language=Python, caption={Ejemplo de conversión implícita.}, label={lst:conversion_implicita}]
+entero = 10
+flotante = 5.5
+
+# Al sumar un int y un float, Python convierte implicitamente
+# el entero a flotante antes de realizar la operacion.
+resultado = entero + flotante
+
+print(resultado)       # Salida: 15.5
+print(type(resultado)) # Salida: <class 'float'>
+    \end{lstlisting}
+
+    \item[Conversión explícita:] Ocurre cuando el programador fuerza la conversión de un tipo de dato a otro utilizando funciones específicas. Esto es necesario cuando los tipos no son directamente compatibles o cuando queremos un tipo de dato específico como resultado, por ejemplo, al procesar la entrada del usuario.
+\end{description}
+
+\subsection{Funciones de conversión: int(), float() y str()}
+
+Python proporciona funciones incorporadas para realizar conversiones explícitas. Las más importantes son:
+
+\begin{description}
+    \item[\texttt{int(valor)}:] Convierte el \texttt{valor} a un entero.
+    \begin{itemize}
+        \item Si el valor es un \texttt{float}, trunca (elimina) la parte decimal.
+        \item Si el valor es una cadena de texto (\texttt{str}), la cadena debe representar un número entero válido.
+    \end{itemize}
+    \begin{lstlisting}[language=Python, caption={Uso de la función int().}]
+valor_flotante = 99.9
+entero_convertido = int(valor_flotante)
+print(entero_convertido)  # Salida: 99 (la parte decimal se pierde)
+
+numero_en_texto = '100'
+numero_real = int(numero_en_texto)
+print(numero_real * 2) # Salida: 200
+    \end{lstlisting}
+
+    \item[\texttt{float(valor)}:] Convierte el \texttt{valor} a un número de punto flotante.
+    \begin{itemize}
+        \item Si el valor es un \texttt{int}, le añade una parte decimal \texttt{.0}.
+        \item Si el valor es un \texttt{str}, la cadena debe representar un número válido (entero o decimal).
+    \end{itemize}
+    \begin{lstlisting}[language=Python, caption={Uso de la función float().}]
+valor_entero = 42
+flotante_convertido = float(valor_entero)
+print(flotante_convertido) # Salida: 42.0
+
+numero_en_texto = '3.1416'
+numero_pi = float(numero_en_texto)
+print(numero_pi) # Salida: 3.1416
+    \end{lstlisting}
+    
+    \item[\texttt{str(valor)}:] Convierte el \texttt{valor} a una cadena de texto. Esta función puede manejar prácticamente cualquier tipo de dato.
+    \begin{lstlisting}[language=Python, caption={Uso de la función str().}]
+edad = 25
+mensaje = 'El usuario tiene ' + str(edad) + ' anios.'
+print(mensaje) # Salida: El usuario tiene 25 anios.
+
+valor_booleano = True
+texto_booleano = str(valor_booleano)
+print(texto_booleano) # Salida: 'True'
+    \end{lstlisting}
+\end{description}
+
+La conversión explícita es una herramienta fundamental, especialmente al trabajar con la función \texttt{input()}, ya que nos permite tratar la información recibida del usuario de la manera correcta para la lógica de nuestro programa.
+
+\section{Ejercicios del Capítulo}
+\label{sec:ejercicios_cap2}
+
+\subsection{Ejercicios resueltos}
+\label{subsec:ejercicios_resueltos_cap2}
+
+A continuación, se presentan varios programas completos que aplican los conceptos vistos en este capítulo. Cada ejercicio incluye el planteamiento del problema, el código de la solución y un ejemplo de ejecución.
+
+\paragraph{Ejercicio 1: Calculadora de Índice de Masa Corporal (IMC).}
+Este programa solicita al usuario su peso en kilogramos y su altura en metros. Luego, calcula y muestra su Índice de Masa Corporal utilizando la fórmula: $\text{IMC} = \frac{\text{peso}}{\text{altura}^2}$.
+
+\begin{lstlisting}[language=Python, caption={Programa para calcular el IMC.}, label={lst:ej_imc}]
+# Programa para calcular el Indice de Masa Corporal (IMC)
+
+# 1. Saludo y solicitud de datos
+print("--- Calculadora de IMC ---")
+peso_kg = float(input("Introduce tu peso en kilogramos (ej. 70.5): "))
+altura_m = float(input("Introduce tu altura en metros (ej. 1.75): "))
+
+# 2. Realizar el calculo
+# La altura se eleva al cuadrado usando el operador **
+imc = peso_kg / (altura_m ** 2)
+
+# 3. Mostrar el resultado
+# Se usa la funcion round() para redondear el resultado a dos decimales
+print("--------------------------")
+print("Tu Indice de Masa Corporal (IMC) es:", round(imc, 2))
+\end{lstlisting}
+
+\textbf{Ejemplo de ejecución:}
+\begin{verbatim}
+--- Calculadora de IMC ---
+Introduce tu peso en kilogramos (ej. 70.5): 80
+Introduce tu altura en metros (ej. 1.75): 1.80
+--------------------------
+Tu Indice de Masa Corporal (IMC) es: 24.69
+\end{verbatim}
+
+\paragraph{Ejercicio 2: Conversor de Días a Años, Semanas y Días.}
+Este programa pide al usuario un número total de días y lo descompone en años, semanas y días restantes. Es un excelente ejemplo del uso de la división entera (\texttt{//}) y el operador módulo (\texttt{\%}).
+
+\begin{lstlisting}[language=Python, caption={Programa para convertir días.}, label={lst:ej_dias}]
+# Programa para descomponer un numero de dias
+
+# 1. Solicitud de datos
+print("--- Conversor de Dias ---")
+total_dias = int(input("Introduce el numero total de dias: "))
+
+# 2. Calculos con division entera y modulo
+dias_en_anio = 365
+dias_en_semana = 7
+
+# Calcular anios y los dias que sobran
+anios = total_dias // dias_en_anio
+dias_restantes = total_dias % dias_en_anio
+
+# De los dias restantes, calcular semanas y dias finales
+semanas = dias_restantes // dias_en_semana
+dias_finales = dias_restantes % dias_en_semana
+
+# 3. Mostrar el resultado
+print("--------------------------")
+print(total_dias, "dias equivalen a:")
+print("-", anios, "anio(s)")
+print("-", semanas, "semana(s)")
+print("-", dias_finales, "dia(s)")
+\end{lstlisting}
+
+\textbf{Ejemplo de ejecución:}
+\begin{verbatim}
+--- Conversor de Dias ---
+Introduce el numero total de dias: 1000
+--------------------------
+1000 dias equivalen a:
+- 2 anio(s)
+- 38 semana(s)
+- 4 dia(s)
+\end{verbatim}
+
+\paragraph{Ejercicio 3: Calculadora de Costo de un Viaje.}
+Este programa calcula el costo total de gasolina para un viaje, solicitando la distancia, el consumo del vehículo (km por litro) y el precio por litro de gasolina.
+
+\begin{lstlisting}[language=Python, caption={Programa para calcular el costo de un viaje.}, label={lst:ej_viaje}]
+# Programa para calcular el costo de gasolina de un viaje
+
+# 1. Bienvenida y solicitud de datos
+print("--- Calculadora de Costo de Viaje ---")
+distancia_km = float(input("Distancia del viaje en kilometros: "))
+consumo_kpl = float(input("Consumo del vehiculo (km por litro): "))
+precio_gasolina = float(input("Precio por litro de gasolina: "))
+
+# 2. Realizar los calculos
+# Primero, calcular cuantos litros se necesitan
+litros_necesarios = distancia_km / consumo_kpl
+
+# Segundo, calcular el costo total
+costo_total = litros_necesarios * precio_gasolina
+
+# 3. Mostrar el desglose y el resultado final
+print("---------------------------------------")
+print("Litros de gasolina necesarios:", round(litros_necesarios, 2))
+print("El costo total del viaje sera de: $", round(costo_total, 2), "MXN")
+\end{lstlisting}
+
+\textbf{Ejemplo de ejecución:}
+\begin{verbatim}
+--- Calculadora de Costo de Viaje ---
+Distancia del viaje en kilometros: 450
+Consumo del vehiculo (km por litro): 15.5
+Precio por litro de gasolina: 24.10
+---------------------------------------
+Litros de gasolina necesarios: 29.03
+El costo total del viaje sera de: $ 699.71 MXN
+\end{verbatim}
+\subsection{Ejercicios propuestos}
+
+\paragraph{Ejercicio 1: Calculadora de Propinas.}
+Escribe un programa que calcule el monto total a pagar en un restaurante. El programa debe solicitar al usuario el costo de la cuenta y el porcentaje de propina que desea dejar. Luego, debe calcular y mostrar el monto de la propina y el total a pagar, ambos redondeados a dos decimales.
+
+\textbf{Ejemplo de ejecución:}
+\begin{verbatim}
+--- Calculadora de Propinas ---
+Introduce el total de la cuenta: 550.75
+Introduce el porcentaje de propina a dejar (ej. 15): 18
+---------------------------------
+Monto de la propina: $ 99.14
+Total a pagar: $ 649.89
+\end{verbatim}
+
+\paragraph{Ejercicio 2: Intercambio de Valores.}
+Escribe un programa que solicite al usuario dos valores, que pueden ser números o texto. Almacena estos valores en dos variables, \texttt{x} y \texttt{y}. Luego, intercambia el contenido de estas variables (sin usar una tercera variable temporal) y muestra sus nuevos valores.
+
+\textbf{Ejemplo de ejecución:}
+\begin{verbatim}
+--- Intercambio de Valores ---
+Introduce el valor para x: 100
+Introduce el valor para y: 200
+---------------------------------
+Valores originales:
+x = 100
+y = 200
+---------------------------------
+Valores despues del intercambio:
+x = 200
+y = 100
+\end{verbatim}
+
+\paragraph{Ejercicio 3: Tiempo Estimado de Llegada.}
+Crea un programa que calcule el tiempo de viaje en horas y minutos. El programa debe pedir al usuario la distancia del viaje en kilómetros y la velocidad promedio en kilómetros por hora.
+
+\textbf{Ejemplo de ejecución:}
+\begin{verbatim}
+--- Calculadora de Tiempo de Viaje ---
+Introduce la distancia en km: 535
+Introduce la velocidad promedio en km/h: 110
+---------------------------------------
+El tiempo de viaje estimado es: 4 horas y 51 minutos.
+\end{verbatim}

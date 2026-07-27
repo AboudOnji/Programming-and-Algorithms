@@ -1,0 +1,19 @@
+% Figura: organización física de una computadora
+\begin{tikzpicture}[
+    node distance=1.1cm and 1.6cm,
+    font=\small,
+    bloque/.style={rectangle, draw=black, thick, fill=blue!6, minimum width=3cm, minimum height=1cm, align=center},
+    cpu/.style={rectangle, draw=black, thick, fill=orange!10, minimum width=3.4cm, minimum height=1.8cm, align=center},
+    flecha/.style={{Latex[length=2.2mm]}-{Latex[length=2.2mm]}, thick}
+]
+\node[bloque] (entrada) {Dispositivos\\de entrada};
+\node[cpu, right=of entrada] (cpu) {UCP\\[2pt]\footnotesize (UC + UAL)};
+\node[bloque, right=of cpu] (salida) {Dispositivos\\de salida};
+\node[bloque, below=of cpu] (memoria) {Memoria\\principal (RAM)};
+\node[bloque, below=of memoria] (secundaria) {Memoria\\secundaria};
+
+\draw[flecha] (entrada) -- (cpu);
+\draw[flecha] (cpu) -- (salida);
+\draw[flecha] (cpu) -- (memoria);
+\draw[flecha] (memoria) -- (secundaria);
+\end{tikzpicture}

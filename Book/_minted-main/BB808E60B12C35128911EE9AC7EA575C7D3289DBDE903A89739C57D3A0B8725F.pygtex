@@ -1,0 +1,9 @@
+\begin{Verbatim}[commandchars=\\\{\}]
+(analisis\PYGZus{}datos\PYGZus{}ing) \PYGZdl{} python \PYGZhy{}c \PYGZdq{}import numpy, pandas, matplotlib; \PYGZbs{}
+print(\PYGZsq{}numpy\PYGZsq{}, numpy.\PYGZus{}\PYGZus{}version\PYGZus{}\PYGZus{}); \PYGZbs{}
+print(\PYGZsq{}pandas\PYGZsq{}, pandas.\PYGZus{}\PYGZus{}version\PYGZus{}\PYGZus{}); \PYGZbs{}
+print(\PYGZsq{}matplotlib\PYGZsq{}, matplotlib.\PYGZus{}\PYGZus{}version\PYGZus{}\PYGZus{})\PYGZdq{}
+numpy 2.4.6
+pandas 3.0.3
+matplotlib 3.11.1
+\end{Verbatim}

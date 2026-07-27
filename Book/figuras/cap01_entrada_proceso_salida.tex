@@ -1,0 +1,24 @@
+% Figura: ciclo entrada -> proceso -> salida de una computadora
+\begin{tikzpicture}[
+    font=\small,
+    computadora/.style={rectangle, draw=black, thick, minimum width=7.5cm, minimum height=3.4cm},
+    programa/.style={rectangle, draw=black, thick, fill=blue!6, minimum width=3.6cm, minimum height=1.2cm, align=center},
+    flecha/.style={-{Latex[length=2.5mm]}, thick}
+]
+\node[computadora] (comp) {};
+\node[align=center, anchor=north] at (comp.north) [yshift=-0.35cm] {\textbf{COMPUTADORA}};
+\node[programa] (prog) at ($(comp.center)+(0.7,-0.3)$) {Programa};
+
+\coordinate (entradaBase) at ($(comp.south west)+(1.0,-1.6)$);
+\coordinate (entradaTop)  at ($(comp.south west)+(1.0,0)$);
+\coordinate (salidaTop)   at ($(comp.south east)+(-1.4,0)$);
+\coordinate (salidaBase)  at ($(comp.south east)+(-1.4,-1.6)$);
+
+\draw[flecha] (entradaBase) -- (entradaTop);
+\draw[flecha] (salidaTop) -- (salidaBase);
+
+\node[below=0.1cm of entradaBase, align=center, font=\scriptsize] {Datos de\\entrada};
+\node[right=0.15cm of entradaBase, font=\scriptsize\itshape] {(entrada)};
+\node[below=0.1cm of salidaBase, align=center, font=\scriptsize] {Datos de\\salida};
+\node[right=0.15cm of salidaBase, font=\scriptsize\itshape] {(resultados)};
+\end{tikzpicture}

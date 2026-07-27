@@ -1,0 +1,524 @@
+% ===================================================================
+% || CAPÍTULO 0: INTRODUCCIÓN A LOS LENGUAJES DE PROGRAMACIÓN    ||
+% ===================================================================
+
+\chapter{Introducción a las Computadoras}
+\label{chap:intro_computadoras}
+
+\epigraph{\textit{Una computadora puede ser llamada `inteligente` si logra engañar a una persona haciéndole creer que es un humano.}}{Alan Turing}
+
+\lettrine[lines=3, findent=1pt, nindent=0pt]{L}{} as computadoras electrónicas modernas son, sin duda, uno de los productos más influyentes del siglo XXI. Se han convertido en dispositivos esenciales en nuestra vida diaria, transformando la manera en que vivimos, trabajamos y nos comunicamos. Desde realizar cálculos a velocidades asombrosas hasta gestionar la información que define nuestro mundo, estas máquinas son herramientas indispensables en prácticamente todos los campos de la sociedad.
+
+Sin embargo, una computadora por sí sola es inútil. Su verdadero poder reside en los \textbf{programas}, que son listas de instrucciones detalladas que le indican qué hacer. Para escribir estos programas y, por ende, comunicarnos con ellas, utilizamos \textbf{lenguajes de programación}. La razón principal para aprender a programar es, precisamente, utilizar la computadora como una herramienta para resolver problemas de manera eficiente y creativa.
+
+Este capítulo introductorio explora los conceptos fundamentales sobre la organización de una computadora, sus componentes físicos (hardware) y lógicos (software), y el fascinante mundo de los lenguajes de programación que nos permiten darles vida.
+\newpage
+% --- SECCIÓN 1.1 ---
+\section{¿Qué es una computadora?}
+\label{sec:que_es_computadora}
+
+Una \textbf{computadora}\footnote{En España está muy extendido el término \textbf{ordenador} (del francés \textit{ordinateur}). En la mayoría de los países de América se utiliza \textbf{computadora} (del inglés \textit{computer}), mientras que el masculino \textbf{computador} es de uso mayoritario en Chile y Colombia. La Real Academia Española (RAE) acepta los tres términos como sinónimos.} es un dispositivo electrónico diseñado para procesar información y obtener resultados. Es capaz de ejecutar cálculos complejos y tomar decisiones lógicas a velocidades millones de veces más rápidas que un ser humano.
+
+En un sentido amplio, una computadora es en realidad un \textbf{sistema de computadora}, compuesto por dos partes distintas e inseparables: el \textbf{hardware} y el \textbf{software}.
+\begin{itemize}
+    \item \textbf{Hardware:} Es el equipo físico, los componentes tangibles de la computadora y sus periféricos (teclado, pantalla, disco duro, etc.).
+    \item \textbf{Software:} Es el conjunto de programas e instrucciones que le dicen al hardware qué tareas debe realizar.
+\end{itemize}
+
+Las computadoras procesan \textbf{datos} bajo el control de estos programas. Los datos se introducen en la computadora (entrada), se procesan y se produce un resultado (salida). Este ciclo de procesamiento de la información es la base de todo lo que hace una computadora.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Figuras/Cap0/fig0-1.png}
+    \caption{Proceso de información en una computadora.}
+    \label{fig:proceso_informacion}
+\end{figure}
+
+\subsection{Origen de las computadoras}
+\label{subsec:origen_computadoras}
+
+La historia de la computación moderna es relativamente reciente, pero sus avances han sido exponenciales.
+\begin{itemize}
+    \item \textbf{Los pioneros:} La primera computadora digital fue diseñada a finales de los años 30 por el Dr. John Atanasoff y Clifford Berry. Sin embargo, la primera computadora electrónica de propósito general fue la \textbf{ENIAC} (1946), una máquina de 30 toneladas financiada por el ejército de EE.UU.
+    \item \textbf{La Arquitectura de Von Neumann:} En 1946, el matemático John Von Neumann propuso el revolucionario concepto de \textbf{computadora con programa almacenado}, donde las instrucciones del programa se guardan en la misma memoria que los datos. Esta idea, conocida como "arquitectura de Von Neumann", es la base de prácticamente todas las computadoras digitales actuales.
+    \item \textbf{La revolución del microchip:} Las primeras computadoras usaban tubos de vacío, eran enormes y lentas. Los avances en semiconductores y la invención del transistor y el circuito integrado permitieron crear máquinas cada vez más pequeñas, rápidas y económicas.
+    \item \textbf{La era del PC:} En la década de los 70, surgieron las primeras microcomputadoras (Altair, Apple). El punto de inflexión llegó el 12 de agosto de 1981, cuando IBM presentó su primer \textbf{PC (Personal Computer)}, un éxito instantáneo que convirtió a la computadora en un dispositivo de uso generalizado.
+\end{itemize}
+
+\subsection{Clasificación de las computadoras}
+\label{subsec:clasificacion_computadoras}
+
+Las computadoras modernas se pueden clasificar según su tamaño, potencia y aplicación:
+\begin{itemize}
+    \item \textbf{Computadoras Personales (PC):} Son las más populares y abarcan desde las computadoras de escritorio (\textit{desktop}) hasta las portátiles (\textit{laptops} o \textit{notebooks}).
+    \item \textbf{Servidores:} Son computadoras de gran potencia diseñadas para gestionar y administrar redes, compartir archivos y recursos, y alojar sitios web.
+    \item \textbf{Estaciones de Trabajo (Workstations):} Son computadoras de escritorio de alto rendimiento, con capacidades gráficas y de cálculo superiores a un PC estándar, destinadas a tareas técnicas y científicas.
+    \item \textbf{Minicomputadoras:} De rango medio, utilizadas en centros de investigación, fábricas y departamentos científicos. Hoy en día, su nicho se solapa a menudo con el de los servidores potentes.
+    \item \textbf{Grandes Computadoras (Mainframes):} Máquinas de enorme potencia y capacidad de almacenamiento, utilizadas por bancos, gobiernos, universidades e industrias para procesar grandes volúmenes de transacciones.
+    \item \textbf{Supercomputadoras:} Son las más potentes y sofisticadas. Utilizan miles de procesadores en paralelo para realizar cálculos extremadamente complejos, aplicados en campos como la meteorología, la investigación científica, la biotecnología y la industria aeroespacial.
+\end{itemize}
+Además, existe una creciente gama de \textbf{microcomputadoras de mano} (\textit{handheld computers}), como los \textit{smartphones} y las PDAs, que integran potentes capacidades de cómputo en dispositivos portátiles.
+
+\section{Organización física de una computadora}
+\label{sec:organizacion_fisica}
+
+Como ya se ha mencionado, los dos componentes principales de una computadora son el hardware y el software. El hardware es el equipo físico, mientras que el software es el conjunto de instrucciones (programas) que le indican al hardware qué debe hacer.
+
+La mayoría de las computadoras, sin importar su tamaño, comparten una organización física común, como se muestra en la Figura \ref{fig:organizacion_fisica}. Constan de cinco componentes principales:
+\begin{enumerate}
+    \item \textbf{Dispositivos de entrada:} Permiten introducir datos en la computadora (ej. teclado, ratón).
+    \item \textbf{Dispositivos de salida:} Muestran los resultados del procesamiento (ej. monitor, impresora).
+    \item \textbf{Unidad Central de Proceso (UCP o CPU):} Es el "cerebro" de la computadora. Se compone a su vez de la Unidad de Control (UC) y la Unidad Aritmético-Lógica (UAL).
+    \item \textbf{Memoria Principal (o central):} Almacena temporalmente los programas y datos que se están utilizando.
+    \item \textbf{Memoria Secundaria (o externa):} Almacena programas y datos de forma permanente (ej. disco duro, memorias USB).
+\end{enumerate}
+
+\begin{figure}[h!]
+    \centering
+   \includegraphics[width=0.9\textwidth]{Figuras/Cap0/fig0-2.png}
+    \caption{Organización física de una computadora.}
+    \label{fig:organizacion_fisica}
+\end{figure}
+
+Para que un programa se pueda ejecutar, primero debe ser transferido desde la memoria secundaria a la memoria principal. Los datos, que pueden provenir de un dispositivo de entrada o de un archivo en memoria secundaria, también se cargan en la memoria principal. La UCP accede a estos datos y al programa, los manipula y almacena los resultados nuevamente en la memoria principal. Finalmente, estos resultados pueden ser mostrados en un dispositivo de salida o guardados de forma permanente en la memoria secundaria.
+
+Uno de los componentes fundamentales de un PC es la \textbf{placa base} (\textit{motherboard}), un gran circuito impreso que conecta los elementos más importantes: el zócalo del microprocesador (UCP), los zócalos de memoria, las ranuras de expansión y diversos puertos y conectores. Los datos se mueven entre la UCP y el resto de los componentes a través de canales de datos llamados \textbf{buses}.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Figuras/Cap0/fig0-3.png}
+    \caption{Detalle de la Unidad Central de Proceso.}
+    \label{fig:ucp_detalle}
+\end{figure}
+
+\subsection{Dispositivos de Entrada/Salida (E/S): periféricos}
+\label{subsec:dispositivos_es}
+
+Los dispositivos de Entrada/Salida (E/S) son los componentes que permiten la comunicación entre la computadora y el usuario o el mundo exterior. Se conocen comúnmente como \textbf{periféricos}, ya que suelen ser externos a la unidad central de la computadora.
+
+\begin{itemize}
+    \item \textbf{Dispositivos de Entrada:} Sirven para introducir datos (información) en la computadora para su procesamiento. Los datos se leen desde estos dispositivos y se almacenan en la memoria central. En esencia, convierten la información del mundo exterior en señales eléctricas que la computadora puede entender. Los dispositivos de entrada más comunes son el \textbf{teclado} y el \textbf{ratón} (\textit{mouse}). Otros ejemplos incluyen escáneres, micrófonos, cámaras web y lectores de códigos de barras.
+    
+    \item \textbf{Dispositivos de Salida:} Permiten representar los resultados del procesamiento de datos. El dispositivo de salida por excelencia es la \textbf{pantalla} o \textbf{monitor}. Otros dispositivos importantes son las \textbf{impresoras}, que producen una copia física de los resultados (copia dura o \textit{hard copy}), y los altavoces. En contraste, la información en la pantalla se considera una copia blanda (\textit{soft copy}), ya que es temporal.
+\end{itemize}
+
+Frecuentemente, el teclado y la pantalla se consideran una única unidad funcional llamada \textbf{terminal}, que es el puesto de trabajo básico para la interacción con la computadora.
+
+\subsection{La memoria principal}
+\label{subsec:memoria_principal}
+
+La memoria de una computadora es el componente donde se almacenan los datos de entrada, los programas que se van a ejecutar y los resultados intermedios y finales del procesamiento. En la mayoría de las computadoras, existen dos tipos de memoria principal: RAM y ROM.
+
+\begin{description}
+    \item[Memoria de Acceso Aleatorio (RAM):] La \textbf{RAM} (\textit{Random Access Memory}) es la memoria de trabajo de la computadora. Se utiliza para almacenar de forma \textbf{temporal} los programas y los datos con los que está operando en un momento dado. Para que un programa pueda ejecutarse, debe ser cargado desde la memoria secundaria (como el disco duro) a la RAM. Su principal característica es la alta velocidad de acceso, que permite al procesador leer y escribir información rápidamente. Sin embargo, la RAM es una memoria \textbf{volátil}, lo que significa que su contenido se pierde cuando la computadora se apaga.
+    
+    \item[Memoria de Sólo Lectura (ROM):] La \textbf{ROM} (\textit{Read-Only Memory}) almacena datos o programas de forma \textbf{permanente}. Como su nombre indica, es una memoria de sólo lectura, lo que significa que su contenido es grabado por el fabricante y no puede ser modificado por el usuario. La ROM es \textbf{no volátil}, por lo que la información no se pierde al apagar la computadora. Típicamente, almacena programas básicos esenciales para el arranque del sistema, como la BIOS (\textit{Basic Input/Output System}).
+\end{description}
+
+Para acelerar aún más el acceso a los datos, los procesadores modernos utilizan una memoria intermedia de alta velocidad llamada \textbf{memoria caché}, que se sitúa entre el procesador y la RAM para almacenar los datos y las instrucciones utilizadas más frecuentemente.
+
+\subsection{Unidades de medida de memoria}
+\label{subsec:unidades_medida_memoria}
+
+La memoria central de una computadora es una zona de almacenamiento organizada en miles o millones de unidades de almacenamiento individuales llamadas \textbf{celdas} o \textbf{posiciones de memoria}. La unidad de información más pequeña que puede tratar una computadora es el \textbf{bit} (dígito binario), que puede tomar uno de dos valores: 0 o 1.
+
+Los bits se agrupan en unidades más grandes. La más común es el \textbf{byte}, que es un grupo de 8 bits. Un byte es, por lo general, la cantidad de memoria necesaria para almacenar un solo carácter, como una letra o un número.
+
+\begin{figure}[h!]
+    \centering
+   \includegraphics[width=0.3\textwidth]{Figuras/Cap0/fig0-4.png}
+    \caption{Relación entre un bit y un byte.}
+    \label{fig:bit_byte}
+\end{figure}
+
+Dado que el byte es una unidad muy pequeña, se utilizan múltiplos para describir la capacidad de la memoria. Sin embargo, en computación, estos múltiplos se basan en potencias de 2, ya que es un sistema binario.
+
+\begin{longtable}{lllp{3cm}p{3cm}}
+    \toprule
+    \textbf{Unidad} & \textbf{Abreviatura} & \textbf{Equivalencia} & \textbf{Nº de Bytes (exacto)} & \textbf{Aproximación Decimal} \\
+    \midrule
+    \endhead
+    Byte & B & 8 bits & 1 & \\
+    Kilobyte & KB & 1.024 bytes & $2^{10}$ & $\approx 10^3$ (mil) \\
+    Megabyte & MB & 1.024 KB & $2^{20}$ & $\approx 10^6$ (millón) \\
+    Gigabyte & GB & 1.024 MB & $2^{30}$ & $\approx 10^9$ (mil millones) \\
+    Terabyte & TB & 1.024 GB & $2^{40}$ & $\approx 10^{12}$ (billón) \\
+    Petabyte & PB & 1.024 TB & $2^{50}$ & $\approx 10^{15}$ (mil billones) \\
+    \bottomrule
+    \caption{Unidades de medida de almacenamiento de memoria.}
+    \label{tab:unidades_memoria}
+\end{longtable}
+
+Es importante notar la diferencia entre la medida binaria (1 KB = 1024 bytes), usada para la capacidad de la memoria RAM, y la aproximación decimal (1 KB $\approx$ 1000 bytes), que a menudo es utilizada por los fabricantes de dispositivos de almacenamiento como discos duros.
+
+Cada celda de memoria tiene dos conceptos importantes asociados: su \textbf{dirección} y su \textbf{contenido}. La dirección es un número único que identifica la posición de la celda dentro de la memoria, mientras que el contenido es la información (los bits) almacenada en esa celda. El conjunto total de direcciones únicas se conoce como \textbf{espacio de direccionamiento}.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Figuras/Cap0/fig0-5.png}
+    \caption{Memoria central de una computadora, mostrando direcciones y contenido.}
+    \label{fig:memoria_central}
+\end{figure}
+
+\subsection{El procesador}
+\label{subsec:procesador}
+
+El procesador o \textbf{Unidad Central de Proceso (UCP)}, también conocido por sus siglas en inglés \textbf{CPU} (\textit{Central Processing Unit}), es el cerebro y el corazón de la computadora. Controla el funcionamiento de todos los demás componentes y realiza las funciones de procesamiento de datos.
+
+La UCP se encarga de interpretar y ejecutar las instrucciones de los programas, realizar las operaciones aritméticas y lógicas, y comunicarse con las demás partes de la máquina. En las computadoras modernas, este componente es un \textbf{microprocesador}, un circuito integrado complejo que se aloja en la placa base.
+
+La velocidad de un procesador se mide por su \textbf{frecuencia de reloj}, que indica el número de ciclos u operaciones que puede realizar por segundo. Esta velocidad se mide en \textbf{Hertzios (Hz)}. Dado que los procesadores actuales realizan millones o miles de millones de ciclos por segundo, sus velocidades se expresan comúnmente en \textbf{Megahercios (MHz)} o \textbf{Gigahercios (GHz)}. Por ejemplo, un procesador de 3 GHz puede realizar 3 mil millones de operaciones por segundo.
+
+\subsubsection{Generaciones de microprocesadores}
+Desde el primer PC de IBM en 1981, que utilizaba un procesador Intel 8088 a 4.77 MHz, la tecnología de los microprocesadores ha evolucionado a un ritmo vertiginoso. Fabricantes como \textbf{Intel} y \textbf{AMD} han lanzado numerosas generaciones de procesadores, cada una más potente y eficiente que la anterior. Hoy en día, es común encontrar procesadores con múltiples \textbf{núcleos} (\textit{cores}), como los Core Duo o Quad Core, que actúan como varios procesadores en un solo chip, permitiendo realizar múltiples tareas complejas de forma simultánea.
+
+\subsubsection{Proceso de ejecución de un programa}
+Cuando un programa se ejecuta, sus instrucciones y los datos que necesita se cargan desde la memoria secundaria (disco duro) a la memoria principal (RAM). La UCP recupera las instrucciones de la RAM, las decodifica y las ejecuta una por una. Los resultados intermedios se almacenan de nuevo en la RAM. Este ciclo de búsqueda, decodificación y ejecución se repite constantemente a una velocidad altísima, permitiendo el funcionamiento del software.
+
+% --- SECCIÓN 1.3 ---
+\section{Representación de la Información en las Computadoras}
+\label{sec:representacion_informacion}
+
+Una computadora es un sistema diseñado para procesar información de manera automática. Para ello, es fundamental entender cómo se representa dicha información internamente. Toda la información, ya sean textos, sonidos, imágenes o números, debe ser codificada en patrones de bits que puedan ser almacenados y procesados por los circuitos electrónicos de la computadora.
+
+\subsection{Representación de textos}
+\label{subsec:representacion_textos}
+
+La información textual se representa mediante un código donde a cada símbolo (letras, números, signos de puntuación) se le asigna un patrón de bits único. Un texto completo se almacena como una larga cadena de estos patrones de bits. Los caracteres se suelen agrupar en las siguientes categorías:
+
+\begin{enumerate}
+    \item \textbf{Caracteres alfabéticos:} Letras mayúsculas y minúsculas (A-Z, a-z).
+    \item \textbf{Caracteres numéricos:} Los dígitos del sistema decimal (0-9).
+    \item \textbf{Caracteres especiales:} Símbolos ortográficos y matemáticos (\{, \}, \~n, !, ?, \&, etc.).
+    \item \textbf{Caracteres de control:} No son imprimibles y representan órdenes, como el salto de línea (NL) o el retorno de carro (CR).
+\end{enumerate}
+
+Al introducir un texto, cada carácter se codifica. Los códigos más utilizados son:
+
+\begin{itemize}
+    \item \textbf{Código ASCII (\textit{American Standard Code for Information Interchange}):} Es el más extendido. El ASCII básico utiliza 7 bits, permitiendo representar 128 caracteres. El \textbf{ASCII extendido} utiliza 8 bits (1 byte) para representar 256 caracteres, lo que permite incluir símbolos de otros idiomas, como el español.
+    
+    \item \textbf{Código EBCDIC (\textit{Extended Binary Coded Decimal Interchange Code}):} Utiliza 8 bits (256 caracteres) y fue históricamente adoptado por IBM para sus sistemas \textit{mainframe}.
+    
+    \item \textbf{Código Unicode:} Es el estándar moderno, diseñado para representar caracteres de prácticamente todos los idiomas del mundo. Utiliza un patrón de 16 bits, lo que le permite representar hasta 65,536 símbolos diferentes ($2^{16}$). Es fundamental para aplicaciones de software globales e Internet.
+\end{itemize}
+
+\subsection{Representación de valores numéricos}
+\label{subsec:representacion_numericos}
+
+Almacenar números como texto (por ejemplo, usando su código ASCII) es muy ineficiente. Por ejemplo, para almacenar el número 65 se necesitarían dos bytes (uno para el carácter '6' y otro para el '5'). Sin embargo, si se utiliza la \textbf{notación binaria}, con esos mismos dos bytes (16 bits) se podría almacenar un rango de números enteros desde 0 hasta 65,535. Por esta razón, los datos puramente numéricos se codifican en formato binario.
+
+Existen dos formas principales de representar datos numéricos: enteros y reales.
+
+\subsubsection{Representación de enteros}
+Los datos de tipo entero se representan en notación binaria. La memoria que ocupan depende del sistema, pero usualmente son 2, 4 u 8 bytes. Los enteros pueden ser:
+\begin{itemize}
+    \item \textbf{Con signo (\textit{signed}):} Pueden representar números positivos y negativos. Se utiliza un bit para indicar el signo.
+    \item \textbf{Sin signo (\textit{unsigned}):} Representan únicamente números positivos (y el cero), lo que permite alcanzar valores más grandes para el mismo número de bytes.
+\end{itemize}
+
+\subsubsection{Representación de reales}
+Los números reales son aquellos que tienen una parte decimal. En las computadoras se representan en \textbf{notación de coma flotante} (\textit{floating point}). Existen dos formas de expresar estos números:
+\begin{itemize}
+    \item \textbf{Notación de punto decimal:} Es la forma tradicional. Ejemplos: \texttt{12.35}, \texttt{0.00025}, \texttt{-52.321}.
+    \item \textbf{Notación exponencial (o científica):} Es muy útil para representar números muy grandes o muy pequeños. Utiliza una mantisa y un exponente de base 10, usualmente separados por la letra 'E' (figura \ref{fig:expo}).
+\end{itemize}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Figuras/Cap0/fig0-6.png}
+    \caption{La representación exponencial de los números}
+    \label{fig:expo}
+\end{figure}
+\begin{displayquote}
+\textbf{Ejemplos de notación exponencial:} \\
+\texttt{2.52E+8} equivale a 252,000,000 \\
+\texttt{8.34E-4} equivale a 0.000834 \\
+\texttt{-18.35e15} equivale a -18,350,000,000,000,000
+\end{displayquote}
+
+La precisión de los números reales (la cantidad de decimales que pueden almacenar con exactitud) depende del número de bytes que ocupen. Los tipos comunes son \texttt{float} (precisión simple) y \texttt{double} (precisión doble).
+
+\begin{table}[h!]
+\centering
+\caption{Tipos de datos numéricos y carácter comunes en C++.}
+\begin{tabular}{lll}
+\toprule
+\textbf{Tipo} & \textbf{Tamaño (típico)} & \textbf{Rango (aproximado)} \\
+\midrule
+\texttt{int} & 4 bytes & -2,147,483,648 a 2,147,483,647 \\
+\texttt{float} & 4 bytes & $10^{-38}$ a $10^{38}$ \\
+\texttt{double} & 8 bytes & $10^{-308}$ a $10^{308}$ \\
+\texttt{char} & 1 byte & Todos los caracteres ASCII \\
+\texttt{bool} & 1 byte & \texttt{true} (verdadero) y \texttt{false} (falso) \\
+\bottomrule
+\end{tabular}
+\label{tab:tipos_datos_cpp}
+\end{table}
+
+\subsection{Representación de imágenes}
+\label{subsec:representacion_imagenes}
+
+Las imágenes se digitalizan a través de periféricos como escáneres o cámaras. Al igual que cualquier otra información, una imagen se representa internamente como un patrón de bits. Existen dos métodos fundamentales para esta representación: mapas de bits y mapas de vectores.
+
+\subsubsection{Mapas de bits (Bitmaps)}
+En esta técnica, una imagen se considera una colección de puntos individuales, donde cada punto se denomina \textbf{píxel} (del inglés \textit{picture element}). El patrón de bits resultante se conoce como \textbf{mapa de bits}.
+\begin{itemize}
+    \item \textbf{Imágenes en blanco y negro:} Cada píxel se representa con un solo bit (0 para negro y 1 para blanco, o viceversa).
+    \item \textbf{Imágenes en color:} Cada píxel se representa por una combinación de bits que indican su color. La cantidad de bits por píxel (profundidad de color) determina cuántos colores se pueden representar. Por ejemplo, con 24 bits por píxel se pueden representar más de 16 millones de colores.
+\end{itemize}
+Los formatos de mapa de bits más comunes se muestran en la Tabla \ref{tab:formatos_bitmap}.
+
+\begin{table}[h!]
+\centering
+\caption{Formatos comunes de mapas de bits.}
+\begin{tabular}{lp{8cm}}
+\toprule
+\textbf{Formato} & \textbf{Origen y Descripción} \\
+\midrule
+\textbf{BMP} & Microsoft. Formato simple con alta calidad, pero ocupa mucho espacio. \\
+\textbf{JPEG} & Joint Photographic Experts Group. Buena calidad para fotografías, con compresión. \\
+\textbf{GIF} & CompuServe. Ideal para imágenes no naturales (logos, dibujos). Muy usado en la web. \\
+\bottomrule
+\end{tabular}
+\label{tab:formatos_bitmap}
+\end{table}
+
+\subsubsection{Mapas de vectores (Gráficos vectoriales)}
+A diferencia de los mapas de bits, los gráficos vectoriales no almacenan la información de cada píxel. En su lugar, la imagen se descompone en una colección de objetos geométricos como líneas, polígonos y textos, cada uno definido por sus atributos matemáticos (posición, tamaño, grosor, color, etc.).
+
+La principal ventaja de este método es que las imágenes vectoriales son escalables; es decir, se pueden ampliar o reducir a cualquier tamaño sin perder calidad, ya que la computadora simplemente recalcula las fórmulas matemáticas. Los formatos vectoriales más conocidos se muestran en la Tabla \ref{tab:formatos_vectoriales}.
+
+\begin{table}[h!]
+\centering
+\caption{Formatos comunes de mapas de vectores.}
+\begin{tabular}{ll}
+\toprule
+\textbf{Formato} & \textbf{Descripción} \\
+\midrule
+\textbf{IGES} & Estándar para intercambio de datos y modelos (ej. AutoCAD). \\
+\textbf{Pict} & Formato de Apple Computer para imágenes vectoriales. \\
+\textbf{EPS} & Encapsulated PostScript, de Adobe. \\
+\textbf{TrueType} & Formato de fuentes (tipografías) desarrollado por Apple y Microsoft. \\
+\bottomrule
+\end{tabular}
+\label{tab:formatos_vectoriales}
+\end{table}
+
+\section{Dispositivos de Almacenamiento Secundario}
+\label{sec:almacenamiento_secundario}
+
+La memoria secundaria proporciona capacidad de almacenamiento fuera de la UCP y de la memoria principal. A diferencia de la RAM, el almacenamiento secundario es \textbf{no volátil}, lo que significa que mantiene los datos y programas guardados incluso cuando se apaga la computadora. La información se conserva en unidades de almacenamiento denominadas \textbf{archivos} (\textit{files}).
+
+Las tecnologías de almacenamiento secundario más importantes son los discos magnéticos, los discos ópticos y las memorias flash.
+
+\subsection{Discos magnéticos}
+\label{subsec:discos_magneticos}
+La información se graba en la superficie magnética de un disco y se accede a ella mediante cabezales de lectura/escritura.
+\begin{itemize}
+    \item \textbf{Disquetes (\textit{Floppy Disk}):} Prácticamente en desuso, fueron un medio de almacenamiento portátil muy popular, con capacidades que raramente superaban los 1.44 MB.
+    \item \textbf{Discos Duros (\textit{Hard Disk}):} Son el principal dispositivo de almacenamiento en la mayoría de las computadoras. Se caracterizan por su gran capacidad (del orden de Gigabytes o Terabytes) y velocidad. Normalmente son internos, aunque también existen versiones externas y portátiles.
+\end{itemize}
+
+\subsection{Discos ópticos: CD-ROM y DVD}
+\label{subsec:discos_opticos}
+Utilizan un haz de láser para leer y grabar la información. Son muy resistentes y tienen gran capacidad.
+\begin{itemize}
+    \item \textbf{CD (Compact Disc):} Permiten almacenar alrededor de 700 MB. Existen diferentes tipos: \textbf{CD-ROM} (sólo lectura), \textbf{CD-R} (grabable una vez) y \textbf{CD-RW} (regrabable).
+    \item \textbf{DVD (Digital Versatile Disc):} Tienen una capacidad mucho mayor, desde 4.7 GB hasta 17 GB en los de doble capa. Al igual que los CDs, existen formatos grabables (\textbf{DVD-R}, \textbf{DVD+R}) y regrabables (\textbf{DVD-RW}, \textbf{DVD+RW}).
+    \item \textbf{Blu-ray y HD-DVD:} Son formatos de alta definición con capacidades aún mayores (de 25 GB a más de 50 GB), diseñados principalmente para video de alta calidad.
+\end{itemize}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Figuras/Cap0/fig0memoria.jpg}
+    \caption{Unidad de disco USB, unidad de DVD regrabable y lector de Blu-ray.}
+    \label{fig:unidades_disco}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Figuras/Cap0/fig0floppy.jpg}
+    \caption{Unidades de memoria (floppy) de generaciones anteriores}
+    \label{fig:unidades_disco}
+\end{figure}
+
+\subsection{Discos y memorias Flash USB}
+\label{subsec:flash_usb}
+Utilizan chips de memoria flash, que no son volátiles y permiten escribir y borrar datos de forma rápida y repetida. Son la tecnología detrás de:
+\begin{itemize}
+    \item \textbf{Memorias USB (\textit{Pen Drives}):} Pequeños dispositivos portátiles que se han convertido en el medio más popular para transportar archivos, con capacidades que van desde unos pocos Gigabytes hasta más de un Terabyte.
+    \item \textbf{Tarjetas de Memoria:} Utilizadas en cámaras digitales, teléfonos móviles y otros dispositivos (ej. SD, MicroSD, CompactFlash).
+    \item \textbf{Discos de Estado Sólido (SSD):} Actúan como discos duros pero utilizan memoria flash en lugar de platos magnéticos, lo que les confiere una velocidad de acceso mucho mayor.
+\end{itemize}
+
+
+\section{El software (los programas)}
+\label{sec:software}
+
+El software es el conjunto de instrucciones detalladas que controlan y coordinan los componentes de hardware de una computadora. Es la parte lógica del sistema informático y es lo que realmente permite a la máquina realizar tareas útiles. El proceso de escribir estas instrucciones se llama \textbf{programación}, y las personas que lo hacen son los \textbf{programadores}.
+
+Existen dos tipos principales de software, que funcionan como capas concéntricas sobre el hardware, como se ilustra en la Figura \ref{fig:relacion_software}.
+
+\begin{figure}[h!]
+    \centering
+     \includegraphics[width=0.7\textwidth]{Figuras/Cap0/fig0-7.png}
+    \caption{Relación entre programas de aplicación y programas del sistema.}
+    \label{fig:relacion_software}
+\end{figure}
+
+\subsection{Software del sistema}
+\label{subsec:software_sistema}
+
+El \textbf{software del sistema} es el conjunto de programas que gestiona los recursos de la computadora (procesador, memoria, periféricos) y sirve de plataforma para que el resto del software pueda funcionar. Es el intermediario entre el hardware y el software de aplicación. Los componentes más importantes del software del sistema son:
+
+\begin{itemize}
+    \item \textbf{Sistema Operativo (SO):} Es el programa más importante. Controla todas las actividades de la computadora, asigna recursos, gestiona archivos y proporciona la interfaz con la que interactúa el usuario. Ejemplos populares son Microsoft Windows, macOS y Linux.
+    \item \textbf{Programas de utilidad (o utilerías):} Son herramientas que realizan tareas de mantenimiento y gestión del sistema. Ejemplos incluyen los antivirus, compresores de archivos y herramientas de diagnóstico.
+    \item \textbf{Traductores de lenguaje:} Son programas que convierten el código escrito por los programadores en un lenguaje que la máquina puede entender. Se estudiarán más adelante.
+\end{itemize}
+
+\subsection{Software de aplicación}
+\label{subsec:software_aplicacion}
+
+El \textbf{software de aplicación} está diseñado para ayudar al usuario a realizar tareas específicas. Son los programas que usamos en nuestro día a día. Se pueden desarrollar con diferentes lenguajes y herramientas, y se ejecutan "sobre" el software del sistema. Algunos ejemplos son:
+
+\begin{itemize}
+    \item \textbf{Procesadores de texto:} Como Microsoft Word o Google Docs.
+    \item \textbf{Hojas de cálculo:} Como Microsoft Excel o Google Sheets.
+    \item \textbf{Navegadores web:} Como Chrome, Firefox o Safari.
+    \item \textbf{Bases de datos:} Como Oracle o Access.
+    \item \textbf{Videojuegos, reproductores multimedia, programas de diseño gráfico, etc.}
+\end{itemize}
+
+Los programas que aprenderemos a construir en este libro son, en esencia, software de aplicación.
+\section{Redes, Web y Web 2.0}
+\label{sec:redes_web}
+
+En la actualidad, las computadoras autónomas (\textit{standalone}) son cada vez menos comunes. La verdadera potencia de la computación moderna se desata cuando las máquinas se conectan entre sí para compartir recursos e información. Una \textbf{red} es un conjunto de computadoras conectadas entre sí. A diferencia de un \textit{mainframe}, que es una única computadora compartida por muchos usuarios, una red consta de muchas computadoras que comparten recursos.
+
+El uso de múltiples computadoras enlazadas para distribuir las tareas se denomina \textbf{proceso distribuido}, en contraste con el \textbf{proceso centralizado} donde todo el trabajo recae en una única máquina.
+
+\subsection{Redes de computadoras}
+Las redes se pueden clasificar según su alcance geográfico:
+\begin{itemize}
+    \item \textbf{Red de Área Local (LAN):} Conecta computadoras en un área limitada, como una oficina, un edificio o un campus universitario. Permite a los usuarios compartir recursos como impresoras o archivos almacenados en un servidor central.
+    \item \textbf{Red de Área Amplia (WAN):} Enlaza computadoras y redes LAN a través de grandes distancias geográficas. La WAN más grande y conocida es Internet.
+\end{itemize}
+
+Para organizar el proceso distribuido, existen dos modelos principales:
+\begin{description}
+    \item[Cliente-Servidor:] Es el modelo más popular. El sistema divide las tareas entre computadoras \textbf{clientes} y \textbf{servidores}. El cliente (normalmente el PC del usuario) solicita servicios o información. El servidor, una computadora más potente, posee los recursos, almacena y procesa los datos compartidos, y responde a las peticiones de los clientes. La web funciona bajo este modelo.
+    
+    \begin{figure}[h!]
+        \centering
+        \includegraphics[width=0.9\textwidth]{Figuras/Cap0/fig0-10.png}
+        \caption{Sistema de computadoras Cliente/Servidor.}
+        \label{fig:cliente_servidor}
+    \end{figure}
+
+    \item[Igual-a-Igual (Peer-to-Peer o P2P):] En este modelo, no existe un servidor central. Todas las computadoras de la red (pares o \textit{peers}) tienen el mismo estatus y pueden actuar tanto como clientes como servidores, compartiendo directamente sus recursos (potencia de procesamiento, espacio en disco) entre ellas.
+\end{description}
+
+\subsection{Internet y la World Wide Web}
+\textbf{Internet} es la red de redes global, una inmensa WAN que conecta millones de computadoras en todo el mundo. Sobre la infraestructura de Internet funcionan diversos servicios, siendo el más popular la \textbf{World Wide Web (WWW o Web)}.
+
+La Web, creada en 1989, es un sistema de estándares que permite almacenar, recuperar, formatear y visualizar información utilizando una arquitectura cliente/servidor. La información en la Web se organiza en \textbf{páginas web}, documentos que combinan texto, gráficos, sonidos y enlaces (hipervínculos). Una colección de páginas relacionadas se denomina \textbf{sitio web}.
+
+Para acceder a la Web se utiliza un programa llamado \textbf{navegador web} (\textit{browser}), como Chrome, Firefox o Edge. Las páginas web se construyen utilizando un lenguaje estándar de hipertexto llamado \textbf{HTML} (\textit{HyperText Markup Language}).
+
+\subsection{Web 2.0}
+El término \textbf{Web 2.0} se refiere a la evolución de la Web hacia una plataforma más participativa y colaborativa. En esta "segunda generación", el usuario deja de ser un consumidor pasivo de información para convertirse en un creador activo de contenido. La Web 2.0 se basa en tecnologías y conceptos como:
+\begin{itemize}
+    \item \textbf{Blogs y Wikis:} Plataformas para la publicación de contenido por parte de los usuarios.
+    \item \textbf{Redes Sociales:} Sitios que facilitan la interacción y colaboración entre personas.
+    \item \textbf{Aplicaciones Web Interactivas:} Uso de tecnologías como AJAX para crear experiencias de usuario más ricas y dinámicas, similares a las de las aplicaciones de escritorio.
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Figuras/Cap0/fig0_webs.jpg}
+    \caption{La evolución de la web y sus elementos}
+    \label{fig:web20}
+\end{figure}
+
+% --- NUEVA SECCIÓN ---
+\section{Las computadoras modernas}
+\label{sec:computadoras_modernas}
+
+El desarrollo de las computadoras modernas es el resultado del esfuerzo colectivo de grandes matemáticos, científicos e ingenieros, así como de los avances tanto en las teorías como en las tecnologías. Esta sección examina los fundamentos teóricos y técnicos de la computación y de las computadoras modernas para mostrar cómo funcionan internamente.
+
+\subsection{Computabilidad y Complejidad Computacional}
+\label{subsec:computabilidad_complejidad}
+
+Ahora surge la pregunta de cuán poderosa puede ser la máquina de computación descrita anteriormente. En particular, deberíamos preguntarnos:
+\begin{itemize}
+    \item ¿Qué problemas pueden o no pueden ser computados con una máquina de computación?
+    \item ¿Qué tan difícil es resolver un problema dado con una máquina de computación, asumiendo que la máquina puede tomar tantos pasos y usar tanta memoria como sea necesario para resolver el problema?
+\end{itemize}
+Responder al primer problema es el estudio de la \textbf{computabilidad}. Responder a la segunda pregunta es el estudio de la \textbf{complejidad computacional}.
+
+Un conocido problema de computabilidad fue planteado por David Hilbert, un famoso matemático alemán del siglo XIX. El décimo problema en su lista de 23 problemas matemáticos importantes que publicó en 1900 es el problema de la \textbf{decidibilidad}, que trata sobre encontrar un algoritmo que pueda determinar si una ecuación diofántica como $x^n + y^n = z^n$, donde n es un entero y mayor que 2, tiene soluciones enteras. Se demostró en 1970 que tal algoritmo no existe, lo que significa que el problema de decidir si una ecuación diofántica tiene soluciones enteras es irresoluble o incomputable.
+
+Entre las décadas de 1930 y 1940, antes de la existencia de las computadoras modernas, Alan Turing inventó una máquina abstracta simple pero poderosa llamada la \textbf{máquina de Turing}. Demostró que la máquina abstracta podía simular la lógica de cualquier algoritmo dado y, además, determinar si un algoritmo es computable. La operación de la máquina se detendrá si el algoritmo es incomputable. Durante el mismo tiempo, la computabilidad también fue bien estudiada por Alonzo Church basándose en el cálculo lambda. Los dos trabajos se entrelazaron más tarde en una teoría formal de la computación conocida como la \textbf{tesis de Church-Turing}.
+\subsection{La Construcción de las Computadoras Modernas}
+\label{subsec:construccion_computadoras}
+
+En general, las computadoras se pueden clasificar en dos tipos: \textbf{analógicas} y \textbf{digitales}. Las computadoras en uso hoy en día son casi todas digitales, pero las computadoras analógicas también tienen sus ventajas.
+
+\subsubsection{Computadoras Analógicas}
+Como máquina de cómputo, una computadora analógica utiliza las propiedades de ciertos objetos o fenómenos para \textit{analogizar} directamente los valores de las variables (como la velocidad de un vehículo) de un problema a resolver. Ejemplos de estas propiedades incluyen el voltaje y amperaje de la electricidad, el número de dientes de un engranaje, o incluso la longitud de una varilla de madera o metal.
+
+Las máquinas de cómputo analógicas a menudo se construían para un propósito especial, con una muy amplia gama de dificultades y complejidades. Históricamente, ya en el año 100 a.C., se construyeron complicadas máquinas de cómputo analógicas para diversas aplicaciones, desde la astronomía en la antigua Grecia hasta la máquina diferencial para resolver ecuaciones diferenciales a finales del siglo XIX y principios del XX.
+
+\subsubsection{Computadoras Digitales}
+A diferencia de las computadoras analógicas, las computadoras digitales utilizan secuencias de \textbf{dígitos} para representar los valores de las variables involucradas en los problemas a resolver. En las computadoras digitales, la representación de un problema por parte de la máquina es a menudo abstracta, sin analogía con el problema original.
+
+Teóricamente, las computadoras digitales que usamos hoy en día son todas de \textbf{base 2}, o \textbf{binarias}, aunque se ha demostrado que las computadoras de base 3 serían aún más eficientes. Esto se debe a que es más conveniente y económico construir componentes con los dos estados fácilmente distinguibles (encendido/apagado, alto/bajo voltaje) necesarios para representar los números de base 2.
+
+Además, en un sistema binario, los números con signo pueden representarse de forma natural utilizando el bit de signo más alto: 0 para números positivos y 1 para números negativos, por ejemplo. En principio, el componente clave necesario en nuestras computadoras digitales modernas para la computación y el procesamiento de la información es una unidad para sumar dos números binarios, ya que las otras tres operaciones aritméticas básicas se pueden realizar basándose en la suma.
+
+\subsubsection{Componentes basados en mecánica}
+Componentes mecánicos como palancas, engranajes y ruedas pueden ser utilizados para construir computadoras. De hecho, las primeras computadoras digitales se basaron en componentes mecánicos. El ejemplo más temprano de una computadora digital mecánica de propósito especial fue la \textbf{máquina diferencial} diseñada por Charles Babbage. Una computadora digital mecánica de propósito general, llamada la \textbf{máquina analítica}, también fue propuesta por primera vez por Charles Babbage. En su diseño, la máquina tenía memoria y una CPU, y habría sido programable, convirtiéndose así en una computadora digital de propósito general si alguna vez se hubiera construido.
+
+\subsubsection{Componentes basados en tubos de vacío}
+Inventado en 1904 por John Ambrose Fleming, un \textbf{tubo de vacío} es un tubo de vidrio del que se ha extraído el gas/aire, con al menos dos electrodos insertados para permitir o controlar el flujo de electrones. Los tubos de vacío pueden funcionar como interruptores o amplificadores. Como interruptores, los dos estados de encendido y apagado pueden usarse para representar el 0 y el 1 de la aritmética binaria o la lógica booleana. Así es como los tubos de vacío se utilizaron para implementar las primeras computadoras electrónicas.
+
+Sin embargo, los tubos de vacío desaparecieron de las computadoras poco después del desarrollo de los transistores, ya que eran demasiado grandes, pesados, poco fiables y consumían demasiada energía para operar, lo que limitaba la construcción y el uso de computadoras basadas en ellos.
+
+\subsubsection{Transistores}
+En la construcción de computadoras, la UAL o CPU requiere interruptores de dos estados para representar 0 y 1, y puertas lógicas para realizar sumas y restas de números binarios. Los tubos de vacío podían usarse, pero las computadoras resultantes eran demasiado voluminosas y pesadas. Los \textbf{transistores}, desarrollados en los Laboratorios Bell en 1947, resolvieron este problema. Son mucho más pequeños, fiables y eficientes energéticamente, y se convirtieron en el componente fundamental de la segunda generación de computadoras.
+
+\subsubsection{Circuitos Integrados y Circuitos Integrados a Muy Gran Escala}
+Los \textbf{circuitos integrados (CI)} son chips con muchos circuitos electrónicos incorporados, mientras que los \textbf{circuitos integrados a muy gran escala (VLSI, por sus siglas en inglés)} son aquellos con millones e incluso miles de millones de circuitos electrónicos construidos en chips de semiconductores muy pequeños.
+
+Según la \textbf{Ley de Moore} (atribuida a Gordon Moore, cofundador de Intel), el número de transistores en un circuito integrado denso se duplica aproximadamente cada dos años. Esto ha sido así durante las últimas décadas desde 1975, aunque el avance en la tecnología VLSI se ha ralentizado desde 2010. Hoy en día, todas las computadoras utilizan chips VLSI. Es por eso que las computadoras se han vuelto cada vez más pequeñas, mientras que su poder de cómputo ha aumentado exponencialmente.
+
+\subsubsection{El Futuro: Computadoras Cuánticas}
+\label{subsubsec:computadoras_cuanticas}
+
+Mientras que las computadoras digitales clásicas han definido la tecnología del último medio siglo, una nueva frontera en la computación está emergiendo: la \textbf{computación cuántica}. A diferencia de las computadoras clásicas que almacenan y procesan información como bits (0s y 1s), las computadoras cuánticas utilizan los principios de la mecánica cuántica para realizar cálculos de una manera fundamentalmente diferente.
+
+La unidad básica de información en una computadora cuántica es el \textbf{qubit} (bit cuántico). Gracias a un principio llamado \textbf{superposición}, un qubit puede representar un 0, un 1, o ambos valores simultáneamente. Esta capacidad de existir en múltiples estados a la vez es lo que le da a la computación cuántica su enorme potencial de procesamiento.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Figuras/Cap0/qubit-superposition.jpg}
+    \caption{Representación de un bit clásico frente a un qubit en superposición.}
+    \label{fig:qubit_superposicion}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Figuras/Cap0/cb_vs_qbit.png}
+    \caption{Representación más amigable de la diferencia entre un bit clásico frente y un qubit en superposición.}
+    \label{fig:qubit_superposicion}
+\end{figure}
+
+Además, los qubits pueden estar conectados por un fenómeno llamado \textbf{entrelazamiento cuántico}. Cuando dos qubits están entrelazados, el estado de uno afecta instantáneamente al estado del otro, sin importar la distancia que los separe. Este comportamiento permite realizar cálculos complejos de manera paralela a una escala imposible para las computadoras clásicas.
+
+\begin{itemize}
+    \item \textbf{Potencial y Aplicaciones:} Las computadoras cuánticas no reemplazarán a las computadoras clásicas para tareas cotidianas como navegar por internet o escribir documentos. Sin embargo, prometen revolucionar campos específicos al resolver problemas que son intratables para las supercomputadoras más potentes de hoy en día, como el descubrimiento de nuevos materiales y medicamentos, la optimización de sistemas logísticos complejos y la ruptura de los sistemas criptográficos actuales.
+    
+    \item \textbf{Desafíos Actuales:} La construcción y operación de computadoras cuánticas es un desafío monumental. Los qubits son extremadamente frágiles y sensibles a las perturbaciones de su entorno (un fenómeno llamado \textit{decoherencia}), lo que puede destruir la información cuántica. Requieren condiciones de operación extremas, como temperaturas cercanas al cero absoluto, para mantener su estado cuántico.
+\end{itemize}
+
+Aunque todavía se encuentran en una etapa temprana de desarrollo, las computadoras cuánticas representan un cambio de paradigma con el potencial de transformar la ciencia, la industria y la sociedad en las próximas décadas.

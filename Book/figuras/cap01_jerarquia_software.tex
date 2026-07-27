@@ -1,0 +1,10 @@
+% Figura: jerarquía hardware -> sistema operativo -> software de aplicación
+\begin{tikzpicture}[font=\small]
+\node[rectangle, draw=black, thick, fill=gray!12, minimum width=7cm, minimum height=1.1cm] (hw) at (0,0) {\textbf{Hardware}};
+\node[rectangle, draw=black, thick, fill=blue!8, minimum width=6cm, minimum height=1.1cm] (so) at (0,1.5) {\textbf{Sistema operativo}};
+\node[rectangle, draw=black, thick, fill=green!8, minimum width=5cm, minimum height=1.1cm] (app) at (0,3.0) {\textbf{Software de aplicación}};
+
+\node[right=0.4cm of hw, font=\scriptsize, align=left, text width=4.2cm] {CPU, memoria, periféricos};
+\node[right=0.4cm of so, font=\scriptsize, align=left, text width=4.2cm] {Windows, macOS, Linux};
+\node[right=0.4cm of app, font=\scriptsize, align=left, text width=4.2cm] {Navegador, hoja de cálculo,\\programas en Python};
+\end{tikzpicture}

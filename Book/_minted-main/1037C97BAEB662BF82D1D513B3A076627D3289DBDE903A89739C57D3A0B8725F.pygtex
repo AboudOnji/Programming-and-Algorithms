@@ -1,0 +1,8 @@
+\begin{Verbatim}[commandchars=\\\{\}]
+\PYGZdl{} conda env create \PYGZhy{}f environment.yml
+\PYGZsh{} ...resolviendo e instalando paquetes...
+\PYGZsh{}
+\PYGZsh{} To activate this environment, use
+\PYGZsh{}
+\PYGZsh{}     \PYGZdl{} conda activate analisis\PYGZus{}datos\PYGZus{}ing
+\end{Verbatim}

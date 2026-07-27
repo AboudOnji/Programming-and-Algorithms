@@ -1,0 +1,509 @@
+% ============================================================
+% Capítulo 1 — Introducción a la programación
+% y al pensamiento computacional
+% ============================================================
+\chapter{Introducción a la programación y al pensamiento computacional}
+\label{cap:01}
+
+\epigraph{\textit{La ciencia de la computación no trata más sobre computadoras de lo que la astronomía trata sobre telescopios.}}{Edsger W. Dijkstra}
+
+\lettrine[lines=3, findent=1pt, nindent=0pt]{U}{n} ingeniero resuelve problemas con fórmulas cuando la fórmula existe. ¿Qué hace cuando no existe una fórmula cerrada, sino un procedimiento de cálculo que debe repetirse cientos o miles de veces, con datos distintos cada vez? Ahí es donde una calculadora o una hoja de cálculo dejan de bastar y empieza a importar la programación.
+
+Este capítulo construye, desde cero, el vocabulario y la forma de pensar que el resto del libro da por hecha: qué es una computadora, qué es un programa, qué es un algoritmo y cómo se diseña uno antes de escribir una sola línea de Python. No se asume ningún conocimiento previo.
+
+\section{¿Qué es una computadora?}
+\label{sec:cap01:que_es_computadora}
+
+Una \textbf{computadora}\footnote{En España está muy extendido el término \textit{ordenador} (del francés \textit{ordinateur}). En la mayoría de los países de América se utiliza \textit{computadora}, mientras que el masculino \textit{computador} predomina en Chile y Colombia. Este libro usa \textit{computadora}, por ser el término estándar en México.} es un dispositivo electrónico diseñado para procesar información: recibe datos, los transforma según un conjunto de instrucciones, y produce un resultado. Ese ciclo —entrada, proceso, salida— es la base de todo lo que hace una computadora, desde sumar dos números hasta simular el comportamiento de una red eléctrica completa (Figura~\ref{fig:cap01:entrada_salida}).
+
+\begin{figure}[h]
+\centering
+\input{figuras/cap01_entrada_proceso_salida}
+\caption{Ciclo de procesamiento de información en una computadora.}
+\label{fig:cap01:entrada_salida}
+\end{figure}
+
+Una computadora, en sentido estricto, es en realidad un \textbf{sistema} compuesto por dos partes inseparables:
+
+\begin{description}
+    \item[Hardware:] el equipo físico. Los componentes tangibles: procesador, memoria, teclado, pantalla, disco.
+    \item[Software:] el conjunto de programas e instrucciones que le indican al hardware qué tareas realizar.
+\end{description}
+
+El hardware sin software es inerte: un procesador no hace nada por sí mismo. El software sin hardware no se ejecuta: es solo texto. Ninguno de los dos basta por separado; el resto de este libro trata, casi en su totalidad, de la mitad del software.
+
+\subsection{Origen de las computadoras digitales}
+\label{subsec:cap01:origen}
+
+La computación digital moderna tiene menos de un siglo. Cuatro hitos explican cómo se llegó del cálculo mecánico a la computadora que el lector tiene enfrente:
+
+\begin{itemize}
+    \item \textbf{Los pioneros (1939--1946).} El físico John Atanasoff y su estudiante Clifford Berry diseñaron la primera computadora digital electrónica a finales de los años treinta. La primera de propósito general fue la \textbf{ENIAC} (1946), una máquina de 30 toneladas financiada por el ejército de Estados Unidos.
+    \item \textbf{La arquitectura de Von Neumann (1946).} El matemático John von Neumann propuso guardar el programa en la misma memoria que los datos, en lugar de cablear cada procedimiento físicamente. Esta idea —la \textbf{arquitectura de programa almacenado}— es la base de prácticamente todas las computadoras actuales, incluida la que ejecuta el intérprete de Python.
+    \item \textbf{Del tubo de vacío al circuito integrado (1947--1970).} Las primeras computadoras usaban tubos de vacío: enormes, lentas, poco fiables. El transistor (1947) y después el circuito integrado permitieron máquinas progresivamente más pequeñas, rápidas y baratas. La \textbf{Ley de Moore} —el número de transistores en un circuito integrado se duplica aproximadamente cada dos años— describió este ritmo durante más de cuatro décadas.
+    \item \textbf{La computadora personal (1981).} Con la IBM PC, la computadora dejó de ser un recurso institucional y se convirtió en una herramienta individual. Es el linaje directo de la máquina en la que el lector instalará Python en el Capítulo 2.
+\end{itemize}
+
+\subsection{Organización física de una computadora}
+\label{subsec:cap01:organizacion_fisica}
+
+Sin importar su tamaño, prácticamente cualquier computadora comparte la misma organización de cinco componentes (Figura~\ref{fig:cap01:organizacion}):
+
+\begin{enumerate}
+    \item \textbf{Dispositivos de entrada:} introducen datos (teclado, ratón, sensores).
+    \item \textbf{Dispositivos de salida:} muestran resultados (pantalla, impresora, actuadores).
+    \item \textbf{Unidad Central de Proceso (UCP o CPU):} el ``cerebro''. Se compone de la \textbf{Unidad de Control (UC)}, que dirige la secuencia de ejecución, y la \textbf{Unidad Aritmético-Lógica (UAL)}, que realiza los cálculos.
+    \item \textbf{Memoria principal (RAM):} almacena temporalmente el programa y los datos mientras se ejecutan.
+    \item \textbf{Memoria secundaria:} almacena programas y datos de forma permanente (disco duro, unidad de estado sólido).
+\end{enumerate}
+
+\begin{figure}[h]
+\centering
+\input{figuras/cap01_organizacion_fisica}
+\caption{Organización física de una computadora.}
+\label{fig:cap01:organizacion}
+\end{figure}
+
+Para ejecutarse, un programa debe cargarse primero desde la memoria secundaria a la memoria principal. La UCP recupera cada instrucción de la RAM, la decodifica y la ejecuta; los resultados intermedios se guardan de nuevo en la RAM, y al terminar, el resultado final se muestra en un dispositivo de salida o se guarda de forma permanente. Este ciclo de \textit{búsqueda, decodificación y ejecución} se repite miles de millones de veces por segundo.
+
+La memoria principal existe en dos variantes. La \textbf{RAM} (\textit{Random Access Memory}) es rápida pero \textbf{volátil}: su contenido se pierde al apagar la computadora. La \textbf{ROM} (\textit{Read-Only Memory}) es \textbf{no volátil} y almacena de forma permanente los programas esenciales para el arranque del sistema.
+
+\subsection{Representación de la información}
+\label{subsec:cap01:representacion}
+
+Toda la información que una computadora procesa —texto, números, imágenes, sonido— se codifica finalmente como una secuencia de \textbf{bits} (dígitos binarios, 0 o 1). Ocho bits forman un \textbf{byte}, la cantidad típica de memoria para almacenar un carácter. Como el byte es una unidad diminuta, la capacidad de memoria se expresa en múltiplos de potencias de 2 (Tabla~\ref{tab:cap01:unidades}).
+
+\begin{table}[h]
+\centering
+\caption{Unidades de medida de memoria.}
+\label{tab:cap01:unidades}
+\begin{tabular}{llll}
+\toprule
+Unidad & Abreviatura & Equivalencia & Bytes ($2^n$) \\
+\midrule
+Byte     & B  & 8 bits      & $2^0$ \\
+Kilobyte & KB & 1,024 B     & $2^{10}$ \\
+Megabyte & MB & 1,024 KB    & $2^{20}$ \\
+Gigabyte & GB & 1,024 MB    & $2^{30}$ \\
+Terabyte & TB & 1,024 GB    & $2^{40}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Dos casos de esta codificación importan directamente al resto del libro. El \textbf{texto} se representa asignando un patrón de bits único a cada carácter: el estándar \textbf{ASCII} usa 7 u 8 bits (128 o 256 símbolos), suficiente para el inglés pero no para representar todos los caracteres de todos los idiomas; \textbf{Unicode} extiende esta idea para cubrir prácticamente cualquier símbolo de cualquier idioma, y es el estándar que Python usa internamente para sus cadenas de texto.
+
+Los \textbf{números}, en cambio, no se representan como texto: sería enormemente ineficiente. Los enteros se codifican directamente en notación binaria. Los números con parte decimal se codifican en \textbf{notación de coma flotante} (\textit{floating point}), que representa un número mediante una mantisa y un exponente, de forma análoga a la notación científica ($2.52 \times 10^{8}$). Esta representación es finita y aproximada: no todo número decimal tiene una representación binaria exacta, lo cual explica un fenómeno que sorprende a casi todo estudiante de programación y que se retomará con detalle en el Capítulo~3:
+
+\begin{center}
+\texttt{0.1 + 0.2} \quad no produce exactamente \quad \texttt{0.3}
+\end{center}
+
+\begin{notaingenieria}
+Esta limitación no es un defecto de Python: es una consecuencia de representar números reales con una cantidad finita de bits, presente en cualquier lenguaje de programación. En cálculos de ingeniería con tolerancias estrechas (control, instrumentación, finanzas), ignorar este detalle produce errores acumulados difíciles de rastrear.
+\end{notaingenieria}
+
+\subsection{El software: sistema operativo y aplicaciones}
+\label{subsec:cap01:software}
+
+El software se organiza en capas concéntricas sobre el hardware (Figura~\ref{fig:cap01:jerarquia}). El \textbf{sistema operativo} (Windows, macOS, Linux) gestiona los recursos de la computadora —procesador, memoria, periféricos— y sirve de intermediario entre el hardware y el resto del software. El \textbf{software de aplicación} son los programas que resuelven tareas específicas para el usuario: un navegador, una hoja de cálculo y, en particular, cualquier programa que el lector escriba en Python a lo largo de este libro.
+
+\begin{figure}[h]
+\centering
+\input{figuras/cap01_jerarquia_software}
+\caption{Relación entre hardware, sistema operativo y software de aplicación.}
+\label{fig:cap01:jerarquia}
+\end{figure}
+
+Escribir estas instrucciones se llama \textbf{programación}, y quien lo hace es un \textbf{programador}. Para comunicarse con la computadora se necesita un \textbf{lenguaje de programación}: el tema de la siguiente sección.
+
+\section{Lenguajes de programación: de la máquina a Python}
+\label{sec:cap01:lenguajes}
+
+Una computadora, en última instancia, solo entiende \textbf{código binario}: secuencias de ceros y unos como
+
+\begin{center}
+\texttt{01101100 01101111 01101100 01100011}
+\end{center}
+
+Esto es ilegible para un ser humano, y sería impracticable escribir programas de esta forma. Los humanos no hablan el lenguaje de la máquina, y la máquina no habla el lenguaje humano. Los \textbf{lenguajes de programación} existen para resolver exactamente ese problema: permiten escribir instrucciones de una forma que una persona puede entender y razonar, y que luego se traducen a una forma que la computadora puede ejecutar.
+
+\subsection{Bajo nivel y alto nivel}
+\label{subsec:cap01:bajo_alto_nivel}
+
+Los lenguajes se clasifican según su \textbf{nivel de abstracción}: la distancia entre el lenguaje y el hardware de la computadora (Figura~\ref{fig:cap01:abstraccion}).
+
+\begin{figure}[h]
+\centering
+\resizebox{\textwidth}{!}{\input{figuras/cap01_niveles_abstraccion}}
+\caption{Niveles de abstracción, del código máquina a Python.}
+\label{fig:cap01:abstraccion}
+\end{figure}
+
+El \textbf{lenguaje de máquina} es el único que la CPU ejecuta directamente: secuencias de bits específicas de cada familia de procesador. Es prácticamente ilegible e imposible de escribir a mano de forma productiva.
+
+El \textbf{lenguaje ensamblador} representa esas mismas instrucciones con \textit{mnemónicos} (palabras cortas): la instrucción \texttt{MOV EAX, A} es mucho más legible que su equivalente binario, pero sigue exigiendo conocer los registros del procesador. Un programa llamado \textbf{ensamblador} traduce este código a lenguaje de máquina. El ensamblador se sigue usando hoy en contextos donde el control absoluto del hardware es crítico: sistemas embebidos, controladores de dispositivo, sistemas operativos.
+
+Los \textbf{lenguajes de alto nivel} —Python, C++, Java— ocultan por completo estos detalles. Su sintaxis se acerca al lenguaje humano y a la notación matemática convencional (\texttt{C = A + B} se escribe, literalmente, así), gestionan la memoria automáticamente, y son portables entre distintas arquitecturas de hardware. El costo de esa comodidad es una capa adicional de traducción, que se explica a continuación.
+
+\subsection{Compilación e interpretación}
+\label{subsec:cap01:compilacion_interpretacion}
+
+Un lenguaje de alto nivel necesita un programa que lo traduzca a algo que la máquina pueda ejecutar. Existen dos estrategias principales.
+
+La \textbf{compilación} traduce el código fuente completo a código máquina binario antes de ejecutarlo, mediante un programa llamado \textbf{compilador}. El resultado es un archivo ejecutable independiente, típicamente veloz, pero específico de la plataforma para la que se compiló.
+
+La \textbf{interpretación} no produce un ejecutable independiente: otro programa, el \textbf{intérprete}, lee el código fuente y lo ejecuta prácticamente sobre la marcha. Python sigue una variante de este esquema: el intérprete traduce primero el código fuente a una representación intermedia llamada \textbf{bytecode}, y ese bytecode es ejecutado por la \textbf{Máquina Virtual de Python} (PVM, \textit{Python Virtual Machine}), como resume la Figura~\ref{fig:cap01:ejecucion}.
+
+\begin{figure}[h]
+\centering
+\resizebox{\textwidth}{!}{\input{figuras/cap01_ejecucion_python}}
+\caption{Ejecución de un programa en Python.}
+\label{fig:cap01:ejecucion}
+\end{figure}
+
+La distinción entre compilación e interpretación no es tan tajante como sugiere esta descripción —existen lenguajes híbridos, y el propio Python cachea su bytecode en disco—, pero basta para los propósitos de este libro: cuando el lector ejecute un script de Python, algo distinto de ``la CPU corriendo el archivo directamente'' está sucediendo detrás de escena.
+
+\subsection{¿Por qué Python?}
+\label{subsec:cap01:por_que_python}
+
+Python es un lenguaje de alto nivel, interpretado y de propósito general, creado por Guido van Rossum. Van Rossum trabajaba en el CWI, el instituto nacional de investigación de los Países Bajos, en un lenguaje llamado ABC, diseñado para la enseñanza. ABC era simple, pero le faltaban características para programas serios. A finales de los años ochenta, van Rossum comenzó a diseñar, como pasatiempo, un lenguaje con la simplicidad de ABC y la capacidad que un profesional necesitaría. Lo llamó \textbf{Python}, en honor al grupo de comedia británico Monty Python. La primera versión pública, 0.9.0, apareció en 1991.
+
+Tres decisiones de diseño explican por qué Python se volvió, tres décadas después, el lenguaje dominante en ingeniería y ciencia de datos:
+
+\begin{itemize}
+    \item \textbf{Sintaxis legible.} La indentación obligatoria y una gramática cercana al inglés reducen la carga cognitiva de leer código ajeno, incluido el propio código de hace seis meses.
+    \item \textbf{Biblioteca estándar amplia y ecosistema científico maduro.} NumPy, SciPy, Matplotlib y Pandas —el tema de la Parte II de este libro— dieron a Python capacidades numéricas comparables a las de MATLAB, con la ventaja de ser software libre.
+    \item \textbf{Propósito general.} El mismo lenguaje sirve para análisis numérico, automatización, desarrollo web y aprendizaje automático. Un ingeniero que domina Python no necesita cambiar de herramienta al pasar de simular un sistema a desplegar ese modelo en producción.
+\end{itemize}
+
+Ese es el motivo por el que este libro enseña Python y no otro lenguaje: no por moda, sino por continuidad entre el análisis y la aplicación.
+
+\section{Pensamiento computacional}
+\label{sec:cap01:pensamiento_computacional}
+
+El \textbf{pensamiento computacional} (\textit{computational thinking}) es el conjunto de habilidades para formular un problema de modo que una computadora pueda ayudar a resolverlo. No requiere programar todavía: es una forma de análisis previa al código. Se apoya en cuatro pilares.
+
+\textbf{Descomposición.} Dividir un problema grande en subproblemas manejables. El diseño de un sistema de control no se aborda de una vez: se separa en adquisición de la señal, procesamiento, cálculo de la acción de control y actuación.
+
+\textbf{Abstracción.} Ignorar deliberadamente los detalles irrelevantes para el problema que se quiere resolver. Modelar un motor de inducción como una caja con una entrada (voltaje) y una salida (par mecánico) es abstracción: la temperatura del devanado existe, pero se ignora si el análisis es de arranque y no de operación térmica.
+
+\textbf{Reconocimiento de patrones.} Identificar que un problema nuevo comparte estructura con uno ya resuelto. El cálculo de caída de tensión en una línea de distribución y el cálculo de caída de presión en una tubería comparten la misma estructura algorítmica: una magnitud que se acumula a lo largo de una trayectoria en función de una propiedad del medio.
+
+\textbf{Diseño de algoritmos.} El producto final del pensamiento computacional: el plan preciso que después se traduce a código. Es un concepto lo bastante importante como para merecer su propia sección.
+
+Estos cuatro pilares no son un procedimiento lineal. Se revisitan constantemente mientras el problema se entiende mejor.
+
+\section{¿Qué es un algoritmo?}
+\label{sec:cap01:algoritmo}
+
+Un \textbf{algoritmo} es una receta: un conjunto de instrucciones bien definidas, ordenadas y finitas que describen la secuencia de operaciones necesarias para resolver un problema específico. Una receta de cocina enumera ingredientes (entrada), pasos a seguir en orden (proceso) y, si se sigue correctamente, produce siempre el mismo resultado (salida). Formalmente:
+
+\begin{displayquote}
+Un algoritmo es una secuencia finita de instrucciones precisas y no ambiguas, cada una ejecutable en una cantidad finita de tiempo, diseñada para resolver una clase particular de problemas.
+\end{displayquote}
+
+El término deriva del nombre del matemático persa del siglo IX \textbf{Muhammad ibn Musa al-Juarismi} (\textit{Al-Khwarizmi}), cuyo trabajo sobre numerales indoarábigos y métodos de resolución de ecuaciones sentó las bases del álgebra. Su nombre latinizado, \textit{Algoritmi}, dio origen a la palabra.
+
+\subsection{Componentes de un algoritmo}
+\label{subsec:cap01:componentes_algoritmo}
+
+Todo algoritmo, sin importar su complejidad, se descompone en tres partes:
+
+\begin{description}
+    \item[Entrada:] los datos iniciales que recibe el algoritmo. Puede tener cero o más entradas. Para un algoritmo que calcula el área de un círculo, la entrada es el radio.
+    \item[Proceso:] la secuencia de cálculos, comparaciones y operaciones que transforma la entrada en una solución. Para el círculo, el proceso es aplicar $A = \pi r^2$.
+    \item[Salida:] el resultado que el algoritmo produce. Todo algoritmo debe tener al menos una salida: es la razón de su existencia.
+\end{description}
+
+\subsection{Características de un algoritmo válido}
+\label{subsec:cap01:caracteristicas_algoritmo}
+
+Para que una secuencia de instrucciones sea un algoritmo válido —no solo una idea vaga— debe cumplir cuatro criterios:
+
+\begin{enumerate}
+    \item \textbf{Preciso (no ambiguo).} Cada paso está definido sin lugar a interpretación. ``Mezclar un poco'' es ambiguo; ``mezclar durante 60 segundos a velocidad media'' es preciso.
+    \item \textbf{Definido (determinista).} Ejecutado varias veces con la misma entrada, el algoritmo produce siempre la misma salida.
+    \item \textbf{Finito.} El algoritmo termina después de un número finito de pasos. No puede depender de un ciclo que nunca se detenga.
+    \item \textbf{Efectivo.} Cada paso es lo bastante básico y concreto como para que, en principio, una persona pueda ejecutarlo con lápiz y papel.
+\end{enumerate}
+
+Un algoritmo es la piedra angular de cualquier programa: la expresión pura de la lógica de resolución de un problema, antes de pelear con la sintaxis de un lenguaje específico.
+
+\section{Del problema al programa}
+\label{sec:cap01:ciclo_desarrollo}
+
+El desarrollo de un programa sigue un ciclo, no una línea recta (Figura~\ref{fig:cap01:ciclo}).
+
+\begin{figure}[h]
+\centering
+\input{figuras/cap01_ciclo_desarrollo}
+\caption{Ciclo de desarrollo: de un problema de ingeniería a un programa verificado.}
+\label{fig:cap01:ciclo}
+\end{figure}
+
+El \textit{problema} es la necesidad de ingeniería en su forma original, casi siempre expresada en lenguaje natural o en una especificación técnica. El \textit{algoritmo} es la traducción de ese problema a una secuencia de pasos precisos, con las características de la Sección~\ref{subsec:cap01:caracteristicas_algoritmo}. El \textit{programa} es la traducción del algoritmo a un lenguaje que la computadora ejecuta. La \textit{verificación} confronta el resultado del programa contra lo que se esperaba.
+
+La verificación puede fallar de dos maneras distintas, y distinguirlas importa: si el algoritmo estaba mal planteado, se regresa a rediseñarlo; si el algoritmo era correcto pero el problema se entendió mal desde el inicio, se regresa a replantear el problema. Confundir estos dos niveles de error es una causa frecuente de horas perdidas depurando código que en realidad nunca tuvo la culpa.
+
+\section{Pseudocódigo y diagramas de flujo}
+\label{sec:cap01:pseudocodigo_flujo}
+
+Antes de escribir Python, este libro expresa algoritmos de dos formas independientes de cualquier lenguaje: \textbf{pseudocódigo} y \textbf{diagramas de flujo}. Su función es fijar la lógica antes de pelear con la sintaxis.
+
+\subsection{Convenciones de pseudocódigo}
+\label{subsec:cap01:convenciones_pseudocodigo}
+
+No existe un estándar universal de pseudocódigo. Este libro adopta las siguientes convenciones, usadas en todos los algoritmos que siguen:
+
+\begin{itemize}
+    \item \textbf{INICIO / FIN:} delimitan el algoritmo.
+    \item \textbf{LEER:} recibe un dato de entrada.
+    \item \textbf{ESCRIBIR:} presenta un dato de salida.
+    \item \textbf{ASIGNAR} o el símbolo $\leftarrow$: asigna un valor a una variable (\texttt{suma} $\leftarrow$ \texttt{a + b}).
+    \item \textbf{SI ... ENTONCES ... SINO:} estructura condicional (Capítulo 5).
+    \item \textbf{MIENTRAS ... HACER:} ciclo que se repite mientras una condición es verdadera (Capítulo 6).
+    \item \textbf{PARA ... HASTA ... HACER:} ciclo que se repite un número determinado de veces (Capítulo 6).
+\end{itemize}
+
+El Algoritmo~\ref{alg:cap01:promedio} ilustra estas convenciones con un ciclo \textbf{PARA} (formalizado como \textbf{for} en el pseudocódigo tipográfico de este libro).
+
+\begin{algorithm}[h]
+\caption{Promedio de $N$ mediciones de un sensor}
+\label{alg:cap01:promedio}
+\begin{algorithmic}[1]
+\State \textbf{Entrada:} lista de mediciones $m_1, m_2, \dots, m_N$
+\State \textbf{Salida:} promedio $\bar{m}$
+\State $suma \leftarrow 0$
+\For{$i \leftarrow 1$ \textbf{hasta} $N$}
+    \State $suma \leftarrow suma + m_i$
+\EndFor
+\State $\bar{m} \leftarrow suma / N$
+\State \textbf{devolver} $\bar{m}$
+\end{algorithmic}
+\end{algorithm}
+
+El Algoritmo~\ref{alg:cap01:factorial} muestra un segundo patrón muy común: un acumulador que \textit{multiplica} en lugar de sumar, para calcular el factorial de un entero no negativo $n$ (el producto de todos los enteros positivos hasta $n$), con una validación de entrada al inicio.
+
+\begin{algorithm}[h]
+\caption{Factorial de un número entero no negativo}
+\label{alg:cap01:factorial}
+\begin{algorithmic}[1]
+\State \textbf{LEER} $n$
+\If{$n < 0$}
+    \State \textbf{ESCRIBIR} ``Error: el factorial no está definido para negativos''
+\Else
+    \State $factorial \leftarrow 1$
+    \For{$i \leftarrow 1$ \textbf{hasta} $n$}
+        \State $factorial \leftarrow factorial \times i$
+    \EndFor
+    \State \textbf{ESCRIBIR} $factorial$
+\EndIf
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Diagramas de flujo}
+\label{subsec:cap01:diagramas_flujo}
+
+Si el pseudocódigo es la descripción textual, el \textbf{diagrama de flujo} es la representación gráfica del mismo algoritmo: un conjunto de símbolos estándar conectados por flechas que muestran el orden de ejecución. Su ventaja es la inmediatez visual: comunica de un vistazo la estructura de decisiones de un algoritmo, incluso a quien no tiene formación técnica. Cuatro símbolos bastan para la enorme mayoría de los algoritmos de este libro (Figura~\ref{fig:cap01:simbolos}).
+
+\begin{figure}[h]
+\centering
+\resizebox{\textwidth}{!}{\input{figuras/cap01_simbolos_flujo}}
+\caption{Símbolos estándar de diagrama de flujo usados en este libro.}
+\label{fig:cap01:simbolos}
+\end{figure}
+
+\begin{buenapractica}
+Pseudocódigo y diagrama de flujo no compiten entre sí. El diagrama de flujo comunica la estructura de decisiones de un vistazo; el pseudocódigo comunica el detalle de cada paso. Este libro usa el que mejor sirva a cada ejemplo, y en los algoritmos con ramificaciones importantes, usa ambos.
+\end{buenapractica}
+
+\section{Aplicación de ingeniería: caída de tensión en una línea de distribución}
+\label{sec:cap01:aplicacion}
+
+Una línea de distribución eléctrica que alimenta una carga presenta una caída de tensión entre el punto de envío y el punto de recepción. Si esa caída excede un límite normativo, típicamente un porcentaje de la tensión nominal, la línea no cumple con la calidad de suministro exigida. El problema de ingeniería es: dado un conjunto de parámetros de la línea y de la carga, determinar si la caída de tensión está dentro de norma.
+
+Aplicando el ciclo de la Sección~\ref{sec:cap01:ciclo_desarrollo}: el problema ya está descrito en el párrafo anterior. El siguiente paso es el algoritmo, no el código.
+
+\textbf{Descomposición del problema:}
+
+\begin{enumerate}[label=(\alph*)]
+    \item Leer los parámetros de la línea y de la carga.
+    \item Calcular la caída de tensión absoluta.
+    \item Expresar esa caída como porcentaje de la tensión nominal.
+    \item Comparar ese porcentaje contra el límite normativo.
+    \item Reportar si la línea está dentro o fuera de norma.
+\end{enumerate}
+
+La caída de tensión absoluta de una línea corta, con corriente $I$, resistencia por unidad de longitud $R$, reactancia por unidad de longitud $X$, longitud $\ell$ y factor de potencia $\cos\varphi$, se calcula como:
+
+\begin{equation}
+\Delta V = I \cdot \ell \cdot (R \cos\varphi + X \sin\varphi)
+\label{eq:cap01:caida}
+\end{equation}
+
+y el porcentaje correspondiente:
+
+\begin{equation}
+\%\Delta V = \frac{\Delta V}{V_{\text{nominal}}} \times 100
+\label{eq:cap01:porcentaje}
+\end{equation}
+
+El diagrama de flujo de la Figura~\ref{fig:cap01:flujo} traduce esta descomposición a la notación gráfica de la Sección~\ref{subsec:cap01:diagramas_flujo}.
+
+\begin{figure}[h]
+\centering
+\resizebox{0.85\textwidth}{!}{\input{figuras/cap01_flujo_caida_tension}}
+\caption{Diagrama de flujo: verificación de caída de tensión en una línea de distribución.}
+\label{fig:cap01:flujo}
+\end{figure}
+
+Verificar un algoritmo no exige todavía un programa. Puede hacerse a mano, con un caso numérico concreto, siguiendo el diagrama paso a paso. La Tabla~\ref{tab:cap01:traza} rastrea el algoritmo para una línea con $I = 120\ \text{A}$, $R = 0.15\ \Omega/\text{km}$, $X = 0.08\ \Omega/\text{km}$, $\ell = 2\ \text{km}$, $\cos\varphi = 0.90$, $\sin\varphi = 0.436$, $V_{\text{nominal}} = 13{,}200\ \text{V}$ y un límite normativo de $5\,\%$.
+
+\begin{table}[h]
+\centering
+\caption{Traza manual del algoritmo de caída de tensión.}
+\label{tab:cap01:traza}
+\begin{tabular}{ll}
+\toprule
+Paso & Resultado \\
+\midrule
+Leer parámetros & $I=120$, $R=0.15$, $X=0.08$, $\ell=2$, $\cos\varphi=0.90$, $\sin\varphi=0.436$ \\
+Calcular $\Delta V$ (Ec.~\ref{eq:cap01:caida}) & $\Delta V = 120 \times 2 \times (0.15 \times 0.90 + 0.08 \times 0.436) \approx 40.8\ \text{V}$ \\
+Calcular $\%\Delta V$ (Ec.~\ref{eq:cap01:porcentaje}) & $\%\Delta V = (40.8 / 13200) \times 100 \approx 0.31\,\%$ \\
+Comparar contra el límite & $0.31\,\% > 5\,\%$? No \\
+Reportar & Dentro de norma \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El algoritmo queda verificado a mano, antes de existir una sola línea de código Python. Este mismo problema regresa en el Capítulo 5, ya como programa ejecutable, una vez disponibles las estructuras condicionales.
+
+\section{Errores comunes}
+\label{sec:cap01:errores_comunes}
+
+\begin{errorcomun}
+\textbf{Confundir algoritmo con programa.} Un algoritmo correcto expresado en pseudocódigo ambiguo no es un algoritmo verificado; es una intención. La ambigüedad que el pseudocódigo tolera, el código no la tolera, y ahí aparecen los errores que el estudiante atribuye erróneamente ``al lenguaje''.
+\end{errorcomun}
+
+\begin{errorcomun}
+\textbf{Saltar directo al código.} Escribir Python sin haber trazado antes el algoritmo produce programas que ``casi funcionan'': resuelven el caso que el estudiante tenía en mente al escribir, y fallan ante cualquier otro. La depuración de ese tipo de error es más lenta que el diseño que se saltó.
+\end{errorcomun}
+
+\begin{errorcomun}
+\textbf{Pseudocódigo que ya es código mal escrito.} Escribir \texttt{for i in range(N):} dentro de un pseudocódigo no es pseudocódigo, es Python con errores de sintaxis disfrazado. El pseudocódigo describe la lógica en un nivel independiente del lenguaje; forzar la sintaxis de Python antes de tiempo es una fuente frecuente de confusión, no de claridad.
+\end{errorcomun}
+
+\begin{errorcomun}
+\textbf{Tratar el nivel de abstracción como jerarquía de calidad.} Un lenguaje de bajo nivel no es ``peor'' que uno de alto nivel: resuelve un problema distinto. El ensamblador sigue siendo la herramienta correcta para programar un microcontrolador con recursos extremadamente limitados; Python sería, ahí, la elección equivocada.
+\end{errorcomun}
+
+\section{Ejercicios propuestos}
+\label{sec:cap01:ejercicios}
+
+\begin{ejercicios}
+\item \label{ex:cap01:1} Explica, con tus propias palabras y sin usar la palabra ``computadora'', qué es el hardware y qué es el software. Da un ejemplo de cada uno tomado de un sistema de ingeniería (no de una computadora de escritorio).
+
+\item \label{ex:cap01:2} Un sensor de presión entrega una lectura como número de punto flotante. Investiga (o recuerda de la Sección~\ref{subsec:cap01:representacion}) por qué \texttt{0.1 + 0.2} no produce exactamente \texttt{0.3} en la mayoría de los lenguajes de programación, y explica por qué esto le debería importar a un ingeniero de control.
+
+\item \label{ex:cap01:3} Descompón, en pasos numerados, el problema de convertir una temperatura de grados Celsius a grados Fahrenheit. No escribas código: escribe los pasos en lenguaje natural preciso.
+
+\item \label{ex:cap01:4} Dibuja el diagrama de flujo que decide si un fusible debe abrir, dado el valor de la corriente que circula por él y su corriente nominal. Usa los símbolos de la Figura~\ref{fig:cap01:simbolos}.
+
+\item \label{ex:cap01:5} Escribe, en el estilo del Algoritmo~\ref{alg:cap01:promedio}, el pseudocódigo para calcular el promedio de $N$ mediciones de un sensor de presión, dado que las mediciones ya están numeradas de $1$ a $N$.
+
+\item \label{ex:cap01:6} Retoma el problema de la caída de tensión de la Sección~\ref{sec:cap01:aplicacion}. Identifica, con una frase por pilar, dónde aparecen la descomposición, la abstracción, el reconocimiento de patrones y el diseño de algoritmo en ese ejemplo.
+
+\item \label{ex:cap01:7} Dibuja un diagrama de flujo con una decisión anidada que clasifique el estado de un material sometido a un ensayo de tensión en tres categorías: elástico, plástico o falla, a partir del esfuerzo medido y de dos valores de referencia (esfuerzo de fluencia y esfuerzo último).
+
+\item \label{ex:cap01:8} Escribe el pseudocódigo que recorre una lista de $N$ lecturas de vibración de una máquina rotativa y determina cuál es el valor máximo registrado.
+
+\item \label{ex:cap01:9} El siguiente pseudocódigo tiene un error de diseño, no de sintaxis: ``Paso 1: calcular el resultado. Paso 2: leer los datos de entrada.'' Explica cuál es el error y corrige el orden.
+
+\item \label{ex:cap01:10} Verifica a mano el Algoritmo~\ref{alg:cap01:factorial} para $n = 5$, mostrando el valor de \texttt{factorial} e \texttt{i} en cada iteración del ciclo, en una tabla similar a la Tabla~\ref{tab:cap01:traza}.
+
+\item \label{ex:cap01:11} Explica, en dos o tres oraciones, la diferencia entre un lenguaje compilado y uno interpretado, y ubica a Python en esa clasificación con la precisión que exige la Sección~\ref{subsec:cap01:compilacion_interpretacion}.
+
+\item \label{ex:cap01:12} Retoma el problema completo de la Sección~\ref{sec:cap01:aplicacion} y descompónlo en tres sub-algoritmos independientes y reutilizables: uno que calcule la caída de tensión absoluta, uno que la exprese como porcentaje, y uno que compare ese porcentaje contra un límite dado. Explica por qué separar el problema en tres piezas, en vez de uno solo, facilita reutilizar el cálculo en otro contexto (por ejemplo, una línea con una longitud distinta).
+\end{ejercicios}
+
+\section{Resumen del capítulo}
+\label{sec:cap01:resumen}
+
+\begin{itemize}
+    \item Una computadora es un sistema de hardware (equipo físico) y software (instrucciones); ninguno de los dos funciona sin el otro.
+    \item La información se representa internamente como bits; los números de punto flotante son una representación finita y aproximada, no exacta, de los números reales.
+    \item Los lenguajes de programación se clasifican por su nivel de abstracción, de la máquina al ensamblador y de ahí a lenguajes de alto nivel como Python; la traducción entre ellos ocurre por compilación o por interpretación.
+    \item El pensamiento computacional se apoya en cuatro pilares: descomposición, abstracción, reconocimiento de patrones y diseño de algoritmos.
+    \item Un algoritmo válido es preciso, definido, finito y efectivo, y se descompone en entrada, proceso y salida.
+    \item El desarrollo de un programa es un ciclo, no una línea recta: problema, algoritmo, programa, verificación, con posibilidad de regresar a cualquier etapa anterior.
+    \item Pseudocódigo y diagrama de flujo son herramientas de diseño independientes del lenguaje de programación; un algoritmo puede y debe verificarse a mano antes de escribir código.
+\end{itemize}
+
+\section{Autoevaluación}
+\label{sec:cap01:autoevaluacion}
+
+\begin{enumerate}[label=\arabic*.]
+\item \label{quiz:cap01:1} ¿Cuál de las siguientes opciones describe correctamente la relación entre hardware y software?
+\begin{enumerate}[label=\alph*)]
+    \item El software puede ejecutarse sin ningún hardware si el código es lo bastante simple.
+    \item El hardware es inerte sin software, y el software no se ejecuta sin hardware; ninguno basta por separado.
+    \item El hardware es el sistema operativo y el software son los componentes físicos.
+    \item Son sinónimos.
+\end{enumerate}
+
+\item \label{quiz:cap01:2} Verdadero o falso: los números de punto flotante representan cualquier número decimal de forma exacta.
+
+\item \label{quiz:cap01:3} ¿Qué distingue a un lenguaje de bajo nivel de uno de alto nivel?
+\begin{enumerate}[label=\alph*)]
+    \item El de bajo nivel es más moderno.
+    \item El de bajo nivel está más cerca del hardware y exige conocer la arquitectura del procesador; el de alto nivel abstrae esos detalles.
+    \item No hay diferencia real, solo de nombre.
+    \item El de alto nivel siempre se ejecuta más rápido.
+\end{enumerate}
+
+\item \label{quiz:cap01:4} En la ejecución de un programa de Python, ¿qué produce el intérprete antes de que la Máquina Virtual de Python (PVM) lo ejecute?
+\begin{enumerate}[label=\alph*)]
+    \item Código máquina específico del procesador.
+    \item Bytecode intermedio.
+    \item Un archivo ejecutable independiente.
+    \item Lenguaje ensamblador.
+\end{enumerate}
+
+\item \label{quiz:cap01:5} La abstracción, como pilar del pensamiento computacional, consiste en:
+\begin{enumerate}[label=\alph*)]
+    \item Incluir todos los detalles posibles del sistema real.
+    \item Ignorar deliberadamente los detalles irrelevantes para el problema en cuestión.
+    \item Reemplazar el análisis matemático por simulación.
+    \item Dividir un problema en subproblemas.
+\end{enumerate}
+
+\item \label{quiz:cap01:6} ¿Cuál de las siguientes NO es una característica exigida de un algoritmo válido?
+\begin{enumerate}[label=\alph*)]
+    \item Preciso.
+    \item Finito.
+    \item Escrito en un lenguaje de programación específico.
+    \item Definido (determinista).
+\end{enumerate}
+
+\item \label{quiz:cap01:7} Verdadero o falso: un pseudocódigo debe usar la sintaxis exacta de Python para ser considerado válido.
+
+\item \label{quiz:cap01:8} Si la verificación de un algoritmo revela que el resultado no coincide con lo esperado, ¿cuál es el criterio correcto para decidir el siguiente paso?
+\begin{enumerate}[label=\alph*)]
+    \item Siempre se reescribe el programa, nunca el algoritmo.
+    \item Se distingue si el error está en el diseño del algoritmo o en el planteamiento original del problema, y se regresa a esa etapa específica.
+    \item Se cambia de lenguaje de programación.
+    \item Se ignora, si el error ocurre en pocos casos.
+\end{enumerate}
+
+\item \label{quiz:cap01:9} En un diagrama de flujo, ¿qué símbolo representa una bifurcación basada en una condición?
+\begin{enumerate}[label=\alph*)]
+    \item El rectángulo.
+    \item El óvalo (terminador).
+    \item El rombo (decisión).
+    \item El trapecio (entrada/salida).
+\end{enumerate}
+
+\item \label{quiz:cap01:10} Verdadero o falso: la arquitectura de Von Neumann propone almacenar el programa en una memoria físicamente distinta de la que almacena los datos.
+\end{enumerate}
+
+\textit{Las respuestas de esta autoevaluación y las soluciones completas de los ejercicios se encuentran en el Apéndice C.}

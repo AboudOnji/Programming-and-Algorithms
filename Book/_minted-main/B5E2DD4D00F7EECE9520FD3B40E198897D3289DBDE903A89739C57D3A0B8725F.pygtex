@@ -1,0 +1,10 @@
+\begin{Verbatim}[commandchars=\\\{\}]
+\PYGZgt{}\PYGZgt{}\PYGZgt{} 2 + 2
+4
+\PYGZgt{}\PYGZgt{}\PYGZgt{} tension = 220
+\PYGZgt{}\PYGZgt{}\PYGZgt{} tension
+220
+\PYGZgt{}\PYGZgt{}\PYGZgt{} print(tension)
+220
+\PYGZgt{}\PYGZgt{}\PYGZgt{} exit()
+\end{Verbatim}

@@ -1,0 +1,161 @@
+% ===================================================================
+% || CAPÍTULO 3: ESTRUCTURAS DE CONTROL                          ||
+% ===================================================================
+
+\chapter{Estructuras de Control: Decisiones y Bucles}
+\label{chap:estructuras_control}
+
+\epigraph{\textit{La pregunta de si una computadora puede pensar no es más interesante que la pregunta de si un submarino puede nadar.}}{Edsger W. Dijkstra}
+
+\lettrine[lines=3, findiff=1pt, nindent=0pt]{L}{os} programas que hemos escrito hasta ahora se ejecutan de manera secuencial: una instrucción sigue a la otra en un orden estricto, de principio a fin. Sin embargo, el verdadero poder de la programación reside en la capacidad de alterar este \textbf{flujo de control}. Un programa realmente útil puede tomar decisiones, repetir acciones y reaccionar de manera diferente según las circunstancias.
+
+Este capítulo introduce las \textbf{estructuras de control}, que son los mecanismos que nos permiten dirigir el flujo de ejecución de un programa. Exploraremos dos tipos fundamentales de estructuras:
+\begin{itemize}
+    \item \textbf{Estructuras condicionales (o de selección):} Permiten que un programa elija entre diferentes caminos de ejecución basándose en si una o más condiciones son verdaderas o falsas. La principal herramienta para esto en Python es la sentencia \texttt{if}.
+    \item \textbf{Estructuras cíclicas (o de repetición):} Permiten que un programa ejecute un bloque de código múltiples veces. Python nos ofrece dos herramientas para esto: los bucles \texttt{while} y \texttt{for}.
+\end{itemize}
+
+Dominar estas estructuras es esencial para pasar de escribir scripts simples a desarrollar programas complejos y dinámicos.
+
+% --- SECCIÓN 3.1 ---
+\section{Toma de Decisiones con la Sentencia \texttt{if}}
+\label{sec:sentencia_if}
+
+La vida está llena de decisiones. "Si llueve, llevaré un paraguas. Si no, llevaré gafas de sol." La programación refleja esta realidad. La sentencia \texttt{if} es la herramienta fundamental en Python para la toma de decisiones. Permite ejecutar un bloque de código solo si se cumple una determinada condición.
+
+\subsection{La sentencia \texttt{if} simple}
+\label{subsec:if_simple}
+
+La forma más básica de la sentencia \texttt{if} evalúa una única condición. Si la condición es \texttt{True}, se ejecuta el bloque de código indentado que le sigue. Si la condición es \texttt{False}, el bloque de código se ignora y el programa continúa con la siguiente instrucción después del bloque \texttt{if}.
+
+La sintaxis es la siguiente:
+\begin{verbatim}
+if condicion:
+    # Bloque de codigo que se ejecuta
+    # si la condicion es verdadera
+\end{verbatim}
+
+Es crucial recordar el uso de los dos puntos (\texttt{:}) al final de la línea del \texttt{if} y la \textbf{indentación} (generalmente cuatro espacios) del bloque de código.
+
+\paragraph{Ejemplo: Verificar si un número es positivo.}
+Este programa solicita un número y muestra un mensaje solo si el número es mayor que cero.
+
+\begin{lstlisting}[language=Python, caption={Uso de una sentencia if simple.}, label={lst:if_simple_ejemplo}]
+# Programa que comprueba si un numero es positivo
+
+# 1. Solicitar el numero al usuario
+numero = float(input("Introduce un numero: "))
+
+# 2. Comprobar la condicion
+if numero > 0:
+    print("El numero que introdujiste es positivo.")
+    print("Esta linea tambien se ejecuta si es positivo.")
+
+# 3. Esta linea se ejecuta siempre, sin importar la condicion
+print("Fin del programa.")
+\end{lstlisting}
+
+\textbf{Ejemplo de ejecución (condición verdadera):}
+\begin{verbatim}
+Introduce un numero: 15
+El numero que introdujiste es positivo.
+Esta linea tambien se ejecuta si es positivo.
+Fin del programa.
+\end{verbatim}
+
+\textbf{Ejemplo de ejecución (condición falsa):}
+\begin{verbatim}
+Introduce un numero: -10
+Fin del programa.
+\end{verbatim}
+
+\subsection{La cláusula \texttt{else}: El camino alternativo}
+\label{subsec:if_else}
+
+A menudo, no solo queremos hacer algo si una condición es verdadera, sino también hacer otra cosa si es falsa. La cláusula \texttt{else} nos proporciona este camino alternativo. Se ejecuta únicamente cuando la condición del \texttt{if} es \texttt{False}.
+
+La sintaxis es:
+\begin{verbatim}
+if condicion:
+    # Bloque de codigo si la condicion es verdadera
+else:
+    # Bloque de codigo si la condicion es falsa
+\end{verbatim}
+
+\paragraph{Ejemplo: Determinar si un estudiante aprueba o suspende.}
+Este programa determina si un estudiante ha aprobado un examen basándose en si su calificación es mayor o igual a 6.
+
+\begin{lstlisting}[language=Python, caption={Uso de if-else.}, label={lst:if_else_ejemplo}]
+# Programa que determina si un estudiante aprueba
+
+# 1. Definir la calificacion minima para aprobar
+CALIFICACION_MINIMA = 6.0
+
+# 2. Solicitar la calificacion del estudiante
+calificacion = float(input("Introduce la calificacion del estudiante: "))
+
+# 3. Evaluar la condicion y mostrar el mensaje correspondiente
+if calificacion >= CALIFICACION_MINIMA:
+    print("¡Felicidades! El estudiante ha APROBADO.")
+else:
+    print("El estudiante ha SUSPENDIDO. Necesita estudiar mas.")
+
+print("Revision de calificacion completada.")
+\end{lstlisting}
+
+\textbf{Ejemplo de ejecución (aprobado):}
+\begin{verbatim}
+Introduce la calificacion del estudiante: 8.5
+¡Felicidades! El estudiante ha APROBADO.
+Revision de calificacion completada.
+\end{verbatim}
+
+\textbf{Ejemplo de ejecución (suspendido):}
+\begin{verbatim}
+Introduce la calificacion del estudiante: 4.9
+El estudiante ha SUSPENDIDO. Necesita estudiar mas.
+Revision de calificacion completada.
+\end{verbatim}
+
+\subsection{Decisiones encadenadas con \texttt{elif}}
+\label{subsec:if_elif_else}
+
+¿Qué pasa si tenemos más de dos posibilidades? Por ejemplo, un número puede ser positivo, negativo o cero. Para manejar múltiples condiciones excluyentes, utilizamos la cláusula \texttt{elif}, que es una abreviatura de "else if".
+
+Python evalúa las condiciones en orden. En cuanto encuentra una condición que es \texttt{True}, ejecuta el bloque de código correspondiente y omite el resto de la cadena \texttt{elif}/\texttt{else}. La cláusula \texttt{else} final es opcional y actúa como una opción por defecto si ninguna de las condiciones anteriores es verdadera.
+
+\paragraph{Ejemplo: Clasificación de un número.}
+Este programa clasifica un número introducido por el usuario como positivo, negativo o cero.
+
+\begin{lstlisting}[language=Python, caption={Uso de if-elif-else.}, label={lst:if_elif_else_ejemplo}]
+# Programa que clasifica un numero
+
+# 1. Solicitar el numero
+numero = float(input("Introduce un numero para clasificarlo: "))
+
+# 2. Evaluar las multiples condiciones
+if numero > 0:
+    print("El numero es POSITIVO.")
+elif numero < 0:
+    print("El numero es NEGATIVO.")
+else:
+    print("El numero es CERO.")
+\end{lstlisting}
+
+\textbf{Ejemplo de ejecución (positivo):}
+\begin{verbatim}
+Introduce un numero para clasificarlo: 99
+El numero es POSITIVO.
+\end{verbatim}
+
+\textbf{Ejemplo de ejecución (negativo):}
+\begin{verbatim}
+Introduce un numero para clasificarlo: -0.5
+El numero es NEGATIVO.
+\end{verbatim}
+
+\textbf{Ejemplo de ejecución (cero):}
+\begin{verbatim}
+Introduce un numero para clasificarlo: 0
+El numero es CERO.
+\end{verbatim}

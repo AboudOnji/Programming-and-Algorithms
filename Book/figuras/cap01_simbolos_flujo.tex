@@ -1,0 +1,24 @@
+% Figura: símbolos estándar de diagrama de flujo
+\begin{tikzpicture}[
+    node distance=1.4cm and 3.2cm,
+    font=\small,
+    terminador/.style={rectangle, rounded corners=8pt, draw=black, thick,
+                        fill=gray!10, minimum width=2.6cm, minimum height=0.9cm, align=center},
+    proceso/.style={rectangle, draw=black, thick,
+                     fill=blue!6, minimum width=2.6cm, minimum height=0.9cm, align=center},
+    decision/.style={diamond, draw=black, thick, aspect=2.2,
+                      fill=orange!8, minimum width=3cm, minimum height=1.3cm, align=center, inner sep=1pt},
+    entradasalida/.style={trapezium, draw=black, thick, trapezium left angle=70,
+                            trapezium right angle=110,
+                            fill=green!6, minimum width=2.6cm, minimum height=0.9cm, align=center}
+]
+\node[terminador] (t) {Inicio / Fin};
+\node[proceso, right=of t] (p) {Proceso};
+\node[decision, right=of p] (d) {Decisión};
+\node[entradasalida, right=of d] (e) {Entrada / Salida};
+
+\node[below=0.15cm of t, font=\scriptsize] {terminador};
+\node[below=0.15cm of p, font=\scriptsize] {proceso};
+\node[below=0.35cm of d, font=\scriptsize] {decisión};
+\node[below=0.15cm of e, font=\scriptsize] {entrada/salida};
+\end{tikzpicture}

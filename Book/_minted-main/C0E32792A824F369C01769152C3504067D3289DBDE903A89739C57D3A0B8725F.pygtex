@@ -1,0 +1,9 @@
+\begin{Verbatim}[commandchars=\\\{\}]
+\PYGZdl{} pwd
+/tmp/demo\PYGZus{}proyecto
+\PYGZdl{} ls
+datos  hola\PYGZus{}ingenieria.py
+\PYGZdl{} python hola\PYGZus{}ingenieria.py
+Bienvenido al entorno de Python para ingeniería.
+Si ves este mensaje, tu instalación funciona correctamente.
+\end{Verbatim}

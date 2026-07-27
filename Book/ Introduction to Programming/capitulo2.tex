@@ -1,0 +1,1026 @@
+% ===================================================================
+% || CAPÍTULO 2: INTRODUCCIÓN AL PENSAMIENTO ALGORÍTMICO         ||
+% ===================================================================
+
+\chapter{El Pensamiento Algorítmico}
+\label{chap:introduccion}
+
+\epigraph{\textit{La ciencia es conocimiento organizado. La sabiduría es vida organizada.}}{Immanuel Kant}
+
+\lettrine[lines=3, findent=1pt, nindent=0pt]{E}{}n el corazón de la era digital, desde el teléfono inteligente que llevamos en el bolsillo hasta los complejos sistemas que predicen el clima o gestionan las finanzas mundiales, yace un concepto fundamental y elegantemente simple: el \textbf{algoritmo}. Aunque el término pueda sonar técnico y moderno, la idea de seguir una serie de pasos para lograr un objetivo es tan antigua como la civilización misma. Este capítulo es la puerta de entrada al mundo del pensamiento algorítmico, una habilidad esencial no solo para programar computadoras, sino para resolver problemas de manera estructurada y eficaz en cualquier disciplina.
+
+Aquí comenzaremos nuestro viaje, desmitificando qué es un algoritmo, explorando sus componentes esenciales y entendiendo las características que garantizan su fiabilidad. Al dominar estos conceptos, no solo estarás aprendiendo los cimientos de la programación, sino que estarás adquiriendo una nueva forma de pensar: lógica, clara y poderosa.
+
+\newpage
+% --- SECCIÓN 1.1 ---
+\section{¿Qué es un algoritmo?}
+\label{sec:que_es_un_algoritmo}
+
+En su esencia más básica, un \textbf{algoritmo} es una \textit{receta}, un conjunto de instrucciones o reglas bien definidas, ordenadas y finitas que describen la secuencia de operaciones necesarias para resolver un problema específico o realizar una tarea. Pensemos en una receta de cocina para preparar un pastel. La receta enumera los ingredientes necesarios (datos de entrada), una serie de pasos a seguir en un orden específico (proceso) y, si se siguen correctamente, el resultado es siempre el mismo: un delicioso pastel (salida).
+
+Esta analogía, aunque simple, captura la esencia de un algoritmo. Sin embargo, en el campo de la informática y las ciencias de la computación, necesitamos una definición más formal.
+
+\begin{displayquote}
+\textbf{Definición Formal:} Un algoritmo es una secuencia finita de instrucciones precisas y no ambiguas, cada una de las cuales se puede ejecutar en una cantidad finita de tiempo y con una cantidad finita de esfuerzo, diseñada para resolver una clase particular de problemas.
+\end{displayquote}
+
+El término 'algoritmo' deriva del nombre del matemático persa del siglo IX, \textbf{Muhammad ibn Musa al-Khwarizmi}, cuyo trabajo en la introducción de los numerales indoarábigos y los métodos de resolución de ecuaciones sentó las bases del álgebra. Su nombre latinizado, \textit{Algoritmi}, dio origen a la palabra.
+
+\subsection{Componentes de un algoritmo}
+\label{subsec:componentes}
+
+Todo algoritmo, sin importar su complejidad, puede descomponerse en tres partes fundamentales. Comprenderlas es clave para el diseño y análisis de soluciones.
+
+\begin{figure}[h!]
+    \centering
+    % Aquí iría una imagen o diagrama. Por ahora, usamos un cuadro de texto.
+    \fcolorbox{black}{backcolour}{
+        \begin{minipage}{0.8\textwidth}
+            \centering
+            \Large \textbf{Entrada} $\rightarrow$ \textbf{Proceso} $\rightarrow$ \textbf{Salida}
+        \end{minipage}
+    }
+    \caption{Flujo básico de un algoritmo.}
+    \label{fig:flujo_algoritmo}
+\end{figure}
+
+\begin{description}
+    \item[Entrada (Input):] Son los datos iniciales que se le proporcionan al algoritmo para que opere. Un algoritmo puede tener cero o más entradas. Estos datos son el punto de partida sobre el cual el algoritmo trabajará. Por ejemplo, para un algoritmo que calcula el área de un círculo, la entrada sería el valor del radio.
+    
+    \item[Proceso (Process):] Es el corazón del algoritmo. Consiste en la secuencia de pasos, cálculos, comparaciones y operaciones que transforman los datos de entrada en una solución. Cada paso debe estar claramente definido y debe seguir una lógica rigurosa. En el ejemplo del área del círculo, el proceso sería la aplicación de la fórmula matemática $A = \pi \cdot r^2$.
+    
+    \item[Salida (Output):] Es el resultado final que el algoritmo produce después de ejecutar el proceso sobre los datos de entrada. Todo algoritmo debe tener al menos una salida, ya que este es el propósito de su existencia: proporcionar una solución o un resultado. Para nuestro ejemplo, la salida sería el área calculada del círculo.
+\end{description}
+
+\subsection{Características fundamentales de los algoritmos}
+\label{subsec:caracteristicas}
+
+Para que una secuencia de instrucciones sea considerada un algoritmo válido, debe cumplir con las siguientes características indispensables, a menudo referidas como los 'criterios de efectividad':
+
+\begin{enumerate}
+    \item \textbf{Preciso (o No ambiguo):} Cada paso del algoritmo debe ser definido de manera clara y sin ambigüedad. No debe haber lugar a interpretaciones. Al seguir las instrucciones, se debe saber exactamente qué hacer en cada momento. Por ejemplo, la instrucción 'mezclar un poco' es ambigua; 'mezclar durante 60 segundos a velocidad media' es precisa.
+
+    \item \textbf{Definido (o Determinista):} Si se ejecuta el algoritmo varias veces con el mismo conjunto de datos de entrada, el resultado de salida debe ser \textbf{siempre} el mismo. La fiabilidad de un algoritmo depende de su capacidad para producir resultados consistentes y predecibles.
+
+    \item \textbf{Finito:} Un algoritmo debe terminar después de un número finito de pasos. No puede entrar en un bucle infinito o continuar ejecutándose indefinidamente. Debe garantizarse que, sin importar las entradas, el proceso concluirá en algún momento.
+
+    \item \textbf{Efectivo (o Legible):} El algoritmo debe ser comprensible. No solo debe resolver el problema, sino que su lógica debe poder ser entendida por una persona con conocimientos básicos del tema. A menudo se añade que cada paso debe ser lo suficientemente básico como para que, en principio, pueda ser realizado por una persona usando lápiz y papel.
+\end{enumerate}
+
+En resumen, un algoritmo es la piedra angular sobre la que se construye cualquier pieza de software. Es la expresión pura de la lógica de resolución de problemas, un puente entre una necesidad humana y la capacidad de una computadora para satisfacerla. En las siguientes secciones, aprenderemos a dar forma a esta lógica utilizando herramientas específicas como el pseudocódigo y los diagramas de flujo.
+
+% ===================================================================
+% || SECCIÓN 1.2: HERRAMIENTAS DE DISEÑO DE ALGORITMOS           ||
+% ===================================================================
+
+\section{Herramientas de Diseño de Algoritmos}
+\label{sec:herramientas_diseno}
+
+Una vez que entendemos qué es un algoritmo, el siguiente paso es aprender a diseñarlo y comunicarlo. Antes de escribir una sola línea de código en un lenguaje de programación como Python, es fundamental plasmar la lógica de nuestra solución de una manera clara y estructurada. Para este fin, los programadores y diseñadores de sistemas utilizan herramientas de alto nivel que les permiten concentrarse en la lógica sin preocuparse por las reglas sintácticas de un lenguaje específico.
+
+Estas herramientas actúan como un puente entre el lenguaje humano y el lenguaje de la máquina. Las dos más utilizadas en el desarrollo de software son el \textbf{pseudocódigo} y los \textbf{diagramas de flujo}. En esta sección, exploraremos ambas en detalle.
+
+\subsection{Pseudocódigo: Hablando el lenguaje de la lógica}
+\label{subsec:pseudocodigo}
+
+El \textbf{pseudocódigo} (del griego \textit{pseudo}, que significa 'falso') es una descripción de alto nivel, compacta e informal, del principio operativo de un algoritmo. Utiliza las convenciones estructurales de un lenguaje de programación, pero está diseñado para la lectura humana en lugar de la lectura por máquina.
+
+La principal ventaja del pseudocódigo es su flexibilidad. No está atado a ninguna sintaxis estricta, lo que permite al programador expresar la lógica de una manera clara y concisa, utilizando un lenguaje natural pero estructurado. Es una herramienta invaluable para el prototipado rápido de algoritmos, para la documentación y para la colaboración en equipo.
+
+\subsubsection{Estructura y palabras clave comunes}
+
+Aunque no hay un estándar universal para la sintaxis del pseudocódigo, se suelen adoptar ciertas palabras clave (en español o inglés) que imitan a los lenguajes de programación estructurados. A lo largo de este libro, utilizaremos las siguientes convenciones:
+
+\begin{itemize}
+    \item \textbf{INICIO / FIN}: Delimitan el comienzo y el final del algoritmo.
+    \item \textbf{LEER / OBTENER}: Para recibir datos de entrada del usuario.
+    \item \textbf{ESCRIBIR / MOSTRAR}: Para presentar datos en la salida.
+    \item \textbf{ASIGNAR / HACER} o el símbolo \textbf{$\leftarrow$}: Para asignar un valor a una variable (ej. \texttt{suma $\leftarrow$ a + b}).
+    \item \textbf{SI ... ENTONCES ... SINO ... FIN\_SI}: Para las estructuras condicionales.
+    \item \textbf{MIENTRAS ... HACER ... FIN\_MIENTRAS}: Para bucles que se ejecutan mientras una condición sea verdadera.
+    \item \textbf{PARA ... HASTA ... HACER ... FIN\_PARA}: Para bucles que se ejecutan un número determinado de veces.
+\end{itemize}
+
+Veamos cómo aplicar estas convenciones a través de ejemplos.
+
+\subsubsection{Ejemplos de Pseudocódigo}
+
+\paragraph{Ejemplo 1: Calcular el área de un círculo.}
+Este es un algoritmo secuencial simple que sigue los pasos de entrada, proceso y salida sin ninguna bifurcación.
+
+\begin{algorithm}[H]
+\caption{Calcular el Área de un Círculo}
+\label{alg:area_circulo}
+\begin{algorithmic}[1]
+    \State \textbf{INICIO}
+    \State \textbf{DEFINIR} la constante PI $\leftarrow$ 3.14159
+    \State \textbf{ESCRIBIR} 'Por favor, ingrese el radio del círculo:'
+    \State \textbf{LEER} radio
+    \State \textbf{ASIGNAR} area $\leftarrow$ PI * (radio * radio)
+    \State \textbf{ESCRIBIR} 'El área del círculo es: ', area
+    \State \textbf{FIN}
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Ejemplo 2: Determinar si un número es par o impar.}
+Este ejemplo introduce la estructura condicional \texttt{SI-ENTONCES-SINO} para tomar una decisión basada en el valor de entrada.
+
+\begin{algorithm}[H]
+\caption{Verificar si un Número es Par o Impar}
+\label{alg:par_impar}
+\begin{algorithmic}[1]
+    \State \textbf{INICIO}
+    \State \textbf{ESCRIBIR} 'Ingrese un número entero:'
+    \State \textbf{LEER} numero
+    \State \textbf{ASIGNAR} residuo $\leftarrow$ numero \textbf{MOD} 2 \Comment{MOD es el operador módulo}
+    \If{residuo = 0}
+        \State \textbf{ESCRIBIR} 'El número ', numero, ' es PAR.'
+    \Else
+        \State \textbf{ESCRIBIR} 'El número ', numero, ' es IMPAR.'
+    \EndIf
+    \State \textbf{FIN}
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Ejemplo 3: Sumar los primeros 100 números enteros.}
+Aquí utilizamos un bucle \texttt{PARA} para realizar una tarea repetitiva un número fijo de veces. Introducimos el concepto de un \textit{acumulador} (\texttt{suma}).
+
+\begin{algorithm}[H]
+\caption{Sumar los Primeros 100 Enteros Positivos}
+\label{alg:suma_100}
+\begin{algorithmic}[1]
+    \State \textbf{INICIO}
+    \State \textbf{ASIGNAR} suma $\leftarrow$ 0
+    \For{contador $\leftarrow$ 1 \textbf{HASTA} 100}
+        \State \textbf{ASIGNAR} suma $\leftarrow$ suma + contador
+    \EndFor
+    \State \textbf{ESCRIBIR} 'La suma total es: ', suma
+    \State \textbf{FIN}
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Ejemplo 4: Adivinar un número secreto.}
+Este último ejemplo es más complejo. Utiliza un bucle \texttt{MIENTRAS} que se ejecuta hasta que se cumple una condición (el usuario adivina el número). Combina bucles y condicionales, una estructura muy común en programación.
+
+\begin{algorithm}[H]
+\caption{Juego de Adivinar el Número}
+\label{alg:adivinar_numero}
+\begin{algorithmic}[1]
+    \State \textbf{INICIO}
+    \State \textbf{ASIGNAR} numeroSecreto $\leftarrow$ 42 \Comment{Podría ser un número aleatorio}
+    \State \textbf{ASIGNAR} intentoUsuario $\leftarrow$ -1
+    \State \textbf{ASIGNAR} contadorIntentos $\leftarrow$ 0
+    \State \textbf{ESCRIBIR} 'He pensado un número entre 1 y 100. ¡Adivínalo!'
+    \While{intentoUsuario $\neq$ numeroSecreto}
+        \State \textbf{ESCRIBIR} 'Introduce tu intento:'
+        \State \textbf{LEER} intentoUsuario
+        \State \textbf{ASIGNAR} contadorIntentos $\leftarrow$ contadorIntentos + 1
+        \If{intentoUsuario $<$ numeroSecreto}
+            \State \textbf{ESCRIBIR} 'El número secreto es MAYOR.'
+        \ElsIf{intentoUsuario $>$ numeroSecreto}
+            \State \textbf{ESCRIBIR} 'El número secreto es MENOR.'
+        \EndIf
+    \EndWhile
+    \State \textbf{ESCRIBIR} '¡Felicidades! Has adivinado el número en ', contadorIntentos, ' intentos.'
+    \State \textbf{FIN}
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Ejemplo 5: Calcular el factorial de un número.}
+El factorial de un entero no negativo $n$, denotado como $n!$, es el producto de todos los enteros positivos menores o iguales a $n$. Este algoritmo utiliza un bucle \texttt{PARA} cuyo rango depende de la entrada del usuario y un acumulador que multiplica en lugar de sumar.
+
+\begin{algorithm}[H]
+\caption{Cálculo del Factorial}
+\label{alg:factorial}
+\begin{algorithmic}[1]
+    \State \textbf{INICIO}
+    \State \textbf{ESCRIBIR} 'Ingrese un número entero no negativo para calcular su factorial:'
+    \State \textbf{LEER} numero
+    \If{numero $<$ 0}
+        \State \textbf{ESCRIBIR} 'Error: El factorial no está definido para números negativos.'
+    \Else
+        \State \textbf{ASIGNAR} factorial $\leftarrow$ 1
+        \For{$i \leftarrow 1$ \textbf{HASTA} $numero$}
+            \State \textbf{ASIGNAR} factorial $\leftarrow$ factorial * i
+        \EndFor
+        \State \textbf{ESCRIBIR} 'El factorial de ', numero, ' es: ', factorial
+    \EndIf
+    \State \textbf{FIN}
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Ejemplo 6: Encontrar el número más grande en una lista.}
+Este algoritmo muestra cómo recorrer una colección de datos (una lista o arreglo) para encontrar un valor específico. Se inicializa una variable \texttt{maximo} con el primer elemento y luego se compara con los demás, actualizándola si se encuentra un valor mayor.
+
+\begin{algorithm}[H]
+\caption{Encontrar el Máximo en una Lista}
+\label{alg:maximo_lista}
+\begin{algorithmic}[1]
+    \State \textbf{INICIO}
+    \State \textbf{DEFINIR} listaNumeros $\leftarrow$ [15, 9, 27, 4, 12, 33, 8]
+    \If{la lista está vacía}
+        \State \textbf{ESCRIBIR} 'La lista no puede estar vacía.'
+    \Else
+        \State \textbf{ASIGNAR} maximo $\leftarrow$ listaNumeros[0] \Comment{Asumimos el primero como máximo inicial}
+        \For{cada numero \textbf{EN} listaNumeros}
+            \If{numero $>$ maximo}
+                \State \textbf{ASIGNAR} maximo $\leftarrow$ numero
+            \EndIf
+        \EndFor
+        \State \textbf{ESCRIBIR} 'El número más grande en la lista es: ', maximo
+    \EndIf
+    \State \textbf{FIN}
+
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Ejemplo 7: Conversión de Grados Celsius a Fahrenheit.}
+Un ejemplo práctico de un algoritmo secuencial que aplica una fórmula matemática para la conversión de unidades. Demuestra la importancia de usar tipos de datos adecuados (números reales o flotantes) para cálculos precisos.
+
+\begin{algorithm}[H]
+\caption{Convertir Celsius a Fahrenheit}
+\label{alg:celsius_fahrenheit}
+\begin{algorithmic}[1]
+    \State \textbf{INICIO}
+    \State \textbf{ESCRIBIR} 'Ingrese la temperatura en grados Celsius:'
+    \State \textbf{LEER} gradosCelsius
+    \State \textbf{ASIGNAR} gradosFahrenheit $\leftarrow$ (gradosCelsius * 9/5) + 32
+    \State \textbf{ESCRIBIR} gradosCelsius, '°C equivalen a ', gradosFahrenheit, '°F.'
+    \State \textbf{FIN}
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Ejemplo 8: Validar una contraseña simple.}
+Este algoritmo solicita al usuario una contraseña y utiliza un bucle \texttt{MIENTRAS} para asegurarse de que cumple con un requisito mínimo (en este caso, tener al menos 8 caracteres). Es un ejemplo fundamental de validación de entrada.
+
+\begin{algorithm}[H]
+\caption{Validación de Contraseña Simple}
+\label{alg:validar_pass}
+\begin{algorithmic}[1]
+    \State \textbf{INICIO}
+    \State \textbf{ASIGNAR} contrasenaValida $\leftarrow$ \textbf{FALSO}
+    \While{\textbf{NO} contrasenaValida}
+        \State \textbf{ESCRIBIR} 'Cree una contraseña (mínimo 8 caracteres):'
+        \State \textbf{LEER} contrasena
+        \If{LONGITUD(contrasena) $>= 8$}
+            \State \textbf{ASIGNAR} contrasenaValida $\leftarrow$ \textbf{VERDADERO}
+            \State \textbf{ESCRIBIR} 'Contraseña creada exitosamente.'
+        \Else
+            \State \textbf{ESCRIBIR} 'Error: La contraseña es demasiado corta. Inténtelo de nuevo.'
+        \EndIf
+    \EndWhile
+    \State \textbf{FIN}
+\end{algorithmic}
+\end{algorithm}
+
+
+\paragraph{Ejemplo 9: Calculadora de promedios y asignación de nota final.}
+Este algoritmo es más interactivo y robusto. Permite al usuario ingresar un número indeterminado de calificaciones hasta que introduce un valor centinela (-1) para finalizar. Luego, calcula el promedio, se asegura de no dividir por cero si no se ingresaron calificaciones, y finalmente asigna una nota cualitativa (letra) basada en el promedio numérico. Este ejemplo combina bucles controlados por eventos, acumuladores, contadores y condicionales anidados.
+
+\begin{algorithm}[H]
+\caption{Sistema de Calificaciones de Alumnos}
+\label{alg:calificaciones}
+\begin{algorithmic}[1]
+    \State \textbf{INICIO}
+    \State \textbf{ASIGNAR} sumaCalificaciones $\leftarrow$ 0
+    \State \textbf{ASIGNAR} numeroDeCalificaciones $\leftarrow$ 0
+    \State \textbf{ASIGNAR} calificacionActual $\leftarrow$ 0
+    
+    \State \textbf{ESCRIBIR} 'Ingrese las calificaciones de los alumnos una por una.'
+    \State \textbf{ESCRIBIR} 'Escriba -1 cuando haya terminado.'
+    
+    \While{calificacionActual $\neq$ -1}
+        \State \textbf{ESCRIBIR} 'Ingrese calificación (o -1 para finalizar):'
+        \State \textbf{LEER} calificacionActual
+        
+        \If{calificacionActual $\geq$ 0 \textbf{Y} calificacionActual $\leq$ 100}
+            \State \textbf{ASIGNAR} sumaCalificaciones $\leftarrow$ sumaCalificaciones + calificacionActual
+            \State \textbf{ASIGNAR} numeroDeCalificaciones $\leftarrow$ numeroDeCalificaciones + 1
+        \ElsIf{calificacionActual $\neq$ -1}
+            \State \textbf{ESCRIBIR} 'Advertencia: La calificación debe estar entre 0 y 100. Valor ignorado.'
+        \EndIf
+    \EndWhile
+    
+    \If{numeroDeCalificaciones $>$ 0}
+        \State \textbf{ASIGNAR} promedio $\leftarrow$ sumaCalificaciones / numeroDeCalificaciones
+        \State \textbf{ESCRIBIR} 'Se ingresaron ', numeroDeCalificaciones, ' calificaciones.'
+        \State \textbf{ESCRIBIR} 'El promedio es: ', promedio
+        
+        \If{promedio $\geq$ 90}
+            \State \textbf{ASIGNAR} notaFinal $\leftarrow$ 'A'
+        \ElsIf{promedio $\geq$ 80}
+            \State \textbf{ASIGNAR} notaFinal $\leftarrow$ 'B'
+        \ElsIf{promedio $\geq$ 70}
+            \State \textbf{ASIGNAR} notaFinal $\leftarrow$ 'C'
+        \ElsIf{promedio $\geq$ 60}
+            \State \textbf{ASIGNAR} notaFinal $\leftarrow$ 'D'
+        \Else
+            \State \textbf{ASIGNAR} notaFinal $\leftarrow$ 'F'
+        \EndIf
+        \State \textbf{ESCRIBIR} 'La nota final cualitativa es: ', notaFinal
+    \Else
+        \State \textbf{ESCRIBIR} 'No se ingresaron calificaciones. No se puede calcular el promedio.'
+    \EndIf
+    
+    \State \textbf{FIN}
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Ejemplo 10: Algoritmo de Búsqueda Binaria.}
+La búsqueda binaria es un algoritmo muy eficiente para encontrar un elemento en una \textbf{lista ordenada}. Funciona dividiendo repetidamente a la mitad la porción de la lista que podría contener al elemento, hasta reducir las ubicaciones posibles a solo una. Este pseudocódigo es significativamente más complejo, ya que gestiona múltiples 'punteros' (índices 'izquierda', 'derecha' y 'medio') para delimitar el segmento de búsqueda en cada iteración.
+
+\begin{algorithm}[H]
+\caption{Búsqueda Binaria en una Lista Ordenada}
+\label{alg:busqueda_binaria}
+\begin{algorithmic}[1]
+    \State \textbf{INICIO}
+    \State \textbf{DEFINIR} listaOrdenada $\leftarrow$ [2, 5, 8, 12, 16, 23, 38, 56, 72, 91]
+    \State \textbf{ESCRIBIR} 'Lista de búsqueda: [2, 5, 8, 12, 16, 23, 38, 56, 72, 91]'
+    \State \textbf{ESCRIBIR} 'Ingrese el número que desea buscar:'
+    \State \textbf{LEER} valorBuscado
+    
+    \State \textbf{ASIGNAR} izquierda $\leftarrow$ 0
+    \State \textbf{ASIGNAR} derecha $\leftarrow$ LONGITUD(listaOrdenada) - 1
+    \State \textbf{ASIGNAR} encontrado $\leftarrow$ \textbf{FALSO}
+    
+    \While{izquierda $\leq$ derecha \textbf{Y NO} encontrado}
+        \State \textbf{ASIGNAR} medio $\leftarrow$ (izquierda + derecha) / 2 \Comment{División entera}
+        
+        \If{listaOrdenada[medio] = valorBuscado}
+            \State \textbf{ASIGNAR} encontrado $\leftarrow$ \textbf{VERDADERO}
+        \ElsIf{valorBuscado $<$ listaOrdenada[medio]}
+            \State \textbf{ASIGNAR} derecha $\leftarrow$ medio - 1
+        \Else
+            \State \textbf{ASIGNAR} izquierda $\leftarrow$ medio + 1
+        \EndIf
+    \EndWhile
+    
+    \If{encontrado}
+        \State \textbf{ESCRIBIR} 'El valor ', valorBuscado, ' fue encontrado en la posición ', medio, '.'
+    \Else
+        \State \textbf{ESCRIBIR} 'El valor ', valorBuscado, ' no se encuentra en la lista.'
+    \EndIf
+    
+    \State \textbf{FIN}
+\end{algorithmic}
+\end{algorithm}
+Como demuestran estos ejemplos, el pseudocódigo nos permite diseñar y validar la lógica de nuestros algoritmos de una forma que es fácil de seguir, depurar y, finalmente, traducir a un lenguaje de programación real.
+
+\subsection{Diagramas de flujo: La representación gráfica}
+\label{subsec:diagramas_flujo}
+
+Si el pseudocódigo es la descripción textual de un algoritmo, el \textbf{diagrama de flujo} es su representación gráfica. Consiste en un conjunto de símbolos geométricos estándar conectados por flechas que muestran la dirección del flujo de ejecución de las operaciones.
+
+La gran ventaja de un diagrama de flujo es su inmediatez visual. Permite a cualquier persona, incluso a aquellas sin formación técnica, seguir la lógica de un proceso de principio a fin. Son herramientas excepcionales para la documentación de sistemas, la formación de personal y, en la fase de diseño, para detectar posibles errores o ineficiencias en la lógica antes de la programación.
+
+\subsubsection{Simbología empleada}
+
+Para garantizar la universalidad y la correcta interpretación de los diagramas de flujo, se utiliza una simbología estandarizada. A continuación, se describen los símbolos más comunes que utilizaremos a lo largo de este libro, basados en los estándares de la industria.
+
+\begin{longtable}
+{>{\centering\arraybackslash}m{3cm} >{\RaggedRight}p{3cm} >{\RaggedRight\arraybackslash}p{9cm}}
+    \toprule
+    \textbf{Símbolo} & \textbf{Nombre} & \textbf{Descripción} \\
+    \midrule
+    \endhead
+    
+    \includegraphics[width=2.5cm]{Figuras/Cap1/start.png} & Terminal & Representa el punto de inicio o de fin del algoritmo. Siempre contiene las palabras 'Inicio' o 'Fin'. \\
+    \addlinespace
+    \includegraphics[width=2.5cm]{Figuras/Cap1/operation.png} & Entrada/Salida (E/S) & Se utiliza para representar la lectura de datos desde una entrada (ej. teclado) o la escritura de datos a una salida (ej. pantalla). \\
+    \addlinespace
+    \includegraphics[width=2.5cm]{Figuras/Cap1/operation2.png} & Proceso & Indica una operación o un conjunto de operaciones, como cálculos matemáticos o asignaciones de valor a una variable. \\
+    \addlinespace
+    \includegraphics[width=2.5cm]{Figuras/Cap1/decision.png} & Decisión (o Condición) & Representa un punto en el que el flujo del algoritmo se bifurca. Contiene una condición que se evalúa como verdadera o falsa, y de ella salen dos o más flechas, una para cada posible resultado. \\
+    \addlinespace
+    \includegraphics[width=2.5cm]{Figuras/Cap1/flow.png} & Línea de flujo & Son flechas que indican el orden de ejecución de las operaciones, conectando los diferentes símbolos. \\
+    \addlinespace
+    \includegraphics[width=2.5cm]{Figuras/Cap1/conector.png} & Conector & Permite conectar partes del diagrama, ya sea en la misma página o en una diferente, para evitar el cruce de líneas y mantener la claridad. \\
+    \includegraphics[width=2.5cm]{Figuras/Cap1/groupProcess.png} & subgroupo & Permite incluir diferentes procesos, un subsystema, dentro de un marco paralelo. \\
+    \bottomrule
+    \caption{Simbología estándar para diagramas de flujo.}
+    \label{tab:simbologia_flujo}
+\end{longtable}
+
+\subsubsection{Ejemplos de Diagramas de Flujo}
+A continuación, se presentan varios ejemplos extraídos y adaptados del manual de referencia, mostrando la traducción del pseudocódigo a su diagrama de flujo correspondiente.
+
+\paragraph{Ejemplo 1: Área y Perímetro de un Rectángulo.}
+Un algoritmo secuencial clásico. Se leen dos valores, se realizan dos cálculos distintos y se muestran los resultados. El flujo es lineal y directo.
+
+\begin{algorithm}[H]
+\caption{Área y Perímetro de un Rectángulo}
+\begin{algorithmic}[1]
+    \State \textbf{INICIO}
+    \State \textbf{LEER} L, B \Comment{Largo y Ancho}
+    \State \textbf{ASIGNAR} AREA $\leftarrow$ L * B
+    \State \textbf{ASIGNAR} PERIMETRO $\leftarrow$ 2 * (L + B)
+    \State \textbf{ESCRIBIR} AREA, PERIMETRO
+    \State \textbf{FIN}
+\end{algorithmic}
+\end{algorithm}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.2\textwidth]{Figuras/Cap1/rectángulo.png}
+    \caption{Diagrama de flujo para calcular área y perímetro de un rectángulo.}
+    \label{fig:df_rectangulo}
+\end{figure}
+
+\paragraph{Ejemplo 2: Encontrar el mayor de tres números.}
+Este ejemplo es excelente para ilustrar el poder de las decisiones anidadas. Se comparan los números por pares para determinar cuál es el mayor de todos. El diagrama de flujo visualiza claramente las múltiples rutas que puede tomar la ejecución.
+
+\begin{algorithm}[H]
+\caption{Encontrar el Mayor de Tres Números}
+\begin{algorithmic}[1]
+    \State \textbf{INICIO}
+    \State \textbf{LEER} num1, num2, num3
+    \If{num1 $>$ num2}
+        \If{num1 $>$ num3}
+            \State \textbf{ESCRIBIR} 'El mayor es: ', num1
+        \Else
+            \State \textbf{ESCRIBIR} 'El mayor es: ', num3
+        \EndIf
+    \Else
+        \If{num2 $>$ num3}
+            \State \textbf{ESCRIBIR} 'El mayor es: ', num2
+        \Else
+            \State \textbf{ESCRIBIR} 'El mayor es: ', num3
+        \EndIf
+    \EndIf
+    \State \textbf{FIN}
+\end{algorithmic}
+\end{algorithm}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Figuras/Cap1/numbers.png}
+    \caption{Diagrama de flujo para encontrar el mayor de tres números.}
+    \label{fig:df_mayor_tres}
+\end{figure}
+
+\paragraph{Ejemplo 3: Calcular la suma de la serie 1+2+3+...+N.}
+Un ejemplo canónico de un bucle controlado por un contador. Se inicializan las variables, y luego se entra en un ciclo que se repite hasta que el contador supera a N. El diagrama de flujo muestra claramente la naturaleza repetitiva del proceso con una flecha que regresa a un punto anterior.
+
+\begin{algorithm}[H]
+\caption{Suma de la Serie 1...N}
+\begin{algorithmic}[1]
+    \State \textbf{INICIO}
+    \State \textbf{LEER} N
+    \State \textbf{ASIGNAR} I $\leftarrow$ 1
+    \State \textbf{ASIGNAR} SUMA $\leftarrow$ 0
+    \While{I $<$= N}
+        \State \textbf{ASIGNAR} SUMA $\leftarrow$ SUMA + I
+        \State \textbf{ASIGNAR} I $\leftarrow$ I + 1
+    \EndWhile
+    \State \textbf{ESCRIBIR} SUMA
+    \State \textbf{FIN}
+\end{algorithmic}
+\end{algorithm}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Figuras/Cap1/sym.png}
+    \caption{Diagrama de flujo para la suma de una serie numérica.}
+    \label{fig:df_suma_serie}
+\end{figure}
+
+\paragraph{Ejemplo 4: Calcular las raíces de una ecuación cuadrática.}
+Este es un problema más avanzado que requiere una estructura de decisión múltiple para manejar los tres casos posibles basados en el valor del discriminante ($b^2 - 4ac$): dos raíces reales y distintas, una raíz real doble, o raíces complejas/imaginarias.
+
+\begin{algorithm}[H]
+\caption{Raíces de una Ecuación Cuadrática}
+\begin{algorithmic}[1]
+    \State \textbf{INICIO}
+    \State \textbf{LEER} A, B, C
+    \State \textbf{ASIGNAR} DISC $\leftarrow$ (B*B) - (4*A*C)
+    \If{DISC $>$ 0}
+        \State \textbf{ASIGNAR} X1 $\leftarrow$ (-B + RAIZ(DISC)) / (2*A)
+        \State \textbf{ASIGNAR} X2 $\leftarrow$ (-B - RAIZ(DISC)) / (2*A)
+        \State \textbf{ESCRIBIR} 'Raíces Reales y Distintas: ', X1, X2
+    \ElsIf{DISC = 0}
+        \State \textbf{ASIGNAR} X1 $\leftarrow$ -B / (2*A)
+        \State \textbf{ESCRIBIR} 'Raíces Reales e Iguales: ', X1
+    \Else
+        \State \textbf{ESCRIBIR} 'Las raíces son imaginarias.'
+    \EndIf
+    \State \textbf{FIN}
+\end{algorithmic}
+\end{algorithm}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Figuras/Cap1/pitagoras.png}
+    \caption{Diagrama de flujo para el cálculo de raíces de una ecuación cuadrática.}
+    \label{fig:df_ecuacion_cuadratica}
+\end{figure}
+
+\paragraph{Ejemplo 5: Calcular el factorial de un número.}
+El factorial de un número N (N!) es el producto de todos los enteros desde 1 hasta N. Este algoritmo utiliza un bucle \texttt{MIENTRAS} para realizar las multiplicaciones sucesivas. Es un ejemplo fundamental de un proceso iterativo con un acumulador de producto.
+
+\begin{algorithm}[H]
+\caption{Factorial de un Número}
+\begin{algorithmic}[1]
+    \State \textbf{INICIO}
+    \State \textbf{LEER} N
+    \State \textbf{ASIGNAR} FACT $\leftarrow$ 1
+    \State \textbf{ASIGNAR} CTRL $\leftarrow$ 1
+    \While{CTRL $<$= N}
+        \State \textbf{ASIGNAR} FACT $\leftarrow$ FACT * CTRL
+        \State \textbf{ASIGNAR} CTRL $\leftarrow$ CTRL + 1
+    \EndWhile
+    \State \textbf{ESCRIBIR} FACT
+    \State \textbf{FIN}
+\end{algorithmic}
+\end{algorithm}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Figuras/Cap1/fact.png}
+    \caption{Diagrama de flujo para calcular el factorial de un número.}
+    \label{fig:df_factorial}
+\end{figure}
+\paragraph{Ejemplo 6: Calcular la paga neta de un trabajador.}
+A continuación, se presenta un ejemplo práctico y fundamental en el mundo de la programación: el cálculo de la nómina de un empleado. Este algoritmo, basado en el problema propuesto en la Figura \ref{fig:ejemplo_paga_neta_fuente}, es puramente secuencial y demuestra cómo se toman varias entradas, se realizan una serie de cálculos intermedios y se presentan múltiples resultados al usuario. Es un caso de estudio excelente para consolidar la comprensión del flujo de entrada-proceso-salida.
+
+
+
+\begin{algorithm}[H]
+\caption{Cálculo de la Paga Neta de un Trabajador}
+\label{alg:paga_neta}
+\begin{algorithmic}[1]
+    \State \textbf{INICIO}
+    \State \textbf{ESCRIBIR} 'Ingrese el número de horas trabajadas:'
+    \State \textbf{LEER} horasTrabajadas
+    \State \textbf{ESCRIBIR} 'Ingrese la tarifa por hora (ej. 150.50):'
+    \State \textbf{LEER} tarifaHoraria
+    \State \textbf{ESCRIBIR} 'Ingrese la tasa de impuestos (ej. 0.16 para 16\%):'
+    \State \textbf{LEER} tasaImpuestos
+    
+    \State \textbf{ASIGNAR} pagaBruta $\leftarrow$ horasTrabajadas * tarifaHoraria
+    \State \textbf{ASIGNAR} montoImpuestos $\leftarrow$ pagaBruta * tasaImpuestos
+    \State \textbf{ASIGNAR} pagaNeta $\leftarrow$ pagaBruta - montoImpuestos
+    
+    \State \textbf{ESCRIBIR} '--- Resumen de Pago ---'
+    \State \textbf{ESCRIBIR} 'Paga Bruta: ', pagaBruta
+    \State \textbf{ESCRIBIR} 'Impuestos a deducir: ', montoImpuestos
+    \State \textbf{ESCRIBIR} 'Paga Neta: ', pagaNeta
+    \State \textbf{FIN}
+\end{algorithmic}
+\end{algorithm}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Figuras/Cap1/fig1.2.png}
+    \caption{Diagrama de flujo para el cálculo de la paga neta.}
+    \label{fig:df_paga_neta}
+\end{figure}
+
+\paragraph{Ejemplo 7: Máximo Común Divisor (MCD) y Mínimo Común Múltiplo (mcm).}
+Este algoritmo aborda un problema clásico de la teoría de números. Primero, calcula el Máximo Común Divisor (MCD) de dos números utilizando el eficiente \textbf{algoritmo de Euclides}, que se basa en la propiedad de que el MCD de dos números no cambia si el número más grande es reemplazado por su diferencia con el número más pequeño. La implementación moderna usa el residuo de la división. Una vez obtenido el MCD, el Mínimo Común Múltiplo (mcm) se calcula fácilmente con la fórmula: $\text{mcm}(A, B) = (|A \cdot B|) / \text{MCD}(A, B)$.
+
+\begin{algorithm}[H]
+\caption{MCD y mcm de dos números}
+\label{alg:mcd_mcm}
+\begin{algorithmic}[1]
+    \State \textbf{INICIO}
+    \State \textbf{ESCRIBIR} 'Ingrese el primer número (A):'
+    \State \textbf{LEER} A
+    \State \textbf{ESCRIBIR} 'Ingrese el segundo número (B):'
+    \State \textbf{LEER} B
+    \State \textbf{ASIGNAR} numA $\leftarrow$ A \Comment{Guardar originales para el mcm}
+    \State \textbf{ASIGNAR} numB $\leftarrow$ B
+    \While{numB $\neq$ 0}
+        \State \textbf{ASIGNAR} residuo $\leftarrow$ numA \textbf{MOD} numB
+        \State \textbf{ASIGNAR} numA $\leftarrow$ numB
+        \State \textbf{ASIGNAR} numB $\leftarrow$ residuo
+    \EndWhile
+    \State \textbf{ASIGNAR} mcd $\leftarrow$ numA
+    \State \textbf{ASIGNAR} mcm $\leftarrow$ (A * B) / mcd
+    \State \textbf{ESCRIBIR} 'El MCD es: ', mcd
+    \State \textbf{ESCRIBIR} 'El mcm es: ', mcm
+    \State \textbf{FIN}
+\end{algorithmic}
+\end{algorithm}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\textwidth]{Figuras/Cap1/lcm.png}
+    \caption{Diagrama de flujo para encontrar el MCD y mcm de dos números.}
+    \label{fig:df_mcd_mcm}
+\end{figure}
+
+\paragraph{Ejemplo 8: Determinar si un número es primo.}
+Un número primo es un número natural mayor que 1 que no tiene divisores positivos aparte de 1 y él mismo. Este algoritmo implementa una prueba de primalidad optimizada. En lugar de comprobar todos los números hasta N, solo es necesario verificar divisores hasta la raíz cuadrada de N. Si no se encuentra ningún divisor en ese rango, se puede concluir que el número es primo. El diagrama de flujo ilustra un bucle que se detiene prematuramente tan pronto como se encuentra un divisor.
+
+\begin{algorithm}[H]
+\caption{Verificar si un Número es Primo}
+\label{alg:es_primo}
+\begin{algorithmic}[1]
+    \State \textbf{INICIO}
+    \State \textbf{ESCRIBIR} 'Ingrese un número entero mayor que 1:'
+    \State \textbf{LEER} NUM
+    \If{NUM $\leq$ 1}
+        \State \textbf{ESCRIBIR} NUM, ' no es un número primo.'
+    \Else
+        \State \textbf{ASIGNAR} esPrimo $\leftarrow$ \textbf{VERDADERO}
+        \State \textbf{ASIGNAR} I $\leftarrow$ 2
+        \State \textbf{ASIGNAR} Limite $\leftarrow$ RAIZ\_CUADRADA(NUM)
+        \While{I $\leq$ Limite \textbf{Y} esPrimo}
+            \If{NUM \textbf{MOD} I = 0}
+                \State \textbf{ASIGNAR} esPrimo $\leftarrow$ \textbf{FALSO}
+            \EndIf
+            \State \textbf{ASIGNAR} I $\leftarrow$ I + 1
+        \EndWhile
+        \If{esPrimo}
+            \State \textbf{ESCRIBIR} NUM, ' es un número primo.'
+        \Else
+            \State \textbf{ESCRIBIR} NUM, ' no es un número primo.'
+        \EndIf
+    \EndIf
+    \State \textbf{FIN}
+\end{algorithmic}
+\end{algorithm}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.4\textwidth]{Figuras/Cap1/prime.png}
+    \caption{Diagrama de flujo para determinar si un número es primo.}
+    \label{fig:df_es_primo}
+\end{figure}
+
+% ===================================================================
+% || SECCIÓN 1.3: LÓGICA PROPOSICIONAL EN LA PROGRAMACIÓN        ||
+% ===================================================================
+
+\section{Lógica Proposicional en la Programación}
+\label{sec:logica_proposicional}
+
+Hasta ahora, hemos visto cómo los algoritmos pueden seguir secuencias de pasos y tomar decisiones simples. Pero, ¿qué sucede cuando una decisión depende de múltiples condiciones? Por ejemplo, 'si un estudiante tiene un promedio mayor a 90 \textbf{y} no tiene faltas, entonces obtiene una beca'. Para manejar estas situaciones, la programación se apoya en los principios de la \textbf{lógica proposicional}, también conocida como \textbf{álgebra de Boole}, en honor al matemático George Boole.
+
+Esta rama de la lógica trabaja con valores que solo pueden ser verdaderos o falsos (en inglés, \texttt{True} o \texttt{False}). En programación, estos valores se conocen como \textbf{booleanos}. Toda la toma de decisiones en un programa, desde la más simple hasta la más compleja, se reduce a evaluar si una expresión booleana es verdadera o falsa. Los operadores lógicos son las herramientas que nos permiten construir y manipular estas expresiones.
+
+\subsection{Operadores lógicos: AND, OR, NOT, XOR}
+\label{subsec:operadores_logicos}
+
+Los operadores lógicos toman una o dos proposiciones (expresiones booleanas) como entrada y producen un único valor booleano como salida. Son el pegamento que une las condiciones en las estructuras de decisión.
+
+\subsubsection{AND (Conjunción Lógica)}
+El operador \textbf{AND} (Y) evalúa si \textbf{ambas} proposiciones son verdaderas. El resultado de la operación será \texttt{Verdadero} únicamente si la Proposición A \textbf{y} la Proposición B son verdaderas. Si una de ellas (o ambas) es falsa, el resultado será \texttt{Falso}.
+
+\begin{itemize}
+    \item \textbf{Analogía:} Para que las luces de un coche enciendan, la llave debe estar en el contacto \textbf{Y} el interruptor de las luces debe estar activado. Si falla una de las dos condiciones, las luces no encienden.
+\end{itemize}
+
+La \textbf{tabla de verdad} para el operador AND es la siguiente:
+
+\begin{center}
+\begin{tabular}{cc|c}
+\toprule
+\textbf{A} & \textbf{B} & \textbf{A AND B} \\
+\midrule
+Verdadero  & Verdadero  & Verdadero        \\
+Verdadero  & Falso      & Falso            \\
+Falso      & Verdadero  & Falso            \\
+Falso      & Falso      & Falso            \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{algorithm}
+\caption{¿Puedo conducir el vehículo?}
+\begin{algorithmic}[1]
+    \If{(edad $>$= 18) \textbf{AND} (tieneLicencia = \textbf{VERDADERO})}
+        \State \textbf{ESCRIBIR} 'Puede conducir el vehículo.'
+    \EndIf
+\end{algorithmic}
+\end{algorithm}
+\subsubsection{OR (Disyunción Lógica)}
+El operador \textbf{OR} (O) evalúa si \textbf{al menos una} de las proposiciones es verdadera. El resultado será \texttt{Verdadero} si la Proposición A es verdadera, o si la Proposición B es verdadera, o si ambas lo son. Solo será \texttt{Falso} si ambas proposiciones son falsas.
+
+\begin{itemize}
+    \item \textbf{Analogía:} Recibirás un descuento en una tienda si eres estudiante \textbf{O} si eres mayor de 65 años. Cumplir con una de las dos condiciones es suficiente.
+\end{itemize}
+
+La tabla de verdad para el operador OR es:
+
+\begin{center}
+\begin{tabular}{cc|c}
+\toprule
+\textbf{A} & \textbf{B} & \textbf{A OR B} \\
+\midrule
+Verdadero  & Verdadero  & Verdadero       \\
+Verdadero  & Falso      & Verdadero       \\
+Falso      & Verdadero  & Verdadero       \\
+Falso      & Falso      & Falso           \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{algorithm}
+\caption{¿Hoy es un día de trabajo?}
+\begin{algorithmic}[1]
+    \If{(esFeriado = \textbf{VERDADERO}) \textbf{OR} (diaDeLaSemana = 'Sábado')}
+        \State \textbf{ESCRIBIR} 'Hoy no se trabaja.'
+    \EndIf
+\end{algorithmic}
+\end{algorithm}
+
+\subsubsection{NOT (Negación Lógica)}
+El operador \textbf{NOT} (NO) es un operador unario, lo que significa que actúa sobre una sola proposición. Su función es invertir el valor de verdad: si la proposición es \texttt{Verdadero}, la convierte en \texttt{Falso}, y viceversa.
+
+\begin{itemize}
+    \item \textbf{Analogía:} Una puerta automática se abre si \textbf{NO} está cerrada con llave.
+\end{itemize}
+
+La tabla de verdad para el operador NOT es muy simple:
+
+\begin{center}
+\begin{tabular}{c|c}
+\toprule
+\textbf{A} & \textbf{NOT A} \\
+\midrule
+Verdadero  & Falso          \\
+Falso      & Verdadero      \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{algorithm}
+\caption{¿Es buena idea salir a caminar?}
+\begin{algorithmic}[1]
+    \If{\textbf{NOT} (estaLloviendo)}
+        \State \textbf{ESCRIBIR} 'El día está soleado, ¡sal a caminar!'
+    \EndIf
+\end{algorithmic}
+\end{algorithm}
+
+\subsubsection{XOR (Disyunción Exclusiva)}
+El operador \textbf{XOR} (O exclusivo) es menos común en la programación de alto nivel del día a día, pero es fundamental en áreas como la criptografía y los circuitos lógicos. Devuelve \texttt{Verdadero} solo si las dos proposiciones tienen valores de verdad \textbf{diferentes}. Si ambas son verdaderas o ambas son falsas, el resultado es \texttt{Falso}.
+
+\begin{itemize}
+    \item \textbf{Analogía:} En un menú se ofrece 'sopa \textbf{O} ensalada' como entrada. Puedes elegir una de las dos, pero no ambas ni ninguna.
+\end{itemize}
+
+La tabla de verdad para el operador XOR es:
+
+\begin{center}
+\begin{tabular}{cc|c}
+\toprule
+\textbf{A} & \textbf{B} & \textbf{A XOR B} \\
+\midrule
+Verdadero  & Verdadero  & Falso            \\
+Verdadero  & Falso      & Verdadero        \\
+Falso      & Verdadero  & Verdadero        \\
+Falso      & Falso      & Falso            \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{algorithm}
+\caption{Modo Nocturno}
+\begin{algorithmic}[1]
+    \If{(esModoNocturno) \textbf{XOR} (esModoDiurno)}
+        \State \textbf{ESCRIBIR} 'El sistema está en un estado de visualización válido.'
+    \Else
+        \State \textbf{ESCRIBIR} 'Error: El sistema no puede estar en ambos modos o en ninguno.'
+    \EndIf
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Tablas de verdad}
+\label{subsec:tablas_de_verdad}
+
+Como vimos en la sección anterior, cada operador lógico tiene una tabla de verdad que define su comportamiento. Una \textbf{tabla de verdad} es una herramienta matemática que desglosa una expresión lógica compleja en todas sus posibles combinaciones de valores de verdad, mostrando el resultado final para cada caso.
+
+Su utilidad en programación es inmensa, ya que nos permiten:
+\begin{itemize}
+    \item \textbf{Verificar la lógica:} Asegurarnos de que una condición compleja se comporta como esperamos en todos los escenarios posibles.
+    \item \textbf{Simplificar expresiones:} Identificar redundancias o encontrar una forma más simple y eficiente de escribir la misma condición.
+    \item \textbf{Depurar errores:} Encontrar la causa de un comportamiento inesperado en una estructura condicional, al analizar sistemáticamente cada posible entrada.
+\end{itemize}
+
+El número de filas en una tabla de verdad es $2^n$, donde $n$ es el número de proposiciones (variables) distintas en la expresión.
+
+\subsubsection{Construcción de Tablas de Verdad para Expresiones Complejas}
+
+Para construir la tabla de verdad de una expresión compleja, se crean columnas para cada variable de entrada, columnas intermedias para cada sub-expresión y una columna final para el resultado.
+
+\paragraph{Ejemplo 1: Analizar la expresión (A OR B) AND (NOT A)}
+Esta expresión combina tres operadores. Para analizarla, creamos columnas para las entradas A y B, una columna intermedia para 'NOT A', otra para 'A OR B', y la columna final que combina los resultados intermedios con 'AND'.
+
+\begin{center}
+\begin{tabular}{cc|cc|c}
+\toprule
+\textbf{A} & \textbf{B} & \textbf{NOT A} & \textbf{A OR B} & \textbf{(A OR B) AND (NOT A)} \\
+\midrule
+Verdadero  & Verdadero  & Falso          & Verdadero       & Falso                         \\
+Verdadero  & Falso      & Falso          & Verdadero       & Falso                         \\
+Falso      & Verdadero  & Verdadero      & Verdadero       & Verdadero                     \\
+Falso      & Falso      & Verdadero      & Falso           & Falso                         \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Ejemplo 2: Analizar la expresión (A AND B) OR C}
+Con tres variables, la tabla necesita $2^3 = 8$ filas para cubrir todas las combinaciones.
+
+\begin{center}
+\begin{tabular}{ccc|c|c}
+\toprule
+\textbf{A} & \textbf{B} & \textbf{C} & \textbf{A AND B} & \textbf{(A AND B) OR C} \\
+\midrule
+Verdadero  & Verdadero  & Verdadero  & Verdadero        & Verdadero               \\
+Verdadero  & Verdadero  & Falso      & Verdadero        & Verdadero               \\
+Verdadero  & Falso      & Verdadero  & Falso            & Verdadero               \\
+Verdadero  & Falso      & Falso      & Falso            & Falso                   \\
+Falso      & Verdadero  & Verdadero  & Falso            & Verdadero               \\
+Falso      & Verdadero  & Falso      & Falso            & Falso                   \\
+Falso      & Falso      & Verdadero  & Falso            & Verdadero               \\
+Falso      & Falso      & Falso      & Falso            & Falso                   \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection{Tautologías y Contradicciones}
+En lógica, existen dos tipos especiales de proposiciones:
+
+\begin{itemize}
+    \item \textbf{Tautología:} Es una expresión que es \textbf{siempre verdadera}, sin importar los valores de verdad de sus componentes. Un ejemplo clásico es 'A OR (NOT A)' ('O está lloviendo o no está lloviendo'). Esto siempre es cierto.
+    
+    \item \textbf{Contradicción:} Es una expresión que es \textbf{siempre falsa}, sin importar los valores de verdad de sus componentes. El ejemplo más simple es 'A AND (NOT A)' ('Está lloviendo y no está lloviendo'). Esto es lógicamente imposible.
+\end{itemize}
+
+\begin{center}
+\begin{tabular}{c|c|c}
+\toprule
+\textbf{A} & \textbf{NOT A} & \textbf{A OR (NOT A)} \\
+\midrule
+Verdadero  & Falso          & Verdadero             \\
+Falso      & Verdadero      & Verdadero             \\
+\bottomrule
+\end{tabular}
+\quad\quad
+\begin{tabular}{c|c|c}
+\toprule
+\textbf{A} & \textbf{NOT A} & \textbf{A AND (NOT A)} \\
+\midrule
+Verdadero  & Falso          & Falso                  \\
+Falso      & Verdadero      & Falso                  \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Comprender las tablas de verdad es fundamental para dominar el flujo de control en la programación. Permiten validar nuestras intuiciones y construir condiciones robustas y libres de errores lógicos.
+
+
+\paragraph{Ejemplo 3: Equivalencia de la Implicación Lógica}
+En lógica formal, la expresión 'Si A, entonces B' (denotada como $A \rightarrow B$) es fundamental. Esta expresión solo es falsa cuando A es verdadera y B es falsa. Curiosamente, esta implicación es lógicamente equivalente a la expresión '(NOT A) OR B'. La siguiente tabla de verdad lo demuestra, al mostrar que ambas expresiones tienen la misma columna de resultados.
+
+\begin{center}
+\begin{tabular}{cc|c|c|c}
+\toprule
+\textbf{A} & \textbf{B} & \textbf{A $\rightarrow$ B} & \textbf{NOT A} & \textbf{(NOT A) OR B} \\
+\midrule
+Verdadero  & Verdadero  & Verdadero          & Falso          & Verdadero             \\
+Verdadero  & Falso      & Falso              & Falso          & Falso                 \\
+Falso      & Verdadero  & Verdadero          & Verdadero      & Verdadero             \\
+Falso      & Falso      & Verdadero          & Verdadero      & Verdadero             \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textit{Observación: Como las columnas 3 y 5 son idénticas, las expresiones son equivalentes.}
+
+\paragraph{Ejemplo 4: Modelado de un Sistema de Alarma}
+Consideremos una condición para activar una alarma: 'La alarma suena si el sensor de la puerta se activa \textbf{O} el sensor de la ventana se rompe, \textbf{Y ADEMÁS} el sistema de alarma está armado'.
+\begin{itemize}
+    \item A: SensorPuertaActivado
+    \item B: SensorVentanaRoto
+    \item C: SistemaArmado
+\end{itemize}
+La expresión lógica es '(A OR B) AND C'. La tabla nos muestra exactamente en qué casos sonará la alarma.
+
+\begin{center}
+\begin{tabular}{ccc|c|c}
+\toprule
+\textbf{A} & \textbf{B} & \textbf{C} & \textbf{A OR B} & \textbf{(A OR B) AND C} \\
+\midrule
+Verdadero  & Verdadero  & Verdadero  & Verdadero       & Verdadero               \\
+Verdadero  & Verdadero  & Falso      & Verdadero       & Falso                   \\
+Verdadero  & Falso      & Verdadero  & Verdadero       & Verdadero               \\
+Verdadero  & Falso      & Falso      & Verdadero       & Falso                   \\
+Falso      & Verdadero  & Verdadero  & Verdadero       & Verdadero               \\
+Falso      & Verdadero  & Falso      & Verdadero       & Falso                   \\
+Falso      & Falso      & Verdadero  & Falso           & Falso                   \\
+Falso      & Falso      & Falso      & Falso           & Falso                   \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Ejemplo 5: Demostración de una Ley de De Morgan}
+Las Leyes de De Morgan son cruciales para simplificar expresiones lógicas (revisa la siguiente sección sobre los Teoremas de De Morgan). Una de ellas establece que negar una disyunción es equivalente a la conjunción de las negaciones: 'NOT (A OR B)' es lógicamente equivalente a '(NOT A) AND (NOT B)'. Esta tabla lo comprueba.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{cc|c|c|cc|p{2cm}}
+\toprule
+\textbf{A} & \textbf{B} & \textbf{A OR B} & \textbf{NOT (A OR B)} & \textbf{NOT A} & \textbf{NOT B} & \textbf{(NOT A) AND (NOT B)} \\
+\midrule
+Verdadero  & Verdadero  & Verdadero       & \textbf{Falso}        & Falso          & Falso          & \textbf{Falso}               \\
+Verdadero  & Falso      & Verdadero       & \textbf{Falso}        & Falso          & Verdadero      & \textbf{Falso}               \\
+Falso      & Verdadero  & Verdadero       & \textbf{Falso}        & Verdadero      & Falso          & \textbf{Falso}               \\
+Falso      & Falso      & Falso           & \textbf{Verdadero}    & Verdadero      & Verdadero      & \textbf{Verdadero}           \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textit{Observación: La identidad entre las columnas 4 y 7 demuestra la validez de la ley de De Morgan.}
+
+\subsection{Teoremas de De Morgan y su aplicación práctica}
+\label{subsec:de_morgan}
+
+El lógico y matemático Augustus De Morgan formuló dos teoremas que son piedras angulares en el álgebra de Boole. Estas leyes proporcionan un método poderoso para transformar y simplificar expresiones lógicas, especialmente aquellas que involucran negaciones de operaciones AND y OR.
+
+Los dos teoremas de De Morgan son los siguientes:
+
+\begin{enumerate}
+    \item \textbf{La negación de una conjunción (AND)} es la disyunción (OR) de las negaciones.
+    \begin{equation}
+        \neg (A \land B) \iff (\neg A) \lor (\neg B)
+    \end{equation}
+    En lenguaje de programación: \texttt{NOT (A AND B)} es equivalente a \texttt{(NOT A) OR (NOT B)}.
+    
+    \item \textbf{La negación de una disyunción (OR)} es la conjunción (AND) de las negaciones.
+    \begin{equation}
+        \neg (A \lor B) \iff (\neg A) \land (\neg B)
+    \end{equation}
+    En lenguaje de programación: \texttt{NOT (A OR B)} es equivalente a \texttt{(NOT A) AND (NOT B)}.
+\end{enumerate}
+
+En términos sencillos, estas leyes nos dicen: 'para negar una expresión AND/OR, niega cada una de las partes y cambia el operador (de AND a OR, o de OR a AND)'.
+
+\subsubsection{Aplicación Práctica en Programación}
+En la práctica, rara vez escribimos tablas de verdad para programar. Sin embargo, usamos las leyes de De Morgan constantemente, a menudo sin darnos cuenta, para dos propósitos principales: \textbf{simplificar condiciones complejas} y \textbf{formular condiciones de bucle}.
+
+\paragraph{Simplificación de Condiciones:}
+Las condiciones complejas y negadas son difíciles de leer y propensas a errores. Aplicar las leyes de De Morgan puede hacerlas mucho más intuitivas.
+
+Supongamos que tenemos la siguiente condición para validar a un usuario:
+\begin{verbatim}
+    SI NO ( (esCliente = FALSO) O (deuda > 0) ) ENTONCES
+        -- Otorgar acceso
+    FIN SI
+\end{verbatim}
+Esta condición es confusa. Apliquemos la segunda ley de De Morgan: `NOT (A OR B)` se convierte en `(NOT A) AND (NOT B)`.
+\begin{itemize}
+    \item A = `esCliente = FALSO`
+    \item B = `deuda $>$ 0`
+\end{itemize}
+La negación de A, `NOT (esCliente = FALSO)`, es `esCliente = VERDADERO`.
+La negación de B, `NOT (deuda $>$ 0)`, es `deuda $<=$0`.
+
+La condición simplificada se convierte en lo que se muestra en el pseudocódigo \ref{simple}.
+
+\begin{algorithm}
+\caption{Simplificación de Condiciones}
+\label{simple}
+    \begin{algorithmic}[1]
+    \If{(esCliente = \textbf{VERDADERO}) \textbf{AND} (deuda $\leq$ 0)}
+        \State \textbf{ESCRIBIR} 'Acceso concedido.'
+    \EndIf
+\end{algorithmic}
+\end{algorithm}
+
+Esta nueva versión es mucho más clara: 'Si el usuario es un cliente \textbf{y} su deuda no es mayor que cero, entonces se le concede el acceso'. La lógica es la misma, pero la legibilidad ha mejorado drásticamente.
+
+\paragraph{Formulación de Condiciones de Bucle}
+Las leyes de De Morgan son especialmente útiles en los bucles \texttt{MIENTRAS} (\texttt{WHILE}), que continúan ejecutándose mientras una condición sea verdadera. A menudo, es más fácil definir la condición para \textit{terminar} el bucle y luego negarla para obtener la condición de \textit{continuación}.
+
+Imaginemos un juego donde el bucle principal debe continuar mientras el juego \textbf{no} haya terminado. La condición de término del juego es: 'el jugador se queda sin vidas \textbf{O} el tiempo se agota'.
+\begin{itemize}
+    \item A = `vidas = 0`
+    \item B = `tiempoAgotado = VERDADERO`
+\end{itemize}
+La condición para terminar es `(A OR B)`. Por lo tanto, el bucle debe continuar mientras `NOT (A OR B)`.
+
+Aplicando la segunda ley de De Morgan, `NOT (A OR B)` se convierte en `(NOT A) AND (NOT B)`.
+\begin{itemize}
+    \item `NOT A` es `NOT (vidas = 0)`, que es `vidas $>$ 0`.
+    \item `NOT B` es `NOT (tiempoAgotado = VERDADERO)`, que es `tiempoAgotado = FALSO` (o simplemente `NOT tiempoAgotado`).
+\end{itemize}
+
+El pseudocódigo del bucle del juego, escrito de forma clara y directa, sería lo que se muestra en el pseudocódio \ref{simple2}.
+
+\begin{algorithm}
+\caption{Formulación de condiciones de Bucle}
+\label{simple2}
+\begin{algorithmic}[1]
+    \While{(vidas $>$ 0) \textbf{AND} (\textbf{NOT} tiempoAgotado)}
+        \State \Comment{... Lógica del juego: mover personaje, detectar colisiones, etc. ...}
+    \EndWhile
+    \State \textbf{ESCRIBIR} 'Juego Terminado.'
+\end{algorithmic}
+\end{algorithm}
+Intentar escribir esta condición de bucle sin usar De Morgan a menudo conduce a errores lógicos sutiles. Estas leyes nos proporcionan un método mecánico y fiable para formular correctamente condiciones complejas.
+
+% ===================================================================
+% || SECCIÓN 1.4: LENGUAJES DE PROGRAMACIÓN: UN PANORAMA         ||
+% ===================================================================

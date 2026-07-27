@@ -1,0 +1,17 @@
+% Figura: ejecución de un programa en Python (interpretación con bytecode)
+\begin{tikzpicture}[
+    node distance=1.3cm,
+    font=\small,
+    etapa/.style={rectangle, rounded corners, draw=black, thick, fill=blue!6,
+                  minimum width=3.1cm, minimum height=1cm, align=center},
+    flecha/.style={-{Latex[length=2.5mm]}, thick}
+]
+\node[etapa] (fuente) {Código fuente\\\texttt{.py}};
+\node[etapa, right=of fuente] (bytecode) {Bytecode\\intermedio};
+\node[etapa, right=of bytecode] (pvm) {Máquina Virtual\\de Python (PVM)};
+\node[etapa, right=of pvm] (salida) {Salida en\\consola};
+
+\draw[flecha] (fuente) -- (bytecode) node[midway, above, font=\scriptsize] {intérprete};
+\draw[flecha] (bytecode) -- (pvm) node[midway, above, font=\scriptsize] {ejecuta};
+\draw[flecha] (pvm) -- (salida);
+\end{tikzpicture}

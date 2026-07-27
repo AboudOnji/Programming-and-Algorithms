@@ -1,0 +1,6 @@
+\begin{Verbatim}[commandchars=\\\{\}]
+\PYGZdl{} conda create \PYGZhy{}n research python=3.11
+\PYGZdl{} conda activate research
+(research) \PYGZdl{} python \PYGZhy{}\PYGZhy{}version
+Python 3.11.15
+\end{Verbatim}

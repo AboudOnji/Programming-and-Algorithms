@@ -1,0 +1,8 @@
+name: analisis_datos_ing
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - matplotlib

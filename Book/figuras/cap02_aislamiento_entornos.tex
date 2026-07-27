@@ -1,0 +1,21 @@
+% Figura: aislamiento de entornos virtuales entre proyectos
+\begin{tikzpicture}[
+    font=\small,
+    proyecto/.style={rectangle, draw=black, thick, fill=blue!6, minimum width=4.4cm, minimum height=0.9cm, align=center},
+    entorno/.style={rectangle, draw=black, thick, fill=orange!8, minimum width=4.4cm, minimum height=1.3cm, align=center},
+    base/.style={rectangle, draw=black, thick, fill=gray!10, minimum width=9.6cm, minimum height=0.9cm, align=center},
+    flecha/.style={-{Latex[length=2.2mm]}, thick}
+]
+\node[proyecto] (proyA) at (0,3.2) {Proyecto A\\\footnotesize (simulación de circuitos)};
+\node[proyecto] (proyB) at (5.6,3.2) {Proyecto B\\\footnotesize (aprendizaje automático)};
+
+\node[entorno] (envA) at (0,1.5) {Entorno \texttt{circuitos}\\\footnotesize numpy 1.24, scipy 1.10};
+\node[entorno] (envB) at (5.6,1.5) {Entorno \texttt{ml\_proyecto}\\\footnotesize numpy 2.1, scikit-learn 1.5};
+
+\node[base] (sistema) at (2.8,-0.2) {Python del sistema / conda base};
+
+\draw[flecha] (proyA) -- (envA);
+\draw[flecha] (proyB) -- (envB);
+\draw[flecha] (envA.south) -- ($(envA.south)+(0,-0.4)$) -| (sistema.north -| envA);
+\draw[flecha] (envB.south) -- ($(envB.south)+(0,-0.4)$) -| (sistema.north -| envB);
+\end{tikzpicture}

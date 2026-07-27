@@ -1,0 +1,21 @@
+% Figura: ciclo problema -> algoritmo -> programa -> verificación
+\begin{tikzpicture}[
+    node distance=2.8cm,
+    etapa/.style={rectangle, rounded corners, draw=blue!40!black, thick,
+                  fill=blue!5!white, minimum width=3cm, minimum height=1.1cm,
+                  align=center, font=\small},
+    flecha/.style={-{Latex[length=2.5mm]}, thick, blue!40!black}
+]
+\node[etapa] (problema) {Problema\\de ingeniería};
+\node[etapa, right=of problema] (algoritmo) {Algoritmo};
+\node[etapa, right=of algoritmo] (programa) {Programa};
+\node[etapa, below=2.6cm of algoritmo] (verificacion) {Verificación};
+
+\draw[flecha] (problema) -- (algoritmo);
+\draw[flecha] (algoritmo) -- (programa);
+\draw[flecha] (programa.south) -- ++(0,-1.1) -| (verificacion.east);
+\draw[flecha] (verificacion.north) -- (algoritmo.south)
+    node[pos=0.55, right=1pt, font=\scriptsize, align=left] {se corrige\\el algoritmo};
+\draw[flecha] (verificacion.west) -- ++(-1.2,0) |- ($(problema.south)+(0,-1.0)$) -- (problema.south);
+\node[font=\scriptsize, align=center] at ($(problema.south)+(-0.1,-1.35)$) {se replantea\\el problema};
+\end{tikzpicture}

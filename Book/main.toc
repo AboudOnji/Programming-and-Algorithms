@@ -1,0 +1,43 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {part}{I\hspace {1em}Fundamentos de programación}{1}{part.1}%
+\contentsline {chapter}{\numberline {1}Introducción a la programación y al pensamiento computacional}{3}{chapter.1}%
+\contentsline {section}{\numberline {1.1}¿Qué es una computadora?}{3}{section.1.1}%
+\contentsline {subsection}{\numberline {1.1.1}Origen de las computadoras digitales}{4}{subsection.1.1.1}%
+\contentsline {subsection}{\numberline {1.1.2}Organización física de una computadora}{5}{subsection.1.1.2}%
+\contentsline {subsection}{\numberline {1.1.3}Representación de la información}{6}{subsection.1.1.3}%
+\contentsline {subsection}{\numberline {1.1.4}El software: sistema operativo y aplicaciones}{6}{subsection.1.1.4}%
+\contentsline {section}{\numberline {1.2}Lenguajes de programación: de la máquina a Python}{7}{section.1.2}%
+\contentsline {subsection}{\numberline {1.2.1}Bajo nivel y alto nivel}{7}{subsection.1.2.1}%
+\contentsline {subsection}{\numberline {1.2.2}Compilación e interpretación}{8}{subsection.1.2.2}%
+\contentsline {subsection}{\numberline {1.2.3}¿Por qué Python?}{9}{subsection.1.2.3}%
+\contentsline {section}{\numberline {1.3}Pensamiento computacional}{9}{section.1.3}%
+\contentsline {section}{\numberline {1.4}¿Qué es un algoritmo?}{10}{section.1.4}%
+\contentsline {subsection}{\numberline {1.4.1}Componentes de un algoritmo}{10}{subsection.1.4.1}%
+\contentsline {subsection}{\numberline {1.4.2}Características de un algoritmo válido}{10}{subsection.1.4.2}%
+\contentsline {section}{\numberline {1.5}Del problema al programa}{11}{section.1.5}%
+\contentsline {section}{\numberline {1.6}Pseudocódigo y diagramas de flujo}{12}{section.1.6}%
+\contentsline {subsection}{\numberline {1.6.1}Convenciones de pseudocódigo}{12}{subsection.1.6.1}%
+\contentsline {subsection}{\numberline {1.6.2}Diagramas de flujo}{13}{subsection.1.6.2}%
+\contentsline {section}{\numberline {1.7}Aplicación de ingeniería: caída de tensión en una línea de distribución}{13}{section.1.7}%
+\contentsline {section}{\numberline {1.8}Errores comunes}{15}{section.1.8}%
+\contentsline {section}{\numberline {1.9}Ejercicios propuestos}{16}{section.1.9}%
+\contentsline {section}{\numberline {1.10}Resumen del capítulo}{17}{section.1.10}%
+\contentsline {section}{\numberline {1.11}Autoevaluación}{18}{section.1.11}%
+\contentsline {chapter}{\numberline {2}Instalación y entorno de trabajo}{21}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Instalación de Python}{21}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Entornos virtuales: \texttt {venv} contra \texttt {conda}}{22}{section.2.2}%
+\contentsline {section}{\numberline {2.3}El intérprete interactivo y el modo script}{23}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Editores y entornos de trabajo}{24}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Terminal básica de Linux y Windows}{24}{section.2.5}%
+\contentsline {section}{\numberline {2.6}Gestión de paquetes: \texttt {pip} contra \texttt {conda}}{25}{section.2.6}%
+\contentsline {subsection}{\numberline {2.6.1}Reproducibilidad: \texttt {environment.yml}}{26}{subsection.2.6.1}%
+\contentsline {section}{\numberline {2.7}Estructura de un proyecto de Python}{26}{section.2.7}%
+\contentsline {section}{\numberline {2.8}Aplicación de ingeniería: entorno reproducible para análisis de datos experimentales}{27}{section.2.8}%
+\contentsline {section}{\numberline {2.9}Errores comunes}{28}{section.2.9}%
+\contentsline {section}{\numberline {2.10}Ejercicios propuestos}{28}{section.2.10}%
+\contentsline {section}{\numberline {2.11}Resumen del capítulo}{29}{section.2.11}%
+\contentsline {section}{\numberline {2.12}Autoevaluación}{29}{section.2.12}%
+\contentsline {part}{II\hspace {1em}Herramientas científicas para ingeniería}{33}{part.2}%
+\contentsline {part}{III\hspace {1em}Programación orientada a objetos desde cero}{35}{part.3}%
+\contentsline {part}{IV\hspace {1em}POO avanzada y buenas prácticas de ingeniería de software}{37}{part.4}%
+\contentsline {part}{V\hspace {1em}Proyecto integrador}{39}{part.5}%

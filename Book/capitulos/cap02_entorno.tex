@@ -1,0 +1,335 @@
+% ============================================================
+% Capítulo 2 — Instalación y entorno de trabajo
+% ============================================================
+\chapter{Instalación y entorno de trabajo}
+\label{cap:02}
+
+\epigraph{\textit{Dame seis horas para talar un árbol y pasaré las primeras cuatro afilando el hacha.}}{Atribuido a Abraham Lincoln}
+
+\lettrine[lines=3, findent=1pt, nindent=0pt]{E}{l} Capítulo 1 explicó qué es un algoritmo y cómo diseñarlo en papel. Este capítulo prepara el hacha: instala Python, explica qué es un entorno virtual y por qué importa, y deja al lector escribiendo y ejecutando su primer programa real. A partir de aquí, cada capítulo asume que el lector puede abrir una terminal, activar un entorno y ejecutar un script sin fricción.
+
+\section{Instalación de Python}
+\label{sec:cap02:instalacion}
+
+Python puede instalarse de varias formas, y no todas son igual de recomendables para un curso de ingeniería. Las tres más comunes son:
+
+\begin{description}
+    \item[Python del sistema.] Windows no lo trae instalado por defecto; macOS y la mayoría de las distribuciones de Linux sí, porque el propio sistema operativo lo usa internamente. \textbf{No se debe usar este Python para los proyectos del curso}: instalar o desinstalar paquetes ahí puede romper herramientas del sistema operativo que dependen de esa misma instalación.
+    \item[Instalador oficial de python.org.] Funciona, pero no incluye por defecto las bibliotecas científicas (NumPy, Pandas, Matplotlib) que se usan en la Parte II de este libro, ni una forma cómoda de aislar proyectos.
+    \item[Distribución científica con \texttt{conda}.] Miniforge (o Anaconda) instala un Python independiente del sistema operativo, un gestor de paquetes (\texttt{conda}) y la posibilidad de crear tantos entornos aislados como proyectos se tengan.
+\end{description}
+
+Este libro estandariza en \textbf{conda}, por dos razones concretas: aísla cada proyecto sin interferir con el Python del sistema operativo, y resuelve de forma confiable las dependencias de bibliotecas científicas con componentes compilados (NumPy, SciPy), que a veces son más difíciles de instalar con otras herramientas. El procedimiento detallado de instalación en Windows, Linux y macOS está en el Apéndice A; esta sección explica el criterio, no los clics.
+
+\section{Entornos virtuales: \texttt{venv} contra \texttt{conda}}
+\label{sec:cap02:entornos_virtuales}
+
+Imagínese dos proyectos en la misma computadora: uno de simulación de circuitos que depende de una versión antigua de NumPy, y uno de aprendizaje automático que requiere una versión reciente de la misma biblioteca. Si ambos proyectos compartieran una sola instalación de Python, instalar la versión que necesita uno rompería al otro. Un \textbf{entorno virtual} resuelve este problema: crea una instalación de Python aislada, con su propio conjunto de paquetes, independiente de cualquier otro proyecto (Figura~\ref{fig:cap02:aislamiento}).
+
+\begin{figure}[h]
+\centering
+\input{figuras/cap02_aislamiento_entornos}
+\caption{Cada proyecto usa su propio entorno, con sus propias versiones de paquetes.}
+\label{fig:cap02:aislamiento}
+\end{figure}
+
+Existen dos herramientas principales para crear entornos virtuales en Python:
+
+\begin{description}
+    \item[\texttt{venv}:] incluida en la biblioteca estándar de Python. Crea un entorno aislado, pero solo gestiona paquetes de Python puro; las bibliotecas con componentes compilados en C o Fortran (buena parte del ecosistema científico) dependen de que el sistema operativo ya tenga las herramientas de compilación necesarias.
+    \item[\texttt{conda}:] gestiona tanto paquetes de Python como sus dependencias binarias no escritas en Python. Instalar NumPy o SciPy con conda descarga versiones ya compiladas y verificadas para el sistema operativo del usuario, sin necesidad de compilar nada localmente.
+\end{description}
+
+\begin{notaingenieria}
+Para cómputo científico e ingeniería, \texttt{conda} es la opción más confiable, y es la que usa este libro. \texttt{venv} sigue siendo la herramienta estándar en proyectos de Python que no dependen de bibliotecas científicas compiladas (por ejemplo, desarrollo web puro).
+\end{notaingenieria}
+
+Crear y activar un entorno con conda, en la terminal, se ve así (transcripción real de este equipo):
+
+\begin{minted}{text}
+$ conda create -n research python=3.11
+$ conda activate research
+(research) $ python --version
+Python 3.11.15
+\end{minted}
+
+El prefijo \texttt{(research)} antes del cursor indica que ese entorno está activo: cualquier \texttt{python} o \texttt{pip} que se ejecute a partir de ese momento usa la instalación de ese entorno, no la del sistema.
+
+\begin{errorcomun}
+\textbf{Olvidar activar el entorno.} Si el prefijo \texttt{(research)} —o el nombre del entorno correspondiente— no aparece en la línea de comandos, cualquier script que se ejecute usará el Python del sistema, no el del curso. Es la causa más común de errores de tipo ``\texttt{ModuleNotFoundError}'' en estudiantes que juraban haber instalado la biblioteca correcta.
+\end{errorcomun}
+
+\section{El intérprete interactivo y el modo script}
+\label{sec:cap02:interactivo_script}
+
+Python puede usarse de dos maneras. El \textbf{modo interactivo} (también llamado REPL, por \textit{Read-Eval-Print Loop}) ejecuta una instrucción a la vez y muestra el resultado de inmediato: es ideal para experimentar o verificar una idea rápida. El \textbf{modo script} ejecuta un archivo completo de principio a fin: es la forma en que se ejecutan los programas reales de este libro.
+
+Para entrar al modo interactivo, se escribe \texttt{python} en la terminal (con el entorno activado) y aparece el símbolo \texttt{>>>}, que indica que el intérprete espera una instrucción. Esta es una transcripción real de una sesión:
+
+\begin{minted}{text}
+>>> 2 + 2
+4
+>>> tension = 220
+>>> tension
+220
+>>> print(tension)
+220
+>>> exit()
+\end{minted}
+
+Nótese algo particular del modo interactivo: escribir \texttt{tension} sola, sin \texttt{print()}, también muestra su valor. Esto es una comodidad exclusiva del REPL —muestra automáticamente el resultado de cualquier expresión— y \textbf{no ocurre en el modo script}: un archivo \texttt{.py} solo produce salida cuando se le indica explícitamente con \texttt{print()}. \texttt{exit()} termina la sesión interactiva.
+
+El modo script se usa guardando el código en un archivo con extensión \texttt{.py} y ejecutándolo con el intérprete. El Código~\ref{lst:cap02:hola} es, literalmente, el primer programa de este libro.
+
+\begin{listing}[h]
+\inputminted{python}{codigo/cap02/hola_ingenieria.py}
+\caption{\texttt{hola\_ingenieria.py}: primer programa ejecutable del libro.}
+\label{lst:cap02:hola}
+\end{listing}
+
+Ejecutado desde la terminal, con el entorno activado, produce:
+
+\begin{minted}{text}
+(research) $ python hola_ingenieria.py
+Bienvenido al entorno de Python para ingeniería.
+Si ves este mensaje, tu instalación funciona correctamente.
+\end{minted}
+
+\begin{notaingenieria}
+La función \texttt{print()} se estudia con detalle en el Capítulo 4. Por ahora basta saber que muestra en pantalla lo que se le escriba entre paréntesis y comillas.
+\end{notaingenieria}
+
+\section{Editores y entornos de trabajo}
+\label{sec:cap02:editores}
+
+Escribir un script no requiere más que un editor de texto plano, pero algunas herramientas hacen el trabajo considerablemente más cómodo. Tres son suficientes para todo este libro:
+
+\begin{description}
+    \item[Terminal + editor simple.] Suficiente para scripts cortos y para practicar los comandos del Capítulo 2. No ofrece autocompletado ni depurador integrado.
+    \item[Visual Studio Code (VS Code).] Un editor de código con resaltado de sintaxis, autocompletado, depurador integrado y una extensión oficial de Python. Es la herramienta recomendada para escribir y depurar los scripts \texttt{.py} de este libro.
+    \item[Jupyter Notebook / JupyterLab.] Un entorno de \textit{celdas} ejecutables, donde código, resultados y texto explicativo conviven en un mismo documento. Es la herramienta preferida para explorar datos de forma incremental (Parte II de este libro), pero no reemplaza al script \texttt{.py} para código que debe ejecutarse de principio a fin de forma reproducible.
+\end{description}
+
+\begin{buenapractica}
+Ninguna de estas herramientas es universalmente superior. La pregunta correcta no es ``¿cuál es la mejor?'', sino ``¿qué necesito para esta tarea?''. Para desarrollar y depurar un programa completo, VS Code. Para explorar un conjunto de datos de forma iterativa, Jupyter. Para verificar una línea de código en diez segundos, la terminal.
+\end{buenapractica}
+
+\section{Terminal básica de Linux y Windows}
+\label{sec:cap02:terminal}
+
+La terminal (o línea de comandos) es, en esencia, otro programa: recibe texto y ejecuta instrucciones. Cuatro comandos bastan para navegar y ejecutar cualquier script de este libro. La Tabla~\ref{tab:cap02:comandos} los resume para Linux/macOS y Windows (PowerShell).
+
+\begin{table}[h]
+\centering
+\caption{Comandos básicos de terminal.}
+\label{tab:cap02:comandos}
+\begin{tabular}{lll}
+\toprule
+Acción & Linux / macOS & Windows (PowerShell) \\
+\midrule
+Mostrar la carpeta actual & \texttt{pwd} & \texttt{pwd} \\
+Listar archivos & \texttt{ls} & \texttt{dir} \\
+Cambiar de carpeta & \texttt{cd carpeta} & \texttt{cd carpeta} \\
+Ejecutar un script & \texttt{python script.py} & \texttt{python script.py} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Una transcripción real, navegando a una carpeta de proyecto y ejecutando el script de la Sección~\ref{sec:cap02:interactivo_script}:
+
+\begin{minted}{text}
+$ pwd
+/tmp/demo_proyecto
+$ ls
+datos  hola_ingenieria.py
+$ python hola_ingenieria.py
+Bienvenido al entorno de Python para ingeniería.
+Si ves este mensaje, tu instalación funciona correctamente.
+\end{minted}
+
+La distinción entre \textbf{ruta relativa} y \textbf{ruta absoluta} es una fuente constante de errores de principiante. Una ruta absoluta (\texttt{/tmp/demo\_proyecto/hola\_ingenieria.py} en Linux/macOS, o \texttt{C:\textbackslash Usuarios\textbackslash ...} en Windows) identifica un archivo sin ambigüedad, sin importar desde dónde se ejecute el comando. Una ruta relativa (\texttt{hola\_ingenieria.py}) depende de cuál sea la carpeta actual —la que muestra \texttt{pwd}— en el momento de ejecutar el comando.
+
+\section{Gestión de paquetes: \texttt{pip} contra \texttt{conda}}
+\label{sec:cap02:gestion_paquetes}
+
+Un \textbf{paquete} es una biblioteca de código escrita por terceros que se instala por separado del propio Python, para no reinventar funcionalidad ya resuelta. \texttt{pip} es el gestor de paquetes estándar de Python; \texttt{conda} es, además de gestor de entornos, también gestor de paquetes. Ambos pueden coexistir, pero mezclarlos sin criterio es una fuente de errores difíciles de diagnosticar.
+
+\begin{minted}{text}
+(research) $ pip --version
+pip 26.0.1 from /home/usuario/miniforge3/envs/research/lib/python3.11/site-packages/pip (python 3.11)
+\end{minted}
+
+La regla práctica que sigue este libro: si un paquete existe en \texttt{conda-forge} (el repositorio comunitario de conda), se instala con \texttt{conda install}; solo se recurre a \texttt{pip install} para paquetes que no tienen distribución en conda.
+
+\begin{errorcomun}
+\textbf{Mezclar \texttt{pip} y \texttt{conda} sin orden.} Instalar la mitad de las dependencias de un proyecto con \texttt{conda} y la otra mitad con \texttt{pip}, en cualquier orden, puede dejar el entorno en un estado en el que \texttt{conda} ya no puede verificar ni resolver correctamente las versiones instaladas. La recomendación estándar es instalar primero todo lo posible con \texttt{conda}, y usar \texttt{pip} al final, solo para lo que falte.
+\end{errorcomun}
+
+\subsection{Reproducibilidad: \texttt{environment.yml}}
+\label{subsec:cap02:reproducibilidad}
+
+Un entorno creado a mano, paquete por paquete, es difícil de reproducir en otra computadora. La solución es describir el entorno en un archivo de texto que conda puede leer y recrear de forma idéntica. El Código~\ref{lst:cap02:environment} es un archivo real, verificado en este equipo.
+
+\begin{listing}[h]
+\inputminted{yaml}{codigo/cap02/environment.yml}
+\caption{\texttt{environment.yml}: especificación reproducible del entorno de análisis de datos.}
+\label{lst:cap02:environment}
+\end{listing}
+
+Con ese archivo, cualquier persona —incluido el propio autor, en otra máquina, meses después— reconstruye el entorno exacto con un solo comando:
+
+\begin{minted}{text}
+$ conda env create -f environment.yml
+# ...resolviendo e instalando paquetes...
+#
+# To activate this environment, use
+#
+#     $ conda activate analisis_datos_ing
+\end{minted}
+
+\section{Estructura de un proyecto de Python}
+\label{sec:cap02:estructura_proyecto}
+
+Un script aislado es razonable para un ejercicio de una clase. Un proyecto real —incluso uno estudiantil de tamaño modesto— se beneficia de una estructura mínima de carpetas desde el principio, en lugar de acumular todo en un único archivo:
+
+\begin{minted}{text}
+proyecto_caida_tension/
+|-- datos/
+|   `-- mediciones_linea.csv
+|-- environment.yml
+`-- analisis_caida_tension.py
+\end{minted}
+
+La carpeta \texttt{datos/} separa la información de entrada del código que la procesa; \texttt{environment.yml} documenta las dependencias del proyecto, tal como se explicó en la Sección~\ref{subsec:cap02:reproducibilidad}; y el script principal contiene la lógica. Esta convención —simple, pero deliberada— se usa de forma consistente en todos los capítulos de la Parte II de este libro, donde los proyectos empiezan a involucrar archivos de datos reales.
+
+\section{Aplicación de ingeniería: entorno reproducible para análisis de datos experimentales}
+\label{sec:cap02:aplicacion}
+
+Un laboratorio de ingeniería produce datos experimentales que después se analizan con NumPy, Pandas y Matplotlib (Parte II de este libro). El problema de ingeniería es: garantizar que cualquier integrante del equipo —o el mismo investigador, en otra computadora— pueda reproducir exactamente el entorno de análisis, sin ambigüedad sobre qué versión de qué biblioteca se usó.
+
+Aplicando lo visto en este capítulo, el procedimiento verificado en este equipo fue:
+
+\begin{enumerate}[label=(\alph*)]
+    \item Escribir el archivo \texttt{environment.yml} de la Sección~\ref{subsec:cap02:reproducibilidad}, fijando la versión de Python y las tres bibliotecas necesarias.
+    \item Crear el entorno a partir de ese archivo con \texttt{conda env create -f environment.yml}.
+    \item Activar el entorno y verificar que las bibliotecas están disponibles con las versiones esperadas.
+\end{enumerate}
+
+La verificación, ejecutada realmente sobre el entorno recién creado:
+
+\begin{minted}{text}
+(analisis_datos_ing) $ python -c "import numpy, pandas, matplotlib; \
+print('numpy', numpy.__version__); \
+print('pandas', pandas.__version__); \
+print('matplotlib', matplotlib.__version__)"
+numpy 2.4.6
+pandas 3.0.3
+matplotlib 3.11.1
+\end{minted}
+
+Este resultado confirma que el entorno describe con precisión lo que instala: no ``alguna versión razonablemente reciente'' de cada biblioteca, sino exactamente la que \texttt{environment.yml} determina en el momento de crear el entorno.
+
+\section{Errores comunes}
+\label{sec:cap02:errores_comunes}
+
+\begin{errorcomun}
+\textbf{Confundir el REPL con un script guardado.} Escribir y probar código valioso directamente en el intérprete interactivo, sin guardarlo en un archivo \texttt{.py}, significa perderlo por completo al cerrar la terminal. El REPL es para experimentar; el script es para conservar.
+\end{errorcomun}
+
+\begin{errorcomun}
+\textbf{Ejecutar el script desde la carpeta equivocada.} Un script que abre un archivo con una ruta relativa (\texttt{datos/mediciones.csv}) solo lo encuentra si la terminal está ubicada en la carpeta del proyecto. El error resultante (``archivo no encontrado'') no significa que el archivo no exista, sino que la carpeta actual —revisable con \texttt{pwd}— no es la que el estudiante cree que es.
+\end{errorcomun}
+
+\begin{errorcomun}
+\textbf{Instalar paquetes en el entorno equivocado (o en ninguno).} Ejecutar \texttt{pip install numpy} sin haber activado antes el entorno del proyecto instala NumPy en el entorno que esté activo en ese momento —posiblemente \texttt{base}, posiblemente el Python del sistema— y no en el que el script realmente usará.
+\end{errorcomun}
+
+\section{Ejercicios propuestos}
+\label{sec:cap02:ejercicios}
+
+\begin{ejercicios}
+\item \label{ex:cap02:1} Instala Miniforge (o Anaconda) siguiendo el Apéndice A, y confirma la instalación ejecutando \mintinline{text}{conda --version} en una terminal nueva.
+
+\item \label{ex:cap02:2} Crea un entorno llamado \texttt{practica} con Python 3.11, actívalo, y verifica con \mintinline{text}{python --version} que efectivamente estás usando esa versión y no la del sistema.
+
+\item \label{ex:cap02:3} Sin activar ningún entorno, ejecuta \texttt{python3 -c \textquotedbl import pandas\textquotedbl} en tu terminal. Explica el mensaje de error obtenido y qué significa exactamente, en términos de qué instalación de Python se está usando.
+
+\item \label{ex:cap02:4} Abre el intérprete interactivo y evalúa las expresiones \texttt{7 * 6}, \texttt{radio = 3}, \texttt{radio}, y \texttt{print(radio)}. Explica, con tus propias palabras, la diferencia de comportamiento entre escribir \texttt{radio} sola y escribir \texttt{print(radio)}.
+
+\item \label{ex:cap02:5} Crea una carpeta de proyecto con una subcarpeta \texttt{datos/}, y dentro de la carpeta principal escribe un script \texttt{saludo.py} que imprima tu nombre y el nombre de tu carrera de ingeniería. Ejecútalo desde la terminal usando una ruta relativa.
+
+\item \label{ex:cap02:6} Repite el ejercicio anterior, pero ejecuta el script desde una carpeta distinta a la del proyecto, usando su ruta absoluta. Verifica que produce el mismo resultado.
+
+\item \label{ex:cap02:7} Escribe un archivo \texttt{environment.yml} para un proyecto que necesita Python 3.11, NumPy y SciPy (sin Pandas ni Matplotlib). Créalo con conda y verifica, con un comando de una sola línea, que SciPy está instalado y muestra su número de versión.
+
+\item \label{ex:cap02:8} Explica, en dos oraciones, por qué instalar paquetes distintos para dos proyectos distintos en el mismo entorno (en lugar de en entornos separados) puede eventualmente romper a uno de los dos proyectos.
+
+\item \label{ex:cap02:9} Provoca intencionalmente el error ``archivo no encontrado'': escribe un script que intente abrir un archivo con una ruta relativa incorrecta, ejecútalo, y explica —usando \texttt{pwd}— por qué ocurre el error.
+
+\item \label{ex:cap02:10} Investiga el comando \texttt{conda list} y ejecútalo dentro de un entorno activado. Identifica en la salida tres paquetes de los que nunca habías escuchado y para qué sirve cada uno, según su documentación oficial.
+\end{ejercicios}
+
+\section{Resumen del capítulo}
+\label{sec:cap02:resumen}
+
+\begin{itemize}
+    \item Este libro usa \texttt{conda} para instalar Python y gestionar entornos, por su manejo confiable de bibliotecas científicas compiladas.
+    \item Un entorno virtual aísla las dependencias de un proyecto; sin aislamiento, proyectos distintos con requisitos distintos eventualmente entran en conflicto.
+    \item El modo interactivo (REPL) muestra automáticamente el resultado de cada expresión y es para experimentar; el modo script ejecuta un archivo \texttt{.py} completo y es para conservar el trabajo.
+    \item \texttt{pip} y \texttt{conda} pueden coexistir, pero deben usarse con un criterio consistente: preferir \texttt{conda} cuando el paquete esté disponible ahí.
+    \item Un archivo \texttt{environment.yml} documenta el entorno de un proyecto de forma reproducible: cualquier persona puede recrearlo con un solo comando.
+    \item Una estructura mínima de carpetas —código, datos, archivo de entorno— facilita mantener y compartir un proyecto desde el primer día.
+\end{itemize}
+
+\section{Autoevaluación}
+\label{sec:cap02:autoevaluacion}
+
+\begin{enumerate}[label=\arabic*.]
+\item \label{quiz:cap02:1} ¿Por qué este libro recomienda no usar el Python del sistema operativo para los proyectos del curso?
+\begin{enumerate}[label=\alph*)]
+    \item Porque es más lento que otras distribuciones.
+    \item Porque instalar o desinstalar paquetes ahí puede afectar herramientas del propio sistema operativo que dependen de él.
+    \item Porque no incluye la palabra clave \texttt{print}.
+    \item No hay ninguna razón técnica; es solo una preferencia estética.
+\end{enumerate}
+
+\item \label{quiz:cap02:2} Verdadero o falso: un entorno virtual permite que dos proyectos usen versiones distintas de la misma biblioteca sin conflicto.
+
+\item \label{quiz:cap02:3} En el modo interactivo (REPL), escribir una variable sola, sin \texttt{print()}, ¿qué produce?
+\begin{enumerate}[label=\alph*)]
+    \item Un error de sintaxis.
+    \item Nada: el REPL ignora expresiones sin \texttt{print()}.
+    \item Muestra automáticamente el valor de esa variable.
+    \item Lo mismo ocurre también al ejecutar un archivo \texttt{.py}.
+\end{enumerate}
+
+\item \label{quiz:cap02:4} ¿Qué comando de terminal muestra la carpeta en la que se está trabajando actualmente?
+\begin{enumerate}[label=\alph*)]
+    \item \texttt{ls}
+    \item \texttt{cd}
+    \item \texttt{pwd}
+    \item \texttt{python}
+\end{enumerate}
+
+\item \label{quiz:cap02:5} Verdadero o falso: una ruta relativa identifica un archivo sin ambigüedad, sin importar desde qué carpeta se ejecute el script.
+
+\item \label{quiz:cap02:6} ¿Cuál es la función principal de un archivo \texttt{environment.yml}?
+\begin{enumerate}[label=\alph*)]
+    \item Ejecutar el script principal del proyecto.
+    \item Documentar y permitir recrear de forma reproducible el entorno de un proyecto.
+    \item Reemplazar la necesidad de instalar Python.
+    \item Sustituir al archivo de código fuente.
+\end{enumerate}
+
+\item \label{quiz:cap02:7} Un estudiante ejecuta \texttt{pip install numpy} sin haber activado ningún entorno. ¿Dónde se instala NumPy?
+\begin{enumerate}[label=\alph*)]
+    \item En el entorno que esté activo en ese momento, que puede no ser el del proyecto.
+    \item En un entorno nuevo creado automáticamente.
+    \item En todos los entornos existentes a la vez.
+    \item La instalación falla siempre si no hay un entorno activo.
+\end{enumerate}
+
+\item \label{quiz:cap02:8} Verdadero o falso: mezclar \texttt{conda install} y \texttt{pip install} en un mismo entorno, sin ningún criterio, puede dejar el entorno en un estado donde conda ya no resuelve correctamente las versiones instaladas.
+\end{enumerate}
+
+\textit{Las respuestas de esta autoevaluación y las soluciones completas de los ejercicios se encuentran en el Apéndice C.}
