@@ -1,19 +1,15 @@
-# Zona local
-def calcular_promedio(resultados):
-    suma = 0
-    for nota in resultados:
-        suma += nota
-    promedio = suma / len(resultados)
-    return promedio
+# La parte de las funciones:
+def controlador():
+    global temp
+    if temp > 20:
+        energy = (temp - 20) * 22
+        print ("La energía para enfriar es:", energy)
+    else:
+        energy = (20 - temp) * 22
+        print ("La energía para calentar es:", energy)
 
-
-# Zona global
-
-estudiante1 = [10,9,10]
-estudiante2 = 4
-
-prom1 = calcular_promedio(estudiante1)
-prom2 = calcular_promedio(estudiante2)
-
-print(f"El promedio del Estudiante 1 es: {prom1:.2f}")
-print(f"El promedio del Estudiante 2 es: {prom2:.2f}")
+# código principal
+cuartos = int (input("cuantos cuartos?"))
+for i in range (cuartos):
+    temp = float(input("Ingrese la temperatura del ambiente"))
+    controlador()
